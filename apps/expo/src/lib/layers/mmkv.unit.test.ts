@@ -64,7 +64,7 @@ describe("appStorage", () => {
     await import("./mmkv");
 
     expect(MockMMKV).toHaveBeenCalledWith({
-      encryptionKey: "fe-monorepo/expo",
+      encryptionKey: "ikrar/expo",
       id: "app-storage",
     });
   });

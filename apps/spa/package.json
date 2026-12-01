@@ -16,7 +16,7 @@
     "test:e2e:headed": "vitest --config vitest.e2e.config.ts --browser.headless=false",
     "test:unit": "vitest run --project spa",
     "check-site-meta": "bunx check-site-meta 3001 -p 3051",
-    "dev": "portless run --name spa.fe-monorepo vite dev",
+    "dev": "portless run --name spa.ikrar vite dev",
     "build": "vite build",
     "preview": "vite preview",
     "build-and-preview": "bun run --sequential build preview",

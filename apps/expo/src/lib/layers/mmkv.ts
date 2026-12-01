@@ -5,7 +5,7 @@ import { MMKV } from "react-native-mmkv";
 export const appStorageId = "app-storage" as const;
 
 export const appStorage = new MMKV({
-  encryptionKey: "fe-monorepo/expo",
+  encryptionKey: "ikrar/expo",
   id: appStorageId,
 });
 

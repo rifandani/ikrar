@@ -1,6 +1,6 @@
-# fe-monorepo
+# ikrar
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/rifandani/fe-monorepo)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/rifandani/ikrar)
 
 ## 🏁 Getting Started
 

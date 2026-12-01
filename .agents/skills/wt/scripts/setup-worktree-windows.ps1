@@ -7,8 +7,8 @@ if (-not $env:ROOT_WORKTREE_PATH) {
 }
 
 $Root = $env:ROOT_WORKTREE_PATH
-# Matches portless.json / `bun spa` (`portless run --name *.fe-monorepo`).
-$SpaPortlessName = 'spa.fe-monorepo'
+# Matches portless.json / `bun spa` (`portless run --name *.ikrar`).
+$SpaPortlessName = 'spa.ikrar'
 
 Write-Host '==> Installing workspace dependencies'
 bun install --frozen-lockfile

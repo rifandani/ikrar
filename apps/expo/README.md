@@ -127,7 +127,7 @@ bun build:ios:dev-sim:local # for ios simulator
 If we run `bun build:ios:dev-sim:local`, you will get a `build-*.tar.gz` file. We can't just drag it to the simulator, because it's not a valid app file. To install the app to the iOS simulator:
 
 ```bash
-# this will extract the `build-*.tar.gz` file into /tmp/fe-monorepo-expo folder and install the app to the iOS simulator
+# this will extract the `build-*.tar.gz` file into /tmp/ikrar-expo folder and install the app to the iOS simulator
 bun ios:sim:install
 ```
 

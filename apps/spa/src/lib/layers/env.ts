@@ -9,8 +9,7 @@ const portlessUrl = portlessUrlEnv === "" ? undefined : portlessUrlEnv;
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 
 const resolvedApiBaseUrl =
-  portlessUrl !== undefined &&
-  apiBaseUrl?.includes("fe-monorepo.localhost") === true
+  portlessUrl !== undefined && apiBaseUrl?.includes("ikrar.localhost") === true
     ? `${portlessUrl}/api`
     : apiBaseUrl;
 

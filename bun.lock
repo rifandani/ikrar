@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "fe-monorepo",
+      "name": "ikrar",
       "devDependencies": {
         "@changesets/cli": "3.1.0",
         "@chenglou/freerange": "0.0.5",
@@ -38,7 +38,7 @@
     },
     "apps/expo": {
       "name": "@workspace/expo",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "dependencies": {
         "@dev-plugins/react-native-mmkv": "0.3.1",
         "@dev-plugins/react-query": "0.3.1",
@@ -97,7 +97,7 @@
     },
     "apps/spa": {
       "name": "@workspace/spa",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "dependencies": {
         "@effect/atom-react": "4.1.7",
         "@effect/opentelemetry": "4.1.7",
@@ -174,7 +174,7 @@
     },
     "packages/core": {
       "name": "@workspace/core",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "devDependencies": {
         "@effect/atom-react": "4.1.7",
         "@tanstack/react-query": "5.108.4",
@@ -199,7 +199,7 @@
     },
     "packages/typescript-config": {
       "name": "@workspace/typescript-config",
-      "version": "1.1.2",
+      "version": "1.2.0",
     },
   },
   "trustedDependencies": [

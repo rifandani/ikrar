@@ -9,7 +9,7 @@ const PLAN_DIR = path.join(REPO_ROOT, ".github", "security", "zap");
 const REPORT_DIR = path.join(REPO_ROOT, ".zap-reports");
 const DEFAULT_IMAGE = "ghcr.io/zaproxy/zaproxy:stable";
 
-const LOCAL_TARGET_HINT = "http://spa.fe-monorepo.localhost:4100";
+const LOCAL_TARGET_HINT = "http://spa.ikrar.localhost:4100";
 
 const fail: (message: string) => never = (message) => {
   console.error(`zap: ${message}`);

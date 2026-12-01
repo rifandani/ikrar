@@ -1,4 +1,4 @@
 # Vendored subtrees under repos/ are reference material, not product code.
-name: fe-monorepo
+name: ikrar
 paths-ignore:
   - repos/**
