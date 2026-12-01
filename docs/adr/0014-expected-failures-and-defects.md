@@ -32,7 +32,6 @@ A lint rule cannot find which errors are expected. Thus this ADR states the rule
 - **A Defect shows a generic message.** `failureMessage(failure, translate)` gives `errorGeneric` for a Defect. The text of the cause never goes to the UI.
 - **A Defect goes to telemetry; an Expected Failure does not.** `presentFailure(failure, presenter)` shows the message with `presenter.showError`, and calls `presenter.reportDefect(cause)` only for a Defect. The app gives the `FailurePresenter`:
   - spa: `useFailurePresenter` (`apps/spa/src/hooks/`) shows a `sonner` toast and runs `recordException("mutation.onError", toReportedError(cause))` on `appRuntime`.
-  - expo: `useFailurePresenter` (`apps/expo/src/hooks/`) shows a Tamagui toast and writes the cause to `logger.error` with the same label, `mutation.onError`. Expo has no trace exporter yet. When it gets one, only `reportDefect` changes.
 - **Mutations present the failure one time.** `withRetrySafety(owned, caller, presenter)` adds an `onError`. It calls `presentFailure(toMutationFailure(error, context.meta), presenter)`, then the `onError` of the caller. For a timeout of a not-idempotent mutation, `toMutationFailure` gives the Unknown Outcome. For all other errors, it gives `toFailure(error)`.
 - **Inline error text does not report.** A component that shows the error of a mutation (the login `Note`) calls `failureMessage(toFailure(error), t)`. Rendering has no side effects, and `onError` already reported the Defect.
 - **The anti-slop-effect rules stay the fence for tag handling.** The classifier uses `instanceof`, the guards of Effect (`Cause.isTimeoutError`, `HttpClientError.isHttpClientError`) and `Match.tag`. Code that handles a `Failure` uses `Failures.$match` or `Failures.$is`, not a manual `_tag` comparison.
@@ -44,7 +43,7 @@ An Expected Failure and a Defect are for the person who uses the app. An **Autho
 - **An Author Error gives the location, the rejected value and a fix.** The location is the env variable, the function or the file. The rejected value is in quotes, or the message says that the value is not set or empty. The fix tells the reader which file or command to change.
 - **`authorErrorMessage(problem, reason, fix)` builds the text.** It is in `@workspace/core/utils/author-error` and gives `<problem>. <reason>. Fix: <fix>.`
 - **Env variables use `makeEnvVar`.** `@workspace/core/config/env-var` makes a `Config` for one env variable. When the variable is not set or not valid, the `ConfigError` has a `SourceError` with the message, for example `Env variable VITE_API_BASE_URL is "not-a-url". Expected an absolute URL. Fix: set VITE_API_BASE_URL in apps/spa/.env.local (apps/spa/.env.example lists each variable).` Each app gives its fix: spa names `apps/spa/.env.local`, expo names the EAS project env and `bun expo env:pull:dev`.
-- **Only public values go into a message.** `makeEnvVar` shows the value, so use it only for variables that the build sends to the client (`VITE_*`, `EXPO_PUBLIC_*`). Read a private value with `Config.Redacted`, and do not put it in a message.
+- **Only public values go into a message.** `makeEnvVar` shows the value, so use it only for variables that the build sends to the client (`VITE_*`). Read a private value with `Config.Redacted`, and do not put it in a message.
 - **Feature Flags follow the same rule.** `getFeatureFlagDefinition` names itself, the rejected id, the ids that the registry defines, and the file to change.
 - **Custom lint rules give the problem, the reason and the fix.** A landmine rule with a budget uses `budgetMessage` (`tools/lint/landmines/finding.ts`), which gives `<problem>. <reason>. Budget: <signature>. Fix: <fix>.`
 - **An Author Error is not an Expected Failure.** It has no Translation Key. If one gets to `toFailure`, it is a Defect: the UI shows the generic message, and the app sends the cause to telemetry.
@@ -54,7 +53,7 @@ An Expected Failure and a Defect are for the person who uses the app. An **Autho
 - **A lint rule** — rejected. A rule cannot know which errors the code expects.
 - **Always show the translation of `errorRequestRejected`, and ignore the server message** — rejected. The login would show "The server could not complete the request" for wrong credentials. The server reason is the most useful text, and the e2e and Maestro flows check it.
 - **A translated message for each status code** — rejected for now. No screen needs a different text for a 403 and a 422. Reopen it when one does.
-- **`reportDefect` in core, through an Effect span** — rejected. Core has no tracer, and expo has no exporter. The app owns its telemetry adapter (ADR-0006).
+- **`reportDefect` in core, through an Effect span** — rejected. Core has no tracer. The app owns its telemetry adapter (ADR-0006).
 - **Keep the text of any `Error`** — rejected. That text is for developers, it is in English only, and it can contain internal detail.
 - **A lint rule for the text of an Author Error** — rejected. A rule can find `new Error(...)`, but it cannot know if the text gives a usable fix.
 - **Keep the default `ConfigError` text** — rejected. It gives the variable and the expected value, but not the rejected value or the file to change.
@@ -69,3 +68,5 @@ An Expected Failure and a Defect are for the person who uses the app. An **Autho
 - `env-var.unit.test.ts` proves the text of an env variable that is not valid, not set and empty. `registry.unit.test.ts` (spa) proves the text of a Feature Flag with no definition, and that each Feature Flag id has a definition.
 - `makeEnvVar` changes a variable that is not set into a failure, so `Config.withDefault` after it has no effect. Put an optional variable in `Config.withDefault` before you add it to a message, or give the default in the schema.
 - A new Author Error has no automatic check. Code review must compare its text with this section.
+
+**2026-12-01 — the Expo app was removed.** ikrar is now web-only: `apps/spa` plus `packages/core`. Mentions of `apps/expo`, the `expo` Vitest project, MMKV, Tamagui, EAS or Maestro above describe the repo when this decision was made and no longer apply.

@@ -147,7 +147,7 @@ const allowEntry = (overrides: JsonObject = {}) => ({
   package: "image-size",
   severity: "high",
   expires: "2026-12-16",
-  reason: "Transitive via metro.",
+  reason: "Transitive via a build tool.",
   ...overrides,
 });
 

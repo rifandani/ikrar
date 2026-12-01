@@ -8,13 +8,7 @@ export default defineConfig({
     fileParallelism: true,
     css: false,
     passWithNoTests: false,
-    projects: [
-      "packages/core",
-      "apps/spa",
-      "apps/expo",
-      "tools/lint",
-      "scripts",
-    ],
+    projects: ["packages/core", "apps/spa", "tools/lint", "scripts"],
     coverage: {
       provider: "v8",
       enabled: false,
@@ -30,9 +24,9 @@ export default defineConfig({
       },
       include: [
         "packages/core/src/**/*.ts",
-        "apps/{spa,expo}/src/**/{actions,apis,constants,layers,middlewares,services,utils}/**/*.{ts,tsx}",
-        "apps/{spa,expo}/src/**/*-store.{ts,tsx}",
-        "apps/{spa,expo}/src/**/{api,queries}.ts",
+        "apps/spa/src/**/{actions,apis,constants,layers,middlewares,services,utils}/**/*.{ts,tsx}",
+        "apps/spa/src/**/*-store.{ts,tsx}",
+        "apps/spa/src/**/{api,queries}.ts",
         "apps/spa/src/app/providers/router/session-gate.ts",
       ],
       exclude: [
@@ -41,7 +35,7 @@ export default defineConfig({
         "**/types.ts",
         "apps/*/src/**/constants/**",
         "packages/*/src/**/constants/**",
-        "{packages/core,apps/spa,apps/expo}/src/**/schemas.ts",
+        "{packages/core,apps/spa}/src/**/schemas.ts",
         "packages/core/src/i18n/locales/**",
         "packages/core/src/hooks/**",
         "packages/core/src/**/provider.ts",

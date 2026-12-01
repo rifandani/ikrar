@@ -200,3 +200,5 @@ We are saved by the alias: all four Vitest configs map `@workspace/core` to an a
 ## Note on syntax
 
 Stryker.NET's [ignore-mutations docs](https://stryker-mutator.io/docs/stryker-net/ignore-mutations/) are the first hit for this topic and the syntax is *not* portable. `// Stryker disable once all` is .NET-only; in JS it is `// Stryker disable next-line all`. A copied `once` directive is not an error — it silently does nothing, and the mutant stays live.
+
+**2026-12-01 — the Expo app was removed.** ikrar is now web-only: `apps/spa` plus `packages/core`. Mentions of `apps/expo`, the `expo` Vitest project, MMKV, Tamagui, EAS or Maestro above describe the repo when this decision was made and no longer apply.

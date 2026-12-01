@@ -8,7 +8,7 @@
 
 ## Vocabulary
 
-> **Domain folder** — one folder per domain in core. An API domain has three files: `schemas.ts` (declarations only), `api.ts` (the endpoint Effects), and `queries.ts` (the query keys and the query and mutation option factories). An app feature that owns its own endpoints uses the same layout (`apps/expo/src/user/`).
+> **Domain folder** — one folder per domain in core. An API domain has three files: `schemas.ts` (declarations only), `api.ts` (the endpoint Effects), and `queries.ts` (the query keys and the query and mutation option factories). An app feature that owns its own endpoints uses the same layout.
 >
 > **Composition root** — `apps/*/src/core/layers/`. It holds the platform adapters (storage, transport, telemetry), the env `ConfigProvider`, and `runtime.ts`, which states the services that every app Effect can use.
 >
@@ -16,7 +16,7 @@
 
 ## What core owns
 
-**Persistence.** `makePersistence(kvsLayer, { defaultLocale })` returns the one atom registry, the atom runtime, and the Session, theme and Locale atoms. Each app calls it once, with `localStorage` (spa) or MMKV (expo). Tests call it with `KeyValueStore.layerMemory`. Every `Atom.kvs` key comes from `persistenceKeys` (or `featureFlagStoreName` in spa) and has a version suffix (for example `app-user.v1`), enforced by the `persistence/versioned-kvs-key` oxlint rule. A schema change of a stored value needs either a new key version and a migration from the old version, or a schema that decodes both shapes; otherwise `Atom.kvs` falls back to its default and drops stored data with no error. Committed snapshots of each stored shape are decoded by unit tests.
+**Persistence.** `makePersistence(kvsLayer, { defaultLocale })` returns the one atom registry, the atom runtime, and the Session, theme and Locale atoms. The spa calls it once, with `localStorage`. Tests call it with `KeyValueStore.layerMemory`. Every `Atom.kvs` key comes from `persistenceKeys` (or `featureFlagStoreName` in spa) and has a version suffix (for example `app-user.v1`), enforced by the `persistence/versioned-kvs-key` oxlint rule. A schema change of a stored value needs either a new key version and a migration from the old version, or a schema that decodes both shapes; otherwise `Atom.kvs` falls back to its default and drops stored data with no error. Committed snapshots of each stored shape are decoded by unit tests.
 
 **The Session.** `Session` is a `Context.Service` with `accessToken`, `start` and `end`. `Http` gets it from its Layers. Before, `Http` took two callbacks (`getToken`, `onUnauthorized`), which the Layer graph could not see, and each app had its own End Session. Now there is one End Session flow, as the glossary says. The app gives only its extra step (`onEnd`: clear the query cache). `Session.layerMemory` is the second adapter at the same seam, so a test needs no module mocks.
 
@@ -41,3 +41,5 @@
 - **Keep the Translation Provider in each app** — kept, as the glossary says. Only the Locale value moved to Persistence.
 - **Persist paused mutations** (`persistQueryClient` with `setMutationDefaults`) — rejected. The login variables contain the password, so the storage would keep it. After a reload, the app would send a not-idempotent login (ADR-0012) that the person possibly does not want any more. Reopen this only for a mutation that is idempotent and holds no private data.
 - **Pause offline mutations in memory, and show a notice that a reload loses them** — rejected. It adds a UI state to each app, and the work is still lost. A failure that the person sees is the smaller interface.
+
+**2026-12-01 — the Expo app was removed.** ikrar is now web-only: `apps/spa` plus `packages/core`. Mentions of `apps/expo`, the `expo` Vitest project, MMKV, Tamagui, EAS or Maestro above describe the repo when this decision was made and no longer apply.

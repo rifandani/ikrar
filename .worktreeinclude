@@ -7,4 +7,3 @@
 
 apps/spa/.env.prod
 apps/spa/.env.local
-apps/expo/.env.local

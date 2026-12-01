@@ -1,20 +1,18 @@
 ---
 name: upkeep-react-patterns
-description: Refactor React composition across all apps and shared React code. Apply React best practices only to the SPA app and React Native guidance only to the Expo app.
+description: Refactor React composition across the SPA app and shared React code, applying Vercel composition and React best-practice guidance.
 disable-model-invocation: true
 ---
 
 # Upkeep React patterns
 
-Refactor the requested scope to follow the applicable Vercel patterns. If no scope is given, cover the React code in `apps/spa`, `apps/expo`, and shared packages. Preserve user-visible behavior and accessibility.
+Refactor the requested scope to follow the applicable Vercel patterns. If no scope is given, cover the React code in `apps/spa` and shared packages. Preserve user-visible behavior and accessibility.
 
 ## 1. Load the guidance
 
-Call the Skill tool with "vercel-composition-patterns". Apply it to all apps in scope, including the SPA and Expo apps, and to shared React code.
+Call the Skill tool with "vercel-composition-patterns". Apply it to the SPA app and to shared React code.
 
-For work in the SPA app (`apps/spa`) only: Call the Skill tool with "vercel-react-best-practices". Apply this guidance only to the SPA app; exclude Expo code.
-
-For work in the Expo app (`apps/expo`) only: Call the Skill tool with "vercel-react-native-skills".
+For work in the SPA app (`apps/spa`): Call the Skill tool with "vercel-react-best-practices".
 
 Use each rule only where the framework, platform, and installed versions support it.
 
@@ -26,7 +24,7 @@ Map the features and shared React areas in scope. Use the package scripts and CI
 
 Use parallel subagents for independent groups of files. Keep a component, its hooks, affected callers, and tests in one group when they must change together. Keep a small or tightly coupled refactor with one agent.
 
-Give each worker an explicit file list, the applicable guidance from step 1, existing failures, and check commands. Each worker must perform step 3 for its group and run the affected checks. Keep the SPA and Expo guidance scoped as specified in step 1. Assign each editable file to one owner. A worker that needs a file outside its assignment must return that dependency to the parent for reassignment.
+Give each worker an explicit file list, the applicable guidance from step 1, existing failures, and check commands. Each worker must perform step 3 for its group and run the affected checks. Assign each editable file to one owner. A worker that needs a file outside its assignment must return that dependency to the parent for reassignment.
 
 Run all subagents in the current checkout. Do not create worktrees or separate checkouts. Use disjoint file ownership and serialize edits that could affect another worker's results. Keep shared configuration and changes across groups with the parent. Complete shared API changes before workers refactor dependent callers, or keep the API and its callers in one group.
 

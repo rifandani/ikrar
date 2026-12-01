@@ -70,3 +70,5 @@ An exact pin means CI no longer picks up 26.x patch releases on its own. The ver
 ## Verification
 
 `bun run typecheck` and `bun run test:unit` pass. `bun spa build` passes.
+
+**2026-12-01 — the Expo app was removed.** ikrar is now web-only: `apps/spa` plus `packages/core`. Mentions of `apps/expo`, the `expo` Vitest project, MMKV, Tamagui, EAS or Maestro above describe the repo when this decision was made and no longer apply.

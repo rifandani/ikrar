@@ -1,5 +1,5 @@
 interface:
   display_name: "Upkeep React Patterns"
-  short_description: "Refactor React patterns across SPA and Expo apps"
+  short_description: "Refactor React patterns across the SPA app"
 policy:
   allow_implicit_invocation: false

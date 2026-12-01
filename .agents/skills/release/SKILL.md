@@ -15,9 +15,9 @@ Ask which branch if unclear: **add** (changeset for a PR) or **cut** (version + 
 1. Read `.changeset/config.json`.
 2. Confirm `fixed` is a non-empty group containing every workspace package below.
 
-**Packages (all four):** `@workspace/core`, `@workspace/expo`, `@workspace/spa`, `@workspace/typescript-config`
+**Packages (all three):** `@workspace/core`, `@workspace/spa`, `@workspace/typescript-config`
 
-**Done when:** those four names are present in `fixed[0]`. If not, stop — repo setup is wrong; do not patch config from this skill.
+**Done when:** those three names are present in `fixed[0]`. If not, stop — repo setup is wrong; do not patch config from this skill.
 
 ---
 

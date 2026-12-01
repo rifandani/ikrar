@@ -44,7 +44,7 @@ Before this section, the spa recorded web vitals only. It had no metrics for req
 
 ### Decisions
 
-- **`Http` records the Golden Signals.** The metrics are in `packages/core/src/lib/http/http.ts`, so spa and expo get them from the same `Http` layer. `Http.layer` and `Http.layerWithoutSession` both record them.
+- **`Http` records the Golden Signals.** The metrics are in `packages/core/src/lib/http/http.ts`, so spa gets them from the shared `Http` layer. `Http.layer` and `Http.layerWithoutSession` both record them.
 - **Two instruments.** `http.client.requests` is a monotonic counter (one for each request). `http.client.request.duration` is a histogram of the duration in milliseconds, with the same unit as the web vitals. The buckets are 5 ms to 10 s, because the default timeout of `Http` is 10 s.
 - **The attributes follow the OpenTelemetry HTTP client conventions.** Each record has `http.request.method` and `url.template` (the Route Template). A response has `http.response.status_code`. A failure has `error.type`. Its values are:
   - the status code, for an error status.
@@ -68,4 +68,6 @@ Before this section, the spa recorded web vitals only. It had no metrics for req
 ### Consequences
 
 - `http.unit.test.ts` proves the attributes for a success, an error status, a timeout and a Route Template with an id, and that a duration is recorded with the same attributes. A property test proves that requests to one resource with different ids have one Route Template.
-- The spa exports these metrics through the metric reader in `bufferedExporters`, so a hidden page delivers them (see the decisions above). Expo records them in the Effect `MetricRegistry`, but it has no metric exporter yet.
+- The spa exports these metrics through the metric reader in `bufferedExporters`, so a hidden page delivers them (see the decisions above).
+
+**2026-12-01 — the Expo app was removed.** ikrar is now web-only: `apps/spa` plus `packages/core`. Mentions of `apps/expo`, the `expo` Vitest project, MMKV, Tamagui, EAS or Maestro above describe the repo when this decision was made and no longer apply.

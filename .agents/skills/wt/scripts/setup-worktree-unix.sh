@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Worktree bootstrap for SPA + expo + portless (`/wt` skill).
+# Worktree bootstrap for SPA + portless (`/wt` skill).
 # Runs inside the new worktree. ROOT_WORKTREE_PATH = main checkout.
 set -euo pipefail
 
@@ -46,7 +46,6 @@ sync_app_envs() {
 
 echo "==> Syncing app env files from main checkout"
 sync_app_envs apps/spa .env.local .env.prod
-sync_app_envs apps/expo .env.local
 
 echo "==> Checking portless (required for bun spa)"
 if ! command -v portless >/dev/null 2>&1; then
@@ -65,5 +64,5 @@ fi
 echo ""
 echo "Worktree setup complete."
 echo "  SPA URL:  $spa_url"
-echo "  Start:    bun spa   # or: bun expo"
+echo "  Start:    bun spa"
 echo ""
