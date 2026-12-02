@@ -97,49 +97,20 @@ const filesAllowedToUseEffectHooks = [
   "apps/spa/src/providers/*",
 ];
 
-const appWorkspaces = [
+const appImportOverrides: NonNullable<OxlintConfig["overrides"]> = [
   {
-    app: "spa",
-    otherApp: "expo",
-    message: "SPA code must not import the Expo app.",
+    files: ["apps/spa/src/**"],
+    rules: {
+      "no-restricted-imports": ["error", { paths: [effectHookImportBan] }],
+    },
   },
   {
-    app: "expo",
-    otherApp: "spa",
-    message: "Expo code must not import the SPA app.",
+    files: filesAllowedToUseEffectHooks,
+    rules: {
+      "no-restricted-imports": "off",
+    },
   },
 ];
-
-const appImportOverrides: NonNullable<OxlintConfig["overrides"]> =
-  appWorkspaces.flatMap(({ app, otherApp, message }) => {
-    const otherAppImport = {
-      regex: `^@workspace/${otherApp}(?:/|$)|^\\..*/${otherApp}(?:/|$)`,
-      message,
-    };
-
-    const appFiles = `apps/${app}/src/**`;
-
-    return [
-      {
-        files: [appFiles],
-        rules: {
-          "no-restricted-imports": [
-            "error",
-            { patterns: [otherAppImport], paths: [effectHookImportBan] },
-          ],
-        },
-      },
-      {
-        files: filesAllowedToUseEffectHooks.filter(
-          (file) =>
-            file.startsWith(`apps/${app}/`) || file.startsWith("apps/*/")
-        ),
-        rules: {
-          "no-restricted-imports": ["error", { patterns: [otherAppImport] }],
-        },
-      },
-    ];
-  });
 
 const allRuleNames = new Set([
   ...presets.flatMap((preset) => [
@@ -247,8 +218,7 @@ export default defineConfig({
           {
             patterns: [
               {
-                regex:
-                  "^@workspace/(?:spa|expo)(?:/|$)|^\\..*/apps/(?:spa|expo)(?:/|$)",
+                regex: "^@workspace/spa(?:/|$)|^\\..*/apps/spa(?:/|$)",
                 message: "Shared core code must not import an app.",
               },
             ],

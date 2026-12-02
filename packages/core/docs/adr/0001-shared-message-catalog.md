@@ -7,3 +7,7 @@ Expo drops i18next and uses `@workspace/core` `initI18n` with the same Message C
 - Per-app catalogs or an expo overlay — rejected; one catalog avoids drift
 - Lift Translation Provider into core — rejected; would need platform forks
 - Keep i18next on expo only — rejected; duplicate i18n stacks in the monorepo
+
+## Status update (2026-12-01)
+
+The Expo app was removed, so spa is the only consumer of the shared Message Catalog. Catalogs and Translation Keys stay in core. The Expo-specific context above is kept as history.

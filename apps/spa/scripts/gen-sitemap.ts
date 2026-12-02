@@ -7,7 +7,7 @@ const OUTPUT_PATH = "./public/sitemap.xml";
 const DOMAIN =
   process.env.NODE_ENV === "production"
     ? "https://spa.com"
-    : "https://spa.fe-monorepo.localhost";
+    : "https://spa.ikrar.localhost";
 
 console.log("🚀 Generating sitemap...");
 

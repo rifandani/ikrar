@@ -1,6 +1,6 @@
 ---
 name: getting-started
-description: Set up a new app from this boilerplate after a fork or clone, or continue a partial setup. Collect project choices and apply repo, SPA, Expo, and CI changes.
+description: Set up a new app from this boilerplate after a fork or clone, or continue a partial setup. Collect project choices and apply repo, SPA, and CI changes.
 disable-model-invocation: true
 ---
 
@@ -22,7 +22,7 @@ Briefly state what you found. Ask for the next missing choice with the available
 
 Start with:
 
-1. **Apps:** offer to keep both apps, keep SPA and remove Expo, or keep Expo and remove SPA. Identify any user work in an app before proposing its removal.
+1. **Apps:** the repo has one app, the SPA (`apps/spa`). Confirm it is kept, and identify any user work in it before proposing changes.
 2. **Identity:** project name, description, author, target GitHub `owner/repo`, report contact, and license. A fork can have an upstream remote; confirm the destination when the remotes are unclear.
 3. **Package history:** offer to keep the internal `@workspace` scope. Ask whether to keep package versions or reset them to `0.0.0` or `1.0.0`, and whether to clear template changelog entries.
 
@@ -41,9 +41,8 @@ Read [Repo setup](references/repo.md). Apply each relevant item with the collect
 Read only the reference for each retained app:
 
 - **SPA:** [SPA setup](references/spa.md). Collect branding, domains, assets, product direction, and API choices, then apply them.
-- **Expo:** [Expo setup](references/expo.md). Collect app IDs, EAS account details, assets, and API choices, then apply them.
 
-Both apps share `packages/core`. Coordinate API and locale changes across them. For a replacement API, inspect the supplied contract before changing endpoints and schemas. Offer to retain DummyJSON for local setup if the contract is not ready; record API migration as pending when requested.
+The SPA uses `packages/core`. Coordinate API and locale changes across both. For a replacement API, inspect the supplied contract before changing endpoints and schemas. Offer to retain DummyJSON for local setup if the contract is not ready; record API migration as pending when requested.
 
 **Done:** Every item for each retained app has a status. Demo content, missing assets, and unavailable API details are named in pending work.
 
@@ -72,7 +71,7 @@ Prepare local configuration first. Use existing authorization for GitHub or EAS 
 Search tracked and untracked, non-ignored files for template values. This command is a starting point; also search the old names found during inspection:
 
 ```bash
-git grep --untracked --exclude-standard -n -i -E 'rifandani|rizeki|tri_rizeki|fe-monorepo|bulletproof|spa\.com|expoapp|Expo App|dummyjson|emilys' \
+git grep --untracked --exclude-standard -n -i -E 'rifandani|rizeki|tri_rizeki|fe-monorepo|bulletproof|spa\.com|dummyjson|emilys' \
   -- . ':!*CHANGELOG.md' ':!bun.lock' ':!skills-lock.json' ':!.agents' ':!.claude/skills' ':!.cursor/skills' ':!repos' ':!docs/adr' ':!packages/core/docs/adr'
 ```
 

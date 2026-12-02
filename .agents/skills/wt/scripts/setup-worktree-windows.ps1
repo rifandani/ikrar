@@ -1,4 +1,4 @@
-# Worktree bootstrap for SPA + expo + portless (`/wt` skill).
+# Worktree bootstrap for SPA + portless (`/wt` skill).
 # Runs inside the new worktree. ROOT_WORKTREE_PATH = main checkout.
 $ErrorActionPreference = 'Stop'
 
@@ -7,8 +7,8 @@ if (-not $env:ROOT_WORKTREE_PATH) {
 }
 
 $Root = $env:ROOT_WORKTREE_PATH
-# Matches portless.json / `bun spa` (`portless run --name *.fe-monorepo`).
-$SpaPortlessName = 'spa.fe-monorepo'
+# Matches portless.json / `bun spa` (`portless run --name *.ikrar`).
+$SpaPortlessName = 'spa.ikrar'
 
 Write-Host '==> Installing workspace dependencies'
 bun install --frozen-lockfile
@@ -51,7 +51,6 @@ function Sync-AppEnvs {
 
 Write-Host '==> Syncing app env files from main checkout'
 Sync-AppEnvs -AppDir 'apps/spa' -Files @('.env.local', '.env.prod')
-Sync-AppEnvs -AppDir 'apps/expo' -Files @('.env.local')
 
 Write-Host '==> Checking portless (required for bun spa)'
 if (-not (Get-Command portless -ErrorAction SilentlyContinue)) {
@@ -68,5 +67,5 @@ if (-not $spaUrl) { $spaUrl = "https://$SpaPortlessName.localhost" }
 Write-Host ''
 Write-Host 'Worktree setup complete.'
 Write-Host "  SPA URL:  $spaUrl"
-Write-Host '  Start:    bun spa   # or: bun expo'
+Write-Host '  Start:    bun spa'
 Write-Host ''

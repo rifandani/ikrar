@@ -148,7 +148,7 @@ jobs:
       - name: Typerange
         run: bun typerange
 
-  # Single gate for all three Vitest projects (core, spa, expo)
+  # Single gate for all Vitest projects (core, spa, tools/lint, scripts)
   unit:
     runs-on: ubuntu-latest
     steps:

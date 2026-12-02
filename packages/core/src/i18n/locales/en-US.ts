@@ -37,10 +37,7 @@ export default {
   newContentAvailable:
     "New content is available, click the reload button to update",
   editProfile: "Edit Profile",
-  newUpdateAvailable: "A new update is available",
-  downloadAndInstallUpdate: "Download and install update",
   rememberMe: "Remember me",
-  appName: "Expo App",
   username: "Username",
   usernamePlaceholder: "Your username...",
   password: "Password",

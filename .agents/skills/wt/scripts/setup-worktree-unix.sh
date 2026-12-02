@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Worktree bootstrap for SPA + expo + portless (`/wt` skill).
+# Worktree bootstrap for SPA + portless (`/wt` skill).
 # Runs inside the new worktree. ROOT_WORKTREE_PATH = main checkout.
 set -euo pipefail
 
 ROOT="${ROOT_WORKTREE_PATH:?ROOT_WORKTREE_PATH is required}"
 
-# Matches portless.json / `bun spa` (`portless run --name *.fe-monorepo`).
-SPA_PORTLESS_NAME="spa.fe-monorepo"
+# Matches portless.json / `bun spa` (`portless run --name *.ikrar`).
+SPA_PORTLESS_NAME="spa.ikrar"
 
 echo "==> Installing workspace dependencies"
 bun install --frozen-lockfile
@@ -46,7 +46,6 @@ sync_app_envs() {
 
 echo "==> Syncing app env files from main checkout"
 sync_app_envs apps/spa .env.local .env.prod
-sync_app_envs apps/expo .env.local
 
 echo "==> Checking portless (required for bun spa)"
 if ! command -v portless >/dev/null 2>&1; then
@@ -56,7 +55,7 @@ if ! command -v portless >/dev/null 2>&1; then
   exit 1
 fi
 
-# `portless run` prefixes linked worktrees: https://<branch>.spa.fe-monorepo.localhost
+# `portless run` prefixes linked worktrees: https://<branch>.spa.ikrar.localhost
 spa_url="$(portless get "$SPA_PORTLESS_NAME" 2>/dev/null || true)"
 if [[ -z "$spa_url" ]]; then
   spa_url="https://${SPA_PORTLESS_NAME}.localhost"
@@ -65,5 +64,5 @@ fi
 echo ""
 echo "Worktree setup complete."
 echo "  SPA URL:  $spa_url"
-echo "  Start:    bun spa   # or: bun expo"
+echo "  Start:    bun spa"
 echo ""

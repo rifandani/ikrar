@@ -1,3 +1,7 @@
+## Product
+
+Read [product.md](./product.md) before you change product behavior. It gives the vision, users, core features, business rules, non-goals and success metrics. Code must obey its business rules.
+
 ## Language
 
 Always talk in ASD-STE100 Simplified Technical English.
@@ -17,7 +21,7 @@ When working with a related library, inspect its vendored repository for idiomat
 
 ### Issue tracker
 
-GitHub Issues on `rifandani/fe-monorepo` via `gh` CLI; external PRs are not a triage surface. See `docs/agents/issue-tracker.md`.
+GitHub Issues on `rifandani/ikrar` via `gh` CLI; external PRs are not a triage surface. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
@@ -30,7 +34,7 @@ Multi-context — `GLOSSARY-MAP.md` at repo root points to per-context `GLOSSARY
 ## Commands
 
 - Run tests with `bun run test` (Vitest). Do not use `bun test`: it starts the Bun test runner, which these tests do not support.
-- Run app and package scripts through the workspace filters: `bun spa <script>`, `bun expo <script>`, `bun core <script>` (for example, `bun spa dev`). The root has no single `dev` or `build` script.
+- Run app and package scripts through the workspace filters: `bun spa <script>`, `bun core <script>` (for example, `bun spa dev`). The root has no single `dev` or `build` script.
 
 ### Testing
 

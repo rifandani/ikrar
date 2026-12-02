@@ -1,6 +1,6 @@
 # Property Tests use fast-check
 
-Unit tests use [fast-check](https://fast-check.dev/) through `@fast-check/vitest` for property-based testing and for controlled random values. One engine serves all three projects (`core`, `spa`, `expo`), including the files that test Effect code. The global settings are in `vitest.fast-check.ts`, which `vitest.setup.ts` imports. That file also gives the same seed and run budget to Effect's engine, which `it.effect.prop` uses. Route Tests ([ADR-0008](./0008-route-tests-run-in-vitest-browser-mode.md)) are out of scope.
+Unit tests use [fast-check](https://fast-check.dev/) through `@fast-check/vitest` for property-based testing and for controlled random values. One engine serves every project (`core`, `spa`), including the files that test Effect code. The global settings are in `vitest.fast-check.ts`, which `vitest.setup.ts` imports. That file also gives the same seed and run budget to Effect's engine, which `it.effect.prop` uses. Route Tests ([ADR-0008](./0008-route-tests-run-in-vitest-browser-mode.md)) are out of scope.
 
 Depends on [ADR-0001](./0001-unit-tests-are-pure-module-logic.md) (scope of the unit suite) and [ADR-0003](./0003-mutation-testing-is-advisory.md) (Stryker). Revises neither; each has a note that points here.
 
@@ -42,8 +42,10 @@ Depends on [ADR-0001](./0001-unit-tests-are-pure-module-logic.md) (scope of the 
 
 ## Consequences
 
-- Root `devDependencies` add `fast-check` and `@fast-check/vitest`, pinned exactly like the rest. Each test project aliases `@test/arbitraries`, and the core, spa and expo tsconfigs map it.
+- Root `devDependencies` add `fast-check` and `@fast-check/vitest`, pinned exactly like the rest. Each test project aliases `@test/arbitraries`, and the core and spa tsconfigs map it.
 - `fetch` turns an HTTP 407 into a network error, so the status arbitraries of the `Http` tests leave 407 out.
 - The name of a `test.prop` test changes with the seed. Filter with the stable prefix (`-t "should …"`), as the Replay Line does.
 - `it.effect.prop` gets `FC_SEED`, `FC_NUM_RUNS` and the Stryker seed and run budget from `vitest.fast-check.ts`, which copies them into `Arbitrary.configureGlobal`. If you add a fast-check global setting that both engines must share, add it there too. The Replay Line plugin is a fast-check plugin, so it does not apply. An Effect failure report ends with `Replay: [0,"<seed>",…]` instead. The second value is the seed: `FC_SEED=<seed> bunx vitest run <file> -t "<name>"` runs the same inputs again.
 - A Property Test adds its 100 runs to the suite time. Keep the code under test fast or use `size: "-1"`; do not cap `maxLength` for speed.
+
+**2026-12-01 — the Expo app was removed.** ikrar is now web-only: `apps/spa` plus `packages/core`. Mentions of `apps/expo`, the `expo` Vitest project, MMKV, Tamagui, EAS or Maestro above describe the repo when this decision was made and no longer apply.

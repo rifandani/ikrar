@@ -16,7 +16,7 @@ export const TextFieldShowcase = () => (
     <Variant label="description">
       <TextField className="w-64">
         <Label>Username</Label>
-        <Input placeholder="rifandani" />
+        <Input placeholder="username" />
         <Description>This will be your public handle.</Description>
       </TextField>
     </Variant>

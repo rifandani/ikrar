@@ -26,7 +26,7 @@ MSW applies to exactly four files — `packages/core/src/apis/{auth,cdn}.unit.te
 
 ## Lifecycle: scoped, not global
 
-`server.listen()` lives in `vitest.msw-setup.ts`, added to `setupFiles` for the `core` and `expo` projects only. A single `setupServer` instance is shared process-wide, which matters because the root config runs `pool: "threads"` with `isolate: false`: files in a worker share globals, and two interceptor instances would contend for the same patched `fetch`/`http`/`XHR`.
+`server.listen()` lives in `vitest.msw-setup.ts`, added to `setupFiles` for the `core` project only. A single `setupServer` instance is shared process-wide, which matters because the root config runs `pool: "threads"` with `isolate: false`: files in a worker share globals, and two interceptor instances would contend for the same patched `fetch`/`http`/`XHR`.
 
 The global alternative was preferred on design grounds — it would make "no unit test ever reaches the network" an invariant for all 55 files — but it was measured first and the cost decided it. Warm runs, 55 files:
 
@@ -68,3 +68,5 @@ That is not a stylistic preference here. The [Consequences](#consequences) secti
 `updateConfig` and `resetConfig` were deleted in the same change. With the Access Token read per request via `getToken`, nothing needs to mutate a live instance, and their only callers in the repo were the two identity assertions above.
 
 **2026-09-11 — the second auth module in `apis/` deleted.** A second auth scheme — cookie/session, its own `authKeys`/`authRepositories` — with zero importers since `@workspace/web` was removed. It was allowlisted for coverage and carried an MSW test, so it contributed measured, tested, unreachable surface: every future reader of `apis/` had to work out which of two schemes the apps actually use. Recoverable from git if that migration happens, at which point it would be rewritten against whatever the backend then exposes.
+
+**2026-12-01 — the Expo app was removed.** ikrar is now web-only: `apps/spa` plus `packages/core`. Mentions of `apps/expo`, the `expo` Vitest project, MMKV, Tamagui, EAS or Maestro above describe the repo when this decision was made and no longer apply.

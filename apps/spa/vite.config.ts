@@ -129,7 +129,7 @@ export default defineConfig(({ mode }) => {
               type: "image/png",
             },
           ],
-          name: "@workspace/spa",
+          name: "ikrar",
           orientation: "any",
           screenshots: [
             {
@@ -154,7 +154,7 @@ export default defineConfig(({ mode }) => {
               url: "url",
             },
           },
-          short_name: "@workspace/spa",
+          short_name: "ikrar",
           shortcuts: [
             {
               description: "Open the home page",

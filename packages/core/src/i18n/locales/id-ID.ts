@@ -37,10 +37,7 @@ export default {
   newContentAvailable:
     "Konten baru tersedia, klik tombol muat ulang untuk memperbarui",
   editProfile: "Ubah Profil",
-  newUpdateAvailable: "Versi baru tersedia",
-  downloadAndInstallUpdate: "Unduh dan instal pembaruan",
   rememberMe: "Ingat saya",
-  appName: "Aplikasi Expo",
   username: "Username",
   usernamePlaceholder: "Username anda...",
   password: "Password",

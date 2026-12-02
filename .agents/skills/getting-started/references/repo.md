@@ -9,7 +9,7 @@ Use this reference for all projects. Paths are relative to the repo root.
 - Apply the chosen version policy. If the user requests a reset, account for fixed package groups in `.changeset/config.json`. Clear old entries in `apps/*/CHANGELOG.md` and `packages/*/CHANGELOG.md` only when selected.
 - Check the existing `LICENSE` against manifest license fields. Add or update it for the chosen license and preserve required attribution.
 
-If the user changes `@workspace`, find every consumer. Include `.changeset/config.json`, root workspace scripts such as `core`, `spa`, and `expo`, dependency keys with `workspace:*` values, TypeScript `extends`, Vitest aliases, and source imports. Inspect shared alias helpers as well as `vitest.config.ts` files. Update the lockfile through the package manager.
+If the user changes `@workspace`, find every consumer. Include `.changeset/config.json`, root workspace scripts such as `core` and `spa`, dependency keys with `workspace:*` values, TypeScript `extends`, Vitest aliases, and source imports. Inspect shared alias helpers as well as `vitest.config.ts` files. Update the lockfile through the package manager.
 
 ## Repo identity outside manifests
 

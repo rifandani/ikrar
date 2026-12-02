@@ -31,7 +31,7 @@ One Automation Framework plan drives both the laptop and CI, so there is nothing
 bun zap:spa:serve
 
 # terminal 2
-ZAP_TARGET=http://spa.fe-monorepo.localhost:4100 bun zap:spa
+ZAP_TARGET=http://spa.ikrar.localhost:4100 bun zap:spa
 ```
 
 Open `.zap-reports/spa-baseline.html` for the readable report.

@@ -1,6 +1,6 @@
 {
-  "name": "fe-monorepo",
+  "name": "ikrar",
   "apps": {
-    "apps/spa": { "name": "spa.fe-monorepo" }
+    "apps/spa": { "name": "spa.ikrar" }
   }
 }

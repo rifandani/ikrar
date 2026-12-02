@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Bump deps
 
-Leading word: **bump**. Scope is the root `bump:deps` script (Expo/RN/Tamagui stay where that script leaves them), the vendored subtrees under `repos/`, and all project agent skills. Keep user-global and plugin-managed skills in their own update workflows.
+Leading word: **bump**. Scope is the root `bump:deps` script, the vendored subtrees under `repos/`, and all project agent skills. Keep user-global and plugin-managed skills in their own update workflows.
 
 ## 1. Sync
 

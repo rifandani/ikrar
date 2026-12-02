@@ -2,7 +2,6 @@ import type { useSeoMeta } from "@unhead/react";
 import { assign } from "radashi";
 
 import { env } from "@/lib/layers/env";
-import { SERVICE_NAME } from "@/shared/constants/global";
 
 export type SeoMetaInput = Parameters<typeof useSeoMeta>[0] & {
   title?: string;
@@ -12,7 +11,7 @@ export type SeoMetaInput = Parameters<typeof useSeoMeta>[0] & {
 const isImagePath = <T>(image: T): image is T & string =>
   typeof image === "string";
 
-const appName = SERVICE_NAME;
+const appName = "ikrar";
 const appDescription = "Bulletproof React.js 19 Template";
 const appBaseUrl = env.appUrl;
 const appPublisher = "Rizeki Rifandani";

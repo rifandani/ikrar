@@ -24,7 +24,7 @@ tester.run("effect-config/no-scattered-read-env", rule, {
     },
     {
       code: "readEnv(allEnvVars(EnvConfig));",
-      filename: "apps/expo/src/lib/layers/env.ts",
+      filename: "apps/admin/src/lib/layers/env.ts",
     },
     {
       code: "const endpoint = readEnv(EnvConfig.otelEndpoint);",
@@ -58,7 +58,7 @@ tester.run("effect-config/no-scattered-read-env", rule, {
     ),
     scattered(
       "const baseUrl = readEnv(EnvConfig.apiBaseUrl);",
-      "apps/expo/src/features/user/api.ts"
+      "apps/admin/src/features/user/api.ts"
     ),
     scattered(
       "const appUrl = readEnv(EnvConfig.appUrl);",

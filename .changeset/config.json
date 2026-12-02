@@ -3,12 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [
-    [
-      "@workspace/core",
-      "@workspace/expo",
-      "@workspace/spa",
-      "@workspace/typescript-config"
-    ]
+    ["@workspace/core", "@workspace/spa", "@workspace/typescript-config"]
   ],
   "linked": [],
   "access": "restricted",

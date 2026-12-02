@@ -1,6 +1,6 @@
-# fe-monorepo
+# ikrar
 
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/rifandani/fe-monorepo)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/rifandani/ikrar)
 
 ## 🏁 Getting Started
 
@@ -9,7 +9,7 @@ Open your agent and run: `/getting-started set up this repo`
 ## Maintenance
 
 - /improve-codebase-architecture
-- /improve-codebase-architecture to use /effect ecosystem in both expo and spa apps
+- /improve-codebase-architecture to use /effect ecosystem in the spa app
 
 ## 🗒️ Notes
 
@@ -20,7 +20,6 @@ Open your agent and run: `/getting-started set up this repo`
 ## 📱 Apps
 
 - [@workspace/spa](./apps/spa/README.md)
-- [@workspace/expo](./apps/expo/README.md)
 
 ## 📦 Packages
 

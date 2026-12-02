@@ -25,7 +25,7 @@ Find what git sees:
 Put each large path in one class. Use evidence: the tool that writes it, the script that rebuilds it, the git status.
 
 - **Disposable:** a cache or build output that a command rebuilds. Examples: `dist`, `build`, `coverage`, `.vitest`, `.stryker-tmp`, `.npm-cache`, `.tmp-skills`, `node_modules/.cache`, tool caches such as `.fallow/cache`, test reports. Record the rebuild command and its cost.
-- **Expensive to rebuild:** disposable, but slow or needs network. Examples: `node_modules` (`bun install`), Expo `android/` and `ios/` (prebuild). Recommend these only when they are large and stale.
+- **Expensive to rebuild:** disposable, but slow or needs network. Examples: `node_modules` (`bun install`), Playwright browsers. Recommend these only when they are large and stale.
 - **State:** gitignored but not disposable. Examples: `.env*` files, hand-written files inside a cache folder such as `.fallow/security-verdicts.json`, incremental reports that a tool reads back, local databases. Keep these.
 - **User work:** worktrees under `.worktrees/` and `.claude/worktrees/`, untracked source files, stashes. Keep these. For a stale worktree, recommend `/delete-wt` and state its branch and its uncommitted changes.
 - **Tracked:** source in git, including the `repos/` subtrees. Keep these. `bun repos:update` refreshes `repos/`.

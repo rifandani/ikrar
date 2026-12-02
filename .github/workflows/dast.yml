@@ -5,8 +5,7 @@
 # that `scripts/security/zap.ts` does — repository root at `/zap/wrk`, host
 # network — so a plan that passes on a laptop behaves the same here.
 #
-# Scope: `apps/spa` only. `apps/expo` is a React Native bundle with no HTTP
-# surface for a proxy to scan; it is not an oversight.
+# Scope: `apps/spa`, the only app in the repo.
 #
 # What is scanned, and why it is not built here:
 #   The target is the deployed SPA, taken from the `SPA_TARGET_URL` repository
