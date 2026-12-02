@@ -15,6 +15,11 @@ const PALET_GROUND = {
     indigo: "#22305c",
     plum: "#4a2340",
   },
+  karcis: {
+    kereta: "#163a70",
+    senja: "#a8401a",
+    arang: "#24272c",
+  },
 } as const satisfies { [T in TemplateId]: Record<PaletOf<T>, string> };
 
 const groundOf = (template: TemplateId, palet: string) =>
@@ -51,7 +56,7 @@ const TemplateEntry = ({
       <p className="bt-quiet">{t("undangan.gallery.palets")}</p>
       <ul className="gl-palets">
         {palets.map((palet) => {
-          const paletName = t(`undangan.template.${template}.palet.${palet}`);
+          const paletName = t(`undangan.palet.${palet}`);
 
           return (
             <li key={palet}>

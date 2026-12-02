@@ -12,6 +12,11 @@ const TEMPLATE_COMPONENTS = {
 
     return { default: module.BukuTamu };
   }),
+  karcis: lazy(async () => {
+    const module = await import("@/features/undangan/karcis/karcis");
+
+    return { default: module.Karcis };
+  }),
 } as const satisfies Record<
   TemplateId,
   LazyExoticComponent<ComponentType<TemplateProps>>

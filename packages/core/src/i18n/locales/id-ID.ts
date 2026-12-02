@@ -125,13 +125,28 @@ export default {
         name: "Buku Tamu",
         description:
           "Buku tamu resepsi. Nama tamu sudah tertulis di barisnya, dan tamu menjawab di baris itu.",
-        palet: {
-          garnet: "Garnet",
-          jade: "Giok",
-          indigo: "Nila",
-          plum: "Plum",
-        },
       },
+      karcis: {
+        name: "Karcis",
+        description:
+          "Karcis perjalanan menuju hari pernikahan. Nama tamu tercetak sebagai penumpang, setiap acara adalah satu sobekan karcis, dan jawaban tamu melubanginya.",
+        passenger: "Penumpang",
+        seats: "Kursi",
+        guestNumber: "No. tamu",
+        punched: "Jawaban untuk acara ini tersimpan.",
+        ucapanSubmit: "Kirim ucapan",
+        colophon: "Karcis ini dicetak dengan Ikrar.",
+        closedTitle: "Perjalanan ini sudah selesai.",
+      },
+    },
+    palet: {
+      garnet: "Garnet",
+      jade: "Giok",
+      indigo: "Nila",
+      plum: "Plum",
+      kereta: "Kereta",
+      senja: "Senja",
+      arang: "Arang",
     },
     gallery: {
       seoTitle: "Contoh undangan · Ikrar",

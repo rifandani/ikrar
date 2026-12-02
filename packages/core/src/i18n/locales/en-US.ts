@@ -125,13 +125,28 @@ export default {
         name: "Buku Tamu",
         description:
           "The reception guestbook. The guest's name is already written on their row, and the guest answers on that row.",
-        palet: {
-          garnet: "Garnet",
-          jade: "Jade",
-          indigo: "Indigo",
-          plum: "Plum",
-        },
       },
+      karcis: {
+        name: "Karcis",
+        description:
+          "A ticket to the wedding day. The guest's name is printed as the passenger, each event is one ticket stub, and the guest's answer punches it.",
+        passenger: "Passenger",
+        seats: "Seats",
+        guestNumber: "Guest no.",
+        punched: "The answer for this event is saved.",
+        ucapanSubmit: "Send wish",
+        colophon: "This ticket was printed with Ikrar.",
+        closedTitle: "This journey has ended.",
+      },
+    },
+    palet: {
+      garnet: "Garnet",
+      jade: "Jade",
+      indigo: "Indigo",
+      plum: "Plum",
+      kereta: "Kereta",
+      senja: "Senja",
+      arang: "Arang",
     },
     gallery: {
       seoTitle: "Sample invitations · Ikrar",

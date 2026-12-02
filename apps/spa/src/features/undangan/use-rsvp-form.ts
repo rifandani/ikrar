@@ -11,6 +11,7 @@ import {
 import {
   checkRsvp,
   initialLines,
+  isLineSaved,
   lineFor,
 } from "@/features/undangan/rsvp-form";
 import type { Line, Lines } from "@/features/undangan/rsvp-form";
@@ -63,7 +64,9 @@ export const useRsvpForm = ({
     };
   });
 
-  const [savedCount, setSavedCount] = useState(0);
+  const [savedLines, setSavedLines] = useState<Lines | null>(() =>
+    view.rsvp.answers.length > 0 ? initialLines(view) : null
+  );
 
   const submit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -101,7 +104,7 @@ export const useRsvpForm = ({
     setIsSaving(false);
 
     if (result.ok) {
-      setSavedCount((count) => count + 1);
+      setSavedLines(lines);
     }
 
     setStatus(
@@ -115,7 +118,7 @@ export const useRsvpForm = ({
     guestName,
     isOpen,
     isSaving,
-    savedCount,
+    isSaved: (acaraId: string) => isLineSaved(savedLines, lines, acaraId),
     lineOf: (acaraId: string): Line =>
       lineFor(lines, acaraId, view.guest.seatQuota),
     nameRef,

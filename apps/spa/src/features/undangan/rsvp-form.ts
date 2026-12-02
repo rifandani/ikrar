@@ -48,6 +48,23 @@ export const lineFor = (
   seatQuota: number
 ): Line => lines[acaraId] ?? toLine(undefined, seatQuota);
 
+export const isLineSaved = (
+  saved: Lines | null,
+  current: Lines,
+  acaraId: string
+): boolean => {
+  const before = saved?.[acaraId];
+  const now = current[acaraId];
+
+  return (
+    before !== undefined &&
+    now !== undefined &&
+    before.choice !== null &&
+    before.choice === now.choice &&
+    (now.choice === "no" || before.headcount === now.headcount)
+  );
+};
+
 export type RsvpCheck =
   | { readonly kind: "locked" }
   | { readonly kind: "nameRequired" }

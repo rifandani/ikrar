@@ -2,7 +2,11 @@ import { fc, test } from "@fast-check/vitest";
 import type { UndanganViewSchema } from "@workspace/core/undangan/schemas";
 import { describe, expect, it } from "vitest";
 
-import { checkRsvp, initialLines } from "@/features/undangan/rsvp-form";
+import {
+  checkRsvp,
+  initialLines,
+  isLineSaved,
+} from "@/features/undangan/rsvp-form";
 
 const beforeDeadline = new Date("2027-02-01T09:00:00+07:00");
 const afterDeadline = new Date("2027-02-12T09:00:00+07:00");
@@ -142,6 +146,59 @@ describe("checkRsvp", () => {
 
       expect(counts).toHaveLength(2);
       expect(Math.max(...counts)).toBeLessThanOrEqual(view.guest.seatQuota);
+    }
+  );
+});
+
+describe("isLineSaved", () => {
+  it("should mark an Acara as saved when the line did not change after the save", () => {
+    const saved = { akad: { choice: "yes" as const, headcount: 2 } };
+
+    const result = isLineSaved(saved, { ...saved }, "akad");
+
+    expect(result).toBe(true);
+  });
+
+  it("should not mark an Acara as saved before the first save", () => {
+    const result = isLineSaved(null, answerAll("yes"), "akad");
+
+    expect(result).toBe(false);
+  });
+
+  it("should unmark an Acara when the Tamu changes the headcount", () => {
+    const saved = { akad: { choice: "yes" as const, headcount: 2 } };
+
+    const result = isLineSaved(
+      saved,
+      { akad: { choice: "yes", headcount: 1 } },
+      "akad"
+    );
+
+    expect(result).toBe(false);
+  });
+
+  it("should ignore the headcount of an Acara that the Tamu does not attend", () => {
+    const saved = { akad: { choice: "no" as const, headcount: 2 } };
+
+    const result = isLineSaved(
+      saved,
+      { akad: { choice: "no", headcount: 1 } },
+      "akad"
+    );
+
+    expect(result).toBe(true);
+  });
+
+  test.prop([fc.integer(), fc.integer()])(
+    "should never mark an Acara without an answer as saved",
+    (before, after) => {
+      const result = isLineSaved(
+        { akad: { choice: null, headcount: before } },
+        { akad: { choice: null, headcount: after } },
+        "akad"
+      );
+
+      expect(result).toBe(false);
     }
   );
 });
