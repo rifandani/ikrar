@@ -18,6 +18,7 @@
     "./persistence/*": "./src/lib/persistence/*.ts",
     "./session/*": "./src/lib/session/*.ts",
     "./types/*": "./src/types/*.ts",
+    "./undangan/*": "./src/lib/undangan/*.ts",
     "./utils/*": "./src/utils/*.ts"
   },
   "scripts": {

@@ -98,11 +98,11 @@ describe("makeEnvVar", () => {
     "should give the allowed literals for a value that is not one of them",
     () =>
       Effect.gen(function* () {
-        const values = { VITE_OTEL_LOG_LEVEL: "LOUD" };
+        const values = { VITE_LOG_LEVEL: "LOUD" };
 
         const config = makeEnvVar({ values, fix: () => FIX })(
           Schema.Literals(["ERROR", "NONE"]),
-          "VITE_OTEL_LOG_LEVEL"
+          "VITE_LOG_LEVEL"
         );
 
         const error = yield* Effect.flip(
@@ -110,7 +110,7 @@ describe("makeEnvVar", () => {
         );
 
         expect(error.message).toBe(
-          `SourceError: Env variable VITE_OTEL_LOG_LEVEL is "LOUD". Expected "ERROR" | "NONE". Fix: ${FIX}.`
+          `SourceError: Env variable VITE_LOG_LEVEL is "LOUD". Expected "ERROR" | "NONE". Fix: ${FIX}.`
         );
       })
   );

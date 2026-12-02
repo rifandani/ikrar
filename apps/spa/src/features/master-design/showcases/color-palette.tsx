@@ -60,6 +60,34 @@ const contrastInk = ({ r, g, b }: Rgba): string => {
 
 const groups: { label: string; swatches: Swatch[] }[] = [
   {
+    label: "Stationery (DESIGN.md)",
+    swatches: [
+      { name: "page", bg: "bg-[#f3f5f7]" },
+      { name: "rule", bg: "bg-[#b9cfe7]" },
+      { name: "margin", bg: "bg-[#d6453d]" },
+      { name: "ink", bg: "bg-[#1f3fa8]" },
+      { name: "ink-deep", bg: "bg-[#19348c]" },
+      { name: "ink-black", bg: "bg-[#1d2028]" },
+      { name: "set", bg: "bg-[#17181c]" },
+      { name: "quiet", bg: "bg-[#414d6b]" },
+      { name: "alert", bg: "bg-[#b3232b]" },
+      { name: "print-white", bg: "bg-[#ffffff]" },
+    ],
+  },
+  {
+    label: "Bookcloth",
+    swatches: [
+      { name: "cloth-garnet", bg: "bg-[#6b1f2a]" },
+      { name: "cloth-garnet-lift", bg: "bg-[#7d2a36]" },
+      { name: "cloth-jade", bg: "bg-[#0f4d3f]" },
+      { name: "cloth-jade-lift", bg: "bg-[#1b5f4f]" },
+      { name: "cloth-indigo", bg: "bg-[#22305c]" },
+      { name: "cloth-indigo-lift", bg: "bg-[#2f3f70]" },
+      { name: "cloth-plum", bg: "bg-[#4a2340]" },
+      { name: "cloth-plum-lift", bg: "bg-[#5c3151]" },
+    ],
+  },
+  {
     label: "Surface",
     swatches: [
       { name: "background", bg: "bg-background" },
@@ -171,7 +199,7 @@ const SwatchTile = ({ name, bg }: Swatch) => {
     <div
       aria-label={name}
       className={cn(
-        "border-border flex h-16 min-w-24 items-center justify-center rounded-lg border px-1.5 font-mono text-[10px]",
+        "border-border flex h-16 min-w-24 items-center justify-center rounded-sm border px-1.5 font-mono text-[11px] tabular-nums",
         bg
       )}
       ref={setEl}
@@ -186,7 +214,7 @@ export const ColorPaletteShowcase = () => (
   <div className="flex flex-col gap-8">
     {groups.map((group) => (
       <div key={group.label}>
-        <h4 className="text-muted-foreground mb-3 text-sm font-medium">
+        <h4 className="font-display mb-3 text-lg font-medium italic">
           {group.label}
         </h4>
         <VariantGrid>

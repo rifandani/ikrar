@@ -6,11 +6,8 @@ import { logger } from "@workspace/core/utils/logger";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/components/ui/link";
 import { persistence } from "@/lib/layers/persistence";
-import { appRuntime } from "@/lib/layers/runtime";
 import { useTranslation } from "@/providers/i18n/context";
 import { queryClient } from "@/providers/query/client";
-import { TRACER_ROUTER_ON_ERROR } from "@/shared/constants/global";
-import { recordException, toReportedError } from "@/utils/telemetry";
 
 import { routeTree } from "../../routeTree.gen";
 import { sessionGate } from "./session-gate";
@@ -90,13 +87,7 @@ const NotFoundRoute = () => {
 export const router = createRouter({
   routeTree,
   defaultOnCatch: (error, errorInfo) => {
-    // oxlint-disable-next-line landmines/no-unowned-task -- appRuntime owns the fiber and interrupts it on dispose; recordException cannot fail
-    appRuntime.runFork(
-      recordException(
-        TRACER_ROUTER_ON_ERROR,
-        toReportedError(error, { componentStack: errorInfo.componentStack })
-      )
-    );
+    logger.error("router.onError", error, errorInfo.componentStack);
   },
   defaultNotFoundComponent: NotFoundRoute,
   defaultPendingComponent: PendingRoute,

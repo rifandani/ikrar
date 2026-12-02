@@ -77,7 +77,6 @@
   "ignoreDependencies": [
     "@stryker-mutator/core",
     "@stryker-mutator/vitest-runner",
-    "@opentelemetry/semantic-conventions",
     "msw",
     "@fast-check/vitest",
     "effect",

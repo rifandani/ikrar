@@ -1,9 +1,11 @@
+import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
+import { router } from "@/app/providers/router/client";
 import { useTranslation } from "@/providers/i18n/context";
-import { isOffline, resolveSwPrompt } from "@/utils/sw";
+import { isGuestPage, isOffline, resolveSwPrompt } from "@/utils/sw";
 
 const UPDATE_CHECK_PERIOD_MS = 60 * 60 * 1000;
 
@@ -90,6 +92,11 @@ const onRegisterError = (cause: unknown) => {
 export const ReloadPromptSw = () => {
   const { t } = useTranslation();
 
+  const isGuest = useRouterState({
+    router,
+    select: (state) => isGuestPage(state.matches.map((match) => match.routeId)),
+  });
+
   const periodicSync = useRef<PeriodicSyncOwner>({
     mounted: true,
     stop: null,
@@ -131,7 +138,11 @@ export const ReloadPromptSw = () => {
   });
 
   useEffect(() => {
-    const prompt = resolveSwPrompt({ needRefresh, offlineReady });
+    const prompt = resolveSwPrompt({
+      isGuest,
+      needRefresh,
+      offlineReady,
+    });
 
     if (!prompt) {
       return;
@@ -153,8 +164,8 @@ export const ReloadPromptSw = () => {
         },
       }),
     });
-    // oxlint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies -- the toast shows only when the service worker state changes
-  }, [offlineReady, needRefresh]);
+    // oxlint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies -- the toast shows only when the service worker state or the guest page flag changes
+  }, [offlineReady, needRefresh, isGuest]);
 
   return <aside id="ReloadPromptSW" className="hidden" />;
 };

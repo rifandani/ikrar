@@ -32,7 +32,8 @@ export const badgeStyles = tv({
   },
   defaultVariants: {
     intent: "primary",
-    isCircle: true,
+    // The Near-Square Rule (DESIGN.md): no pills unless a caller opts in.
+    isCircle: false,
   },
 })
 

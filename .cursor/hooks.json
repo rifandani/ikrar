@@ -17,6 +17,13 @@
         "command": "bash -c 'bun lint:fix 2>&1 | tail -50 >&2; exit ${PIPESTATUS[0]}'",
         "timeout": 5
       }
+    ],
+    "postToolUse": [
+      {
+        "command": "[ ! -f \".cursor/skills/impeccable/scripts/impeccable\" ] || \".cursor/skills/impeccable/scripts/impeccable\" hook",
+        "matcher": "^Write$",
+        "timeout": 5
+      }
     ]
   }
 }

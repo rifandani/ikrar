@@ -11,7 +11,6 @@ import { AppQueryProvider } from "@/providers/query/provider";
 import { ReloadPromptSw } from "@/providers/reload-prompt-sw";
 import { ThemeClass } from "@/providers/theme-class";
 import { AppToastProvider } from "@/providers/toast/provider";
-import { TRACER_REACT_ENTRY } from "@/shared/constants/global";
 
 export const Entry = () => (
   <StrictMode>
@@ -23,7 +22,7 @@ export const Entry = () => (
             <AppI18nProvider>
               <AppToastProvider>
                 <Suspense
-                  name={TRACER_REACT_ENTRY}
+                  name="reactEntry"
                   fallback={<Loader className="size-4.5" variant="spin" />}
                 >
                   <AppRouterProvider />

@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MasterDesignRouteImport } from './routes/master-design'
+import { Route as SlugIndexRouteImport } from './routes/$slug.index'
+import { Route as SlugCodeRouteImport } from './routes/$slug.$code'
+import { Route as ContohBukuTamuRouteImport } from './routes/contoh.buku-tamu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +31,81 @@ const MasterDesignRoute = MasterDesignRouteImport.update({
   path: '/master-design',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlugIndexRoute = SlugIndexRouteImport.update({
+  id: '/$slug/',
+  path: '/$slug/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SlugCodeRoute = SlugCodeRouteImport.update({
+  id: '/$slug/$code',
+  path: '/$slug/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContohBukuTamuRoute = ContohBukuTamuRouteImport.update({
+  id: '/contoh/buku-tamu',
+  path: '/contoh/buku-tamu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/master-design': typeof MasterDesignRoute
+  '/$slug/$code': typeof SlugCodeRoute
+  '/contoh/buku-tamu': typeof ContohBukuTamuRoute
+  '/$slug/': typeof SlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/master-design': typeof MasterDesignRoute
+  '/$slug/$code': typeof SlugCodeRoute
+  '/contoh/buku-tamu': typeof ContohBukuTamuRoute
+  '/$slug': typeof SlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/master-design': typeof MasterDesignRoute
+  '/$slug/$code': typeof SlugCodeRoute
+  '/contoh/buku-tamu': typeof ContohBukuTamuRoute
+  '/$slug/': typeof SlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/master-design'
+  fullPaths:
+    | '/'
+    | '/login'
+    | '/master-design'
+    | '/$slug/$code'
+    | '/contoh/buku-tamu'
+    | '/$slug/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/master-design'
-  id: '__root__' | '/' | '/login' | '/master-design'
+  to:
+    | '/'
+    | '/login'
+    | '/master-design'
+    | '/$slug/$code'
+    | '/contoh/buku-tamu'
+    | '/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/login'
+    | '/master-design'
+    | '/$slug/$code'
+    | '/contoh/buku-tamu'
+    | '/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LoginRoute: typeof LoginRoute
   MasterDesignRoute: typeof MasterDesignRoute
+  SlugCodeRoute: typeof SlugCodeRoute
+  ContohBukuTamuRoute: typeof ContohBukuTamuRoute
+  SlugIndexRoute: typeof SlugIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +131,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MasterDesignRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$slug/': {
+      id: '/$slug/'
+      path: '/$slug'
+      fullPath: '/$slug/'
+      preLoaderRoute: typeof SlugIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$slug/$code': {
+      id: '/$slug/$code'
+      path: '/$slug/$code'
+      fullPath: '/$slug/$code'
+      preLoaderRoute: typeof SlugCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contoh/buku-tamu': {
+      id: '/contoh/buku-tamu'
+      path: '/contoh/buku-tamu'
+      fullPath: '/contoh/buku-tamu'
+      preLoaderRoute: typeof ContohBukuTamuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +159,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LoginRoute: LoginRoute,
   MasterDesignRoute: MasterDesignRoute,
+  SlugCodeRoute: SlugCodeRoute,
+  ContohBukuTamuRoute: ContohBukuTamuRoute,
+  SlugIndexRoute: SlugIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

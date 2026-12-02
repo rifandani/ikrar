@@ -71,11 +71,11 @@ const CatalogNavLink = ({
       aria-current={isActive ? "location" : undefined}
       ref={isActive ? followActiveLink : undefined}
       className={cn(
-        "-ml-px block truncate rounded-r-md border-l border-transparent py-1.5 pr-3 pl-4 text-sm transition-colors duration-150",
-        "text-muted-foreground hover:border-muted-foreground/50 hover:text-foreground",
-        "focus-visible:inset-ring-ring/70 outline-hidden focus-visible:inset-ring-2 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-[Highlight]",
+        "block truncate rounded-xs px-3 py-1 text-[15px]/6 underline-offset-5 transition-colors duration-150",
+        "text-sidebar-foreground/78 hover:bg-sidebar-accent hover:text-sidebar-foreground",
+        "focus-visible:outline-sidebar-ring outline-hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dashed forced-colors:focus-visible:outline-[Highlight]",
         isActive &&
-          "border-primary bg-primary-subtle text-primary-subtle-foreground hover:border-primary hover:text-primary-subtle-foreground font-medium"
+          "text-sidebar-foreground font-semibold underline decoration-[1.5px]"
       )}
       href={`#${entry.id}`}
       onClick={(event) => {
@@ -108,20 +108,20 @@ const CatalogNavGroup = ({
     <div>
       <div
         className={cn(
-          "bg-sidebar sticky top-0 z-10 flex items-baseline justify-between gap-2 px-3 pt-5 pb-2 text-xs font-semibold tracking-wide uppercase transition-colors duration-150",
-          isCurrent ? "text-foreground" : "text-muted-foreground"
+          "font-display flex items-baseline justify-between gap-2 px-3 pt-6 pb-1 text-lg/8 font-medium italic transition-opacity duration-150",
+          isCurrent ? "opacity-100" : "opacity-78"
         )}
         id={labelId}
       >
         <span className="truncate">{category.name}</span>
         <span
           aria-hidden
-          className="text-muted-foreground font-mono font-medium tabular-nums"
+          className="font-sans text-sm font-normal not-italic tabular-nums opacity-78"
         >
           {category.entries.length}
         </span>
       </div>
-      <ul aria-labelledby={labelId} className="border-border ml-3 border-l">
+      <ul aria-labelledby={labelId}>
         {category.entries.map((entry) => (
           <CatalogNavLink
             entry={entry}
@@ -146,10 +146,10 @@ export const CatalogNav = ({
   return (
     <nav
       aria-label="Components"
-      className="h-full overflow-y-auto overscroll-contain px-3 pb-6"
+      className="h-[calc(100%-4rem)] [scrollbar-color:var(--sidebar-accent)_transparent] overflow-y-auto overscroll-contain px-3 pb-6"
     >
       {visible.length === 0 ? (
-        <p className="text-muted-foreground px-3 pt-5 text-sm">
+        <p className="text-sidebar-foreground/86 px-3 pt-5 text-sm">
           No components match “{filter.trim()}”.
         </p>
       ) : (

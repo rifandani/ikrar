@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchField, SearchInput } from "@/components/ui/search-field";
+import weave from "@/features/landing/assets/bookcloth-weave.webp";
 import { useScrollSpy } from "@/hooks/use-scroll-spy";
 
 import { CatalogNav } from "./catalog-nav";
@@ -24,15 +25,26 @@ export const MasterDesignCatalog = () => {
 
   return (
     <div className="bg-background text-foreground flex min-h-svh w-full">
-      <aside className="bg-sidebar sticky top-0 hidden h-svh w-64 shrink-0 border-r md:block">
+      <aside
+        className="bg-sidebar text-sidebar-foreground sticky top-0 hidden h-svh w-64 shrink-0 bg-size-[240px_240px] md:block"
+        style={{ backgroundImage: `url(${weave})` }}
+      >
+        <a
+          className="font-display flex min-h-16 items-center px-6 text-2xl font-semibold tracking-[0.02em] outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current"
+          href="/"
+        >
+          Ikrar
+        </a>
         <CatalogNav activeId={activeId} filter={filter} onNavigate={scrollTo} />
       </aside>
 
       <main className="min-w-0 flex-1">
-        <header className="bg-background/80 sticky top-0 z-20 flex items-center gap-4 border-b px-6 py-3 backdrop-blur">
-          <div>
-            <h1 className="text-lg font-semibold">Component Catalog</h1>
-            <p className="text-muted-foreground text-xs">
+        <header className="bg-background/90 border-border sticky top-0 z-20 flex min-h-16 flex-wrap items-center gap-x-6 gap-y-2 border-b px-6 py-3 backdrop-blur">
+          <div className="flex items-baseline gap-3">
+            <h1 className="font-display text-2xl/8 font-semibold">
+              Master design
+            </h1>
+            <p className="text-muted-foreground text-sm tabular-nums">
               {entryIds.length} components · dev only
             </p>
           </div>
@@ -49,13 +61,13 @@ export const MasterDesignCatalog = () => {
           </div>
         </header>
 
-        <div className="mx-auto flex max-w-7xl flex-col gap-16 px-6 py-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-24 px-6 py-12">
           {categories.map((category) => (
             <section key={category.id}>
-              <h2 className="text-muted-foreground mb-6 border-b pb-2 text-sm font-semibold tracking-wide uppercase">
+              <h2 className="font-display border-border mb-10 border-b pb-4 text-4xl/[1.1] font-medium tracking-[-0.01em] sm:text-5xl/[1.1]">
                 {category.name}
               </h2>
-              <div className="flex flex-col gap-12">
+              <div className="flex flex-col gap-16">
                 {category.entries.map((entry) => (
                   <section
                     className="scroll-mt-24"
@@ -63,7 +75,9 @@ export const MasterDesignCatalog = () => {
                     id={entry.id}
                     key={entry.id}
                   >
-                    <h3 className="mb-4 text-xl font-semibold">{entry.name}</h3>
+                    <h3 className="font-display mb-6 text-2xl/8 font-semibold">
+                      {entry.name}
+                    </h3>
                     <entry.Showcase />
                   </section>
                 ))}

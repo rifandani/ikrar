@@ -19,20 +19,20 @@ tester.run("effect-config/no-scattered-read-env", rule, {
       filename: "apps/spa/src/lib/layers/env.ts",
     },
     {
-      code: "const endpoint = readEnv(EnvConfig.otelEndpoint);",
-      filename: "apps/spa/src/lib/layers/telemetry.ts",
+      code: "const baseUrl = readEnv(EnvConfig.apiBaseUrl);",
+      filename: "apps/spa/src/lib/layers/http.ts",
     },
     {
       code: "readEnv(allEnvVars(EnvConfig));",
       filename: "apps/admin/src/lib/layers/env.ts",
     },
     {
-      code: "const endpoint = readEnv(EnvConfig.otelEndpoint);",
-      filename: "apps/spa/src/lib/layers/telemetry/exporters.ts",
+      code: "const baseUrl = readEnv(EnvConfig.apiBaseUrl);",
+      filename: "apps/spa/src/lib/layers/http/client.ts",
     },
     {
-      code: "const endpoint = readEnv(EnvConfig.otelEndpoint);",
-      filename: "C:\\repo\\apps\\spa\\src\\lib\\layers\\telemetry.ts",
+      code: "const baseUrl = readEnv(EnvConfig.apiBaseUrl);",
+      filename: "C:\\repo\\apps\\spa\\src\\lib\\layers\\http.ts",
     },
     {
       code: "const appUrl = env.appUrl;",
