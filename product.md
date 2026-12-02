@@ -1,8 +1,14 @@
 # Product
 
+<!-- impeccable:product-schema 1 -->
+
 **Ikrar** — _Dari janji hingga kenangan_ (From the promise to the memories).
 
 Domain terms (Pernikahan, Mempelai, Acara, Undangan, Tamu, Ucapan, Amplop…) have their definitions in [GLOSSARY.md](./GLOSSARY.md).
+
+## Platform
+
+web
 
 ## Vision
 
@@ -15,6 +21,20 @@ Ikrar is the home of an Indonesian wedding, from the first invitation to the las
 - **Wedding Organizers (later)**: a possible B2B channel. Not in the MVP.
 
 Market: Indonesia first. Language: Bahasa Indonesia first, then English.
+
+## Positioning
+
+Two claims, in this order:
+
+1. **Personal and private (the MVP proof).** Each Tamu gets an unguessable Link Personal. The link shows only the Acara that the Tamu is invited to, and their seat quota. The Undangan is unlisted and `noindex`, the data obeys UU PDP, and Ikrar never holds guest money.
+2. **The whole journey (the long-term position).** One home from Janji to Hari H to Kenangan: invitation, RSVP, check-in at the venue, and the memories after the day. Most invitation services stop at the invitation page.
+
+## Operating Context
+
+- The couple works in a dashboard, mostly on a phone, over weeks before the wedding. They fill in the data, manage Tamu, and send each Link Personal with a ready `wa.me` WhatsApp message.
+- Guests open the Undangan from WhatsApp or Instagram, usually inside the in-app browser of that app. Many guests are older family members (parents, grandparents). Many guests use low-end Android phones on slow or expensive mobile data.
+- Bahasa Indonesia is the first language of the product. English comes next.
+- Repository: one client-side SPA (`apps/spa`, Vite + React 19 + React Aria / Intent UI, PWA, `id-ID` and `en-US` i18n) and a shared `@workspace/core` package. The SPA calls an API at `VITE_API_BASE_URL`; the API is not in this repository.
 
 ## Core features
 
@@ -90,3 +110,33 @@ The MVP is a mobile-first web app (no native app). It covers the **Janji** stage
 - **Revenue**: ≥ 10% of published Pernikahan buy a paid package.
 - **Growth loop**: ≥ 20% of new couples first came from an Undangan that they saw as a guest.
 - **Validation goal**: 100 published Undangan in the first 3 months after launch.
+
+## Brand Commitments
+
+- Name: **Ikrar**. Tagline: _Dari janji hingga kenangan_.
+- Personality: elegant and romantic (from the Vision).
+- The journey names Janji, Hari H and Kenangan are part of the brand language.
+- Logo: two interlocked ivory rings on garnet bookcloth (`#6b1f2a`). The source is `apps/spa/public/favicon.svg`. No wordmark, color system or voice guide exists yet.
+
+## Evidence on Hand
+
+- No real couples, Undangan, Templates, wedding photos, testimonials, reviews, press or usage numbers exist yet. Future work must not invent them. Sample content must look like sample content.
+- The favicon, PWA icons and `og.png` in `apps/spa/public/` use the Ikrar logo. Regenerate the icons from `favicon.svg` with `bun spa pwa-assets:gen`. The screenshots in `apps/spa/public/` still come from the "Bulletproof React.js 19 Template". They are not Ikrar brand assets.
+- The current `apps/spa/DESIGN.md` and `.impeccable/design.json` record the visual world of that template ("instrument blue on a calibration bench"). They are not an Ikrar visual direction.
+- Package prices are not decided.
+
+## Product Principles
+
+1. **Each guest is personal.** A Tamu sees their own name, their own Acara and their own seat quota. Never a generic page when a Link Personal exists.
+2. **Private by default.** Unlisted, `noindex`, minimum data, UU PDP rights for the couple. Privacy is a feature, not a setting.
+3. **The guest never works hard.** No account, no login, a few taps to RSVP, on any phone and in any in-app browser.
+4. **Honest about money.** Amplop only shows payment details. Never show a gift confirmation as proof of payment.
+5. **The Undangan is the growth loop.** Each Undangan is the first contact with Ikrar for a future couple, so its quality sells the product.
+
+## Accessibility & Inclusion
+
+- Standard: WCAG 2.2 level AA for the couple dashboard and the Undangan.
+- Older guests: text must be large and easy to read, contrast must be clear, and the RSVP must be simple. Templates cannot make text too small or too light to read.
+- Low-end phones and slow data: the Undangan must load fast. Photos, music and fonts must not block the first view of names, dates and venue.
+- In-app browsers: the Undangan must work fully in the WhatsApp and Instagram in-app browsers.
+- Keyboard and screen-reader use stays possible through React Aria Components.

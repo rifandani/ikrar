@@ -7,7 +7,7 @@ export const locales = ["en-us", "id-id"] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = "en-us";
+export const defaultLocale: Locale = "id-id";
 
 export const localeSchema = Schema.Literals(locales);
 

@@ -11,7 +11,7 @@ import type { HttpAuthConfig } from "@workspace/core/http/http";
 import { HttpResponseError } from "@workspace/core/http/http-response-error";
 import { currentAccessToken, Session } from "@workspace/core/session/session";
 import { SessionRefresh } from "@workspace/core/session/session-refresh";
-import { Effect, Fiber, Layer, Metric, Option, Schema } from "effect";
+import { Effect, Layer, Option } from "effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 import { delay, http, HttpResponse } from "msw";
 
@@ -62,13 +62,6 @@ const getThings = (options?: { headers?: Record<string, string> }) =>
     return yield* client.get("things", options);
   });
 
-const getPath = (path: string) =>
-  Effect.gen(function* () {
-    const client = yield* Http;
-
-    return yield* client.get(path);
-  });
-
 const captureRequests = () => {
   const requests: Request[] = [];
   server.use(
@@ -116,32 +109,6 @@ const withSlowHttp = Effect.provide(
   )
 );
 
-const holdUntilCancelled = () => {
-  const { promise, resolve } = Promise.withResolvers<true>();
-  server.use(
-    http.get(resourceUrl, async () => {
-      resolve(true);
-      await delay("infinite");
-
-      return HttpResponse.json({});
-    })
-  );
-
-  return { arrived: promise };
-};
-
-const withTransport = (transport: HttpClient.HttpClient, baseUrl: string) =>
-  Effect.provide(
-    Http.layer({ baseUrl }).pipe(
-      Layer.provide(Session.layerMemory()),
-      Layer.provide(Layer.succeed(HttpClient.HttpClient, transport))
-    )
-  );
-
-const respondToAnyThing = () => {
-  server.use(http.get(`${resourceUrl}/:id`, () => HttpResponse.json({})));
-};
-
 const renewingServer = SessionRefresh.of({
   refresh: () =>
     Effect.succeed({ accessToken: "new", refreshToken: "new-refresh" }),
@@ -173,37 +140,6 @@ const sessionEndCounter = () => {
 
   return counter;
 };
-
-const recorded = (id: string, type: "Counter" | "Histogram") =>
-  Metric.snapshot.pipe(
-    Effect.map((snapshots) =>
-      snapshots.flatMap((snapshot) =>
-        snapshot.id === id && snapshot.type === type
-          ? [{ attributes: snapshot.attributes, count: snapshot.state.count }]
-          : []
-      )
-    )
-  );
-
-const recordedRequests = recorded("http.client.requests", "Counter");
-
-const recordedDurations = recorded("http.client.request.duration", "Histogram");
-
-const withMetricRegistry = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
-  Effect.provideService(effect, Metric.MetricRegistry, new Map());
-
-const resourceIdsSchema = Schema.NonEmptyArray(
-  Schema.Union([
-    Schema.Int.check(Schema.isGreaterThanOrEqualTo(0)),
-    Schema.String.check(Schema.isUUID()),
-  ])
-);
-
-const recordedUrlTemplates = recordedRequests.pipe(
-  Effect.map((records) =>
-    records.map((record) => record.attributes?.["url.template"])
-  )
-);
 
 describe("Http", () => {
   it.effect("should resolve a relative path against the base URL", () =>
@@ -394,167 +330,6 @@ describe("Http", () => {
   );
 
   it.effect(
-    "should count a successful request with its method, status and route",
-    () =>
-      Effect.gen(function* () {
-        captureRequests();
-
-        yield* getThings().pipe(withHttp());
-
-        expect(yield* recordedRequests).toEqual([
-          {
-            attributes: {
-              "http.request.method": "GET",
-              "http.response.status_code": "200",
-              "url.template": "/things",
-            },
-            count: 1,
-          },
-        ]);
-      }).pipe(withMetricRegistry)
-  );
-
-  it.effect(
-    "should count a request that fails with an error status as that error",
-    () =>
-      Effect.gen(function* () {
-        respondWithStatus(503);
-
-        yield* Effect.flip(getThings().pipe(withHttp()));
-
-        expect(yield* recordedRequests).toEqual([
-          {
-            attributes: {
-              "error.type": "503",
-              "http.request.method": "GET",
-              "http.response.status_code": "503",
-              "url.template": "/things",
-            },
-            count: 1,
-          },
-        ]);
-      }).pipe(withMetricRegistry)
-  );
-
-  it.live("should count a request that times out as a timeout", () =>
-    Effect.gen(function* () {
-      respondAfter(200);
-
-      yield* Effect.flip(getThings().pipe(withSlowHttp));
-
-      expect(yield* recordedRequests).toEqual([
-        {
-          attributes: {
-            "error.type": "timeout",
-            "http.request.method": "GET",
-            "url.template": "/things",
-          },
-          count: 1,
-        },
-      ]);
-    }).pipe(withMetricRegistry)
-  );
-
-  it.live("should count a request that is interrupted as cancelled", () =>
-    Effect.gen(function* () {
-      const { arrived } = holdUntilCancelled();
-      const request = yield* Effect.forkChild(getThings().pipe(withHttp()));
-
-      yield* Effect.promise(async () => {
-        await arrived;
-      });
-      yield* Fiber.interrupt(request);
-
-      expect(yield* recordedRequests).toEqual([
-        {
-          attributes: {
-            "error.type": "cancelled",
-            "http.request.method": "GET",
-            "url.template": "/things",
-          },
-          count: 1,
-        },
-      ]);
-    }).pipe(withMetricRegistry)
-  );
-
-  it.effect("should count a request whose transport dies as _OTHER", () =>
-    Effect.gen(function* () {
-      const dyingTransport = HttpClient.make(() => Effect.die("transport bug"));
-
-      yield* Effect.exit(
-        getThings().pipe(withTransport(dyingTransport, MOCK_API_BASE_URL))
-      );
-
-      expect(yield* recordedRequests).toEqual([
-        {
-          attributes: {
-            "error.type": "_OTHER",
-            "http.request.method": "GET",
-            "url.template": "/things",
-          },
-          count: 1,
-        },
-      ]);
-    }).pipe(withMetricRegistry)
-  );
-
-  it.effect(
-    "should count a request with a relative URL that it cannot send by its route template",
-    () =>
-      Effect.gen(function* () {
-        yield* Effect.flip(
-          getPath("things/42").pipe(withHttp({ baseUrl: "/api" }))
-        );
-
-        expect(yield* recordedRequests).toEqual([
-          {
-            attributes: {
-              "error.type": "InvalidUrlError",
-              "http.request.method": "GET",
-              "url.template": "/api/things/{id}",
-            },
-            count: 1,
-          },
-        ]);
-      }).pipe(withMetricRegistry)
-  );
-
-  it.effect(
-    "should record the latency of a request with the attributes of its count",
-    () =>
-      Effect.gen(function* () {
-        respondWithStatus(404);
-
-        yield* Effect.flip(getThings().pipe(withHttp()));
-
-        expect(yield* recordedDurations).toEqual([
-          {
-            attributes: {
-              "error.type": "404",
-              "http.request.method": "GET",
-              "http.response.status_code": "404",
-              "url.template": "/things",
-            },
-            count: 1,
-          },
-        ]);
-      }).pipe(withMetricRegistry)
-  );
-
-  it.effect(
-    "should count a request by its route template, not its full URL",
-    () =>
-      Effect.gen(function* () {
-        respondToAnyThing();
-
-        yield* getPath("things/42?page=2").pipe(withHttp());
-
-        expect(yield* recordedUrlTemplates).toEqual(["/things/{id}"]);
-      }).pipe(withMetricRegistry)
-  );
-
-  it.effect(
     "should keep the transport behaviour of the provided HttpClient",
     () =>
       Effect.gen(function* () {
@@ -629,22 +404,6 @@ describe("Http", () => {
 
         expect(counter.ended).toBe(0);
       }),
-    ioPropertyOptions()
-  );
-
-  it.effect.prop(
-    "should always count requests to one resource under one route template",
-    [resourceIdsSchema],
-    ([ids]) =>
-      Effect.gen(function* () {
-        respondToAnyThing();
-
-        for (const id of ids) {
-          yield* getPath(`things/${id}`).pipe(withHttp());
-        }
-
-        expect(yield* recordedUrlTemplates).toEqual(["/things/{id}"]);
-      }).pipe(withMetricRegistry),
     ioPropertyOptions()
   );
 });

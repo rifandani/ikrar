@@ -1,18 +1,29 @@
 export const isOffline = () => "onLine" in navigator && !navigator.onLine;
 
+const GUEST_ROUTE_IDS = new Set([
+  "/$slug/",
+  "/$slug/$code",
+  "/contoh/buku-tamu",
+]);
+
+export const isGuestPage = (routeIds: readonly string[]) =>
+  routeIds.some((routeId) => GUEST_ROUTE_IDS.has(routeId));
+
 export interface SwPrompt {
   messageKey: "appReady" | "newContentAvailable";
   canReload: boolean;
 }
 
 export const resolveSwPrompt = ({
+  isGuest = false,
   needRefresh,
   offlineReady,
 }: {
+  isGuest?: boolean;
   needRefresh: boolean;
   offlineReady: boolean;
 }): SwPrompt | null => {
-  if (!(needRefresh || offlineReady)) {
+  if (isGuest || !(needRefresh || offlineReady)) {
     return null;
   }
 

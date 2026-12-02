@@ -33,9 +33,7 @@ describe("login route", () => {
     await expect
       .element(page.getByRole("link", { name: /register|daftar/iu }))
       .toBeVisible();
-    await expect
-      .element(page.getByLabelText(/cool react logo/iu))
-      .toBeVisible();
+    await expect.element(page.getByLabelText(/ikrar logo/iu)).toBeVisible();
   });
 
   test("valid credentials sign the person in and open the Home page", async () => {

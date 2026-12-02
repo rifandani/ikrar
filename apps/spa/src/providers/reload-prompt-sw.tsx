@@ -87,7 +87,7 @@ const onRegisterError = (cause: unknown) => {
   console.error("🛑 Service Worker registration error", cause);
 };
 
-export const ReloadPromptSw = () => {
+export const ReloadPromptSw = ({ isGuest }: { isGuest: boolean }) => {
   const { t } = useTranslation();
 
   const periodicSync = useRef<PeriodicSyncOwner>({
@@ -131,7 +131,11 @@ export const ReloadPromptSw = () => {
   });
 
   useEffect(() => {
-    const prompt = resolveSwPrompt({ needRefresh, offlineReady });
+    const prompt = resolveSwPrompt({
+      isGuest,
+      needRefresh,
+      offlineReady,
+    });
 
     if (!prompt) {
       return;
@@ -153,8 +157,8 @@ export const ReloadPromptSw = () => {
         },
       }),
     });
-    // oxlint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies -- the toast shows only when the service worker state changes
-  }, [offlineReady, needRefresh]);
+    // oxlint-disable-next-line react-hooks/exhaustive-deps, react/exhaustive-effect-dependencies -- the toast shows only when the service worker state or the guest page flag changes
+  }, [offlineReady, needRefresh, isGuest]);
 
   return <aside id="ReloadPromptSW" className="hidden" />;
 };

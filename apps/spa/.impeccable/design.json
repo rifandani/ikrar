@@ -1,655 +1,635 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-18T13:47:03Z",
-  "title": "Design System: ikrar",
+  "generatedAt": "2026-12-02T12:00:00.000Z",
+  "title": "Design System: Ikrar",
   "extensions": {
     "colorMeta": {
-      "instrument-blue": {
-        "role": "primary",
-        "displayName": "Instrument Blue",
-        "canonical": "oklch(0.546 0.245 262.881)",
-        "tonalRamp": [
-          "oklch(0.28 0.16 264)",
-          "oklch(0.38 0.20 264)",
-          "oklch(0.488 0.243 264.376)",
-          "oklch(0.546 0.245 262.881)",
-          "oklch(0.623 0.214 259.815)",
-          "oklch(0.707 0.165 254.624)",
-          "oklch(0.809 0.105 251.813)",
-          "oklch(0.882 0.059 254.128)"
-        ]
-      },
-      "instrument-blue-fg": {
-        "role": "primary",
-        "displayName": "On-Primary",
-        "canonical": "oklch(1 0 0)",
-        "tonalRamp": [
-          "oklch(0.15 0 0)",
-          "oklch(0.25 0 0)",
-          "oklch(0.40 0 0)",
-          "oklch(0.55 0 0)",
-          "oklch(0.70 0 0)",
-          "oklch(0.82 0 0)",
-          "oklch(0.92 0 0)",
-          "oklch(1 0 0)"
-        ]
-      },
-      "instrument-blue-subtle": {
-        "role": "primary",
-        "displayName": "Instrument Wash",
-        "canonical": "oklch(0.623 0.214 259.815 / 0.15)",
-        "tonalRamp": [
-          "oklch(0.28 0.16 264 / 0.15)",
-          "oklch(0.38 0.20 264 / 0.15)",
-          "oklch(0.488 0.243 264.376 / 0.15)",
-          "oklch(0.546 0.245 262.881 / 0.15)",
-          "oklch(0.623 0.214 259.815 / 0.15)",
-          "oklch(0.707 0.165 254.624 / 0.15)",
-          "oklch(0.809 0.105 251.813 / 0.15)",
-          "oklch(0.882 0.059 254.128 / 0.15)"
-        ]
-      },
-      "instrument-blue-subtle-fg": {
-        "role": "primary",
-        "displayName": "Instrument Ink",
-        "canonical": "oklch(0.488 0.243 264.376)",
-        "tonalRamp": [
-          "oklch(0.28 0.16 264)",
-          "oklch(0.38 0.20 264)",
-          "oklch(0.488 0.243 264.376)",
-          "oklch(0.546 0.245 262.881)",
-          "oklch(0.623 0.214 259.815)",
-          "oklch(0.707 0.165 254.624)",
-          "oklch(0.809 0.105 251.813)",
-          "oklch(0.882 0.059 254.128)"
-        ]
-      },
-      "paper": {
+      "page": {
         "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "oklch(1 0 0)",
+        "displayName": "Folio White",
+        "canonical": "#f3f5f7",
         "tonalRamp": [
-          "oklch(0.181 0.005 285.823)",
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.55 0.01 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.92 0.004 286.32)",
-          "oklch(0.967 0.001 286.375)",
-          "oklch(1 0 0)"
+          "oklch(15% 0.001 247.9)",
+          "oklch(26.4% 0.001 247.9)",
+          "oklch(37.9% 0.002 247.9)",
+          "oklch(49.3% 0.003 247.9)",
+          "oklch(60.7% 0.003 247.9)",
+          "oklch(72.1% 0.002 247.9)",
+          "oklch(83.6% 0.001 247.9)",
+          "oklch(95% 0.001 247.9)"
         ]
       },
-      "cool-graphite": {
+      "rule": {
         "role": "neutral",
-        "displayName": "Cool Graphite",
-        "canonical": "oklch(0.21 0.006 285.885)",
+        "displayName": "Ruling Blue",
+        "canonical": "#b9cfe7",
         "tonalRamp": [
-          "oklch(0.141 0.005 285.823)",
-          "oklch(0.181 0.005 285.823)",
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.552 0.016 285.938)",
-          "oklch(0.705 0.015 286.067)",
-          "oklch(0.85 0.008 286)",
-          "oklch(0.985 0 0)"
+          "oklch(15% 0.006 250.6)",
+          "oklch(26.4% 0.017 250.6)",
+          "oklch(37.9% 0.029 250.6)",
+          "oklch(49.3% 0.04 250.6)",
+          "oklch(60.7% 0.04 250.6)",
+          "oklch(72.1% 0.029 250.6)",
+          "oklch(83.6% 0.017 250.6)",
+          "oklch(95% 0.006 250.6)"
         ]
       },
-      "violet-paper": {
+      "margin": {
+        "role": "tertiary",
+        "displayName": "Margin Red",
+        "canonical": "#d6453d",
+        "tonalRamp": [
+          "oklch(15% 0.027 27.3)",
+          "oklch(26.4% 0.075 27.3)",
+          "oklch(37.9% 0.127 27.3)",
+          "oklch(49.3% 0.18 27.3)",
+          "oklch(60.7% 0.18 27.3)",
+          "oklch(72.1% 0.127 27.3)",
+          "oklch(83.6% 0.075 27.3)",
+          "oklch(95% 0.027 27.3)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ballpoint Blue",
+        "canonical": "#1f3fa8",
+        "tonalRamp": [
+          "oklch(15% 0.026 265.9)",
+          "oklch(26.4% 0.071 265.9)",
+          "oklch(37.9% 0.12 265.9)",
+          "oklch(49.3% 0.169 265.9)",
+          "oklch(60.7% 0.169 265.9)",
+          "oklch(72.1% 0.12 265.9)",
+          "oklch(83.6% 0.071 265.9)",
+          "oklch(95% 0.026 265.9)"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Pressed Blue",
+        "canonical": "#19348c",
+        "tonalRamp": [
+          "oklch(15% 0.022 265.9)",
+          "oklch(26.4% 0.061 265.9)",
+          "oklch(37.9% 0.104 265.9)",
+          "oklch(49.3% 0.147 265.9)",
+          "oklch(60.7% 0.147 265.9)",
+          "oklch(72.1% 0.104 265.9)",
+          "oklch(83.6% 0.061 265.9)",
+          "oklch(95% 0.022 265.9)"
+        ]
+      },
+      "ink-black": {
         "role": "neutral",
-        "displayName": "Violet Paper",
-        "canonical": "oklch(0.967 0.001 286.375)",
+        "displayName": "Ink Black",
+        "canonical": "#1d2028",
         "tonalRamp": [
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.244 0.006 286.033)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.55 0.01 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.92 0.004 286.32)",
-          "oklch(0.967 0.001 286.375)",
-          "oklch(0.995 0 0)"
+          "oklch(15% 0.002 269)",
+          "oklch(26.4% 0.007 269)",
+          "oklch(37.9% 0.011 269)",
+          "oklch(49.3% 0.016 269)",
+          "oklch(60.7% 0.016 269)",
+          "oklch(72.1% 0.011 269)",
+          "oklch(83.6% 0.007 269)",
+          "oklch(95% 0.002 269)"
         ]
       },
-      "muted-ink": {
+      "set": {
         "role": "neutral",
-        "displayName": "Muted Ink",
-        "canonical": "oklch(0.552 0.016 285.938)",
+        "displayName": "Set Black",
+        "canonical": "#17181c",
         "tonalRamp": [
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.45 0.014 286)",
-          "oklch(0.552 0.016 285.938)",
-          "oklch(0.705 0.015 286.067)",
-          "oklch(0.80 0.01 286)",
-          "oklch(0.90 0.006 286)",
-          "oklch(0.967 0.001 286.375)"
+          "oklch(15% 0.001 274.5)",
+          "oklch(26.4% 0.003 274.5)",
+          "oklch(37.9% 0.006 274.5)",
+          "oklch(49.3% 0.008 274.5)",
+          "oklch(60.7% 0.008 274.5)",
+          "oklch(72.1% 0.006 274.5)",
+          "oklch(83.6% 0.003 274.5)",
+          "oklch(95% 0.001 274.5)"
         ]
       },
-      "fog": {
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#414d6b",
+        "tonalRamp": [
+          "oklch(15% 0.008 267.3)",
+          "oklch(26.4% 0.022 267.3)",
+          "oklch(37.9% 0.037 267.3)",
+          "oklch(49.3% 0.052 267.3)",
+          "oklch(60.7% 0.052 267.3)",
+          "oklch(72.1% 0.037 267.3)",
+          "oklch(83.6% 0.022 267.3)",
+          "oklch(95% 0.008 267.3)"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Correction Red",
+        "canonical": "#b3232b",
+        "tonalRamp": [
+          "oklch(15% 0.027 24.2)",
+          "oklch(26.4% 0.074 24.2)",
+          "oklch(37.9% 0.125 24.2)",
+          "oklch(49.3% 0.176 24.2)",
+          "oklch(60.7% 0.176 24.2)",
+          "oklch(72.1% 0.125 24.2)",
+          "oklch(83.6% 0.074 24.2)",
+          "oklch(95% 0.027 24.2)"
+        ]
+      },
+      "print-white": {
+        "role": "neutral",
+        "displayName": "Print White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 89.9)",
+          "oklch(26.4% 0 89.9)",
+          "oklch(37.9% 0 89.9)",
+          "oklch(49.3% 0 89.9)",
+          "oklch(60.7% 0 89.9)",
+          "oklch(72.1% 0 89.9)",
+          "oklch(83.6% 0 89.9)",
+          "oklch(95% 0 89.9)"
+        ]
+      },
+      "cloth-garnet": {
         "role": "secondary",
-        "displayName": "Fog",
-        "canonical": "oklch(0.92 0.004 286.32)",
+        "displayName": "Garnet Bookcloth",
+        "canonical": "#6b1f2a",
         "tonalRamp": [
-          "oklch(0.181 0.005 285.823)",
-          "oklch(0.244 0.006 286.033)",
-          "oklch(0.274 0.006 286.033)",
-          "oklch(0.45 0.01 286)",
-          "oklch(0.70 0.008 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.92 0.004 286.32)",
-          "oklch(0.967 0.001 286.375)"
+          "oklch(15% 0.016 16)",
+          "oklch(26.4% 0.044 16)",
+          "oklch(37.9% 0.075 16)",
+          "oklch(49.3% 0.106 16)",
+          "oklch(60.7% 0.106 16)",
+          "oklch(72.1% 0.075 16)",
+          "oklch(83.6% 0.044 16)",
+          "oklch(95% 0.016 16)"
         ]
       },
-      "fog-fg": {
+      "cloth-garnet-lift": {
         "role": "secondary",
-        "displayName": "Fog Ink",
-        "canonical": "oklch(0.141 0.005 285.823)",
+        "displayName": "Garnet Lift",
+        "canonical": "#7d2a36",
         "tonalRamp": [
-          "oklch(0.141 0.005 285.823)",
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.45 0.014 286)",
-          "oklch(0.552 0.016 285.938)",
-          "oklch(0.70 0.01 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.985 0 0)"
+          "oklch(15% 0.017 15.2)",
+          "oklch(26.4% 0.047 15.2)",
+          "oklch(37.9% 0.08 15.2)",
+          "oklch(49.3% 0.113 15.2)",
+          "oklch(60.7% 0.113 15.2)",
+          "oklch(72.1% 0.08 15.2)",
+          "oklch(83.6% 0.047 15.2)",
+          "oklch(95% 0.017 15.2)"
         ]
       },
-      "overlay": {
-        "role": "neutral",
-        "displayName": "Overlay",
-        "canonical": "oklch(1 0 0)",
+      "cloth-jade": {
+        "role": "secondary",
+        "displayName": "Jade Bookcloth",
+        "canonical": "#0f4d3f",
         "tonalRamp": [
-          "oklch(0.181 0.005 285.823)",
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.55 0.01 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.92 0.004 286.32)",
-          "oklch(0.967 0.001 286.375)",
-          "oklch(1 0 0)"
+          "oklch(15% 0.01 173.8)",
+          "oklch(26.4% 0.027 173.8)",
+          "oklch(37.9% 0.046 173.8)",
+          "oklch(49.3% 0.064 173.8)",
+          "oklch(60.7% 0.064 173.8)",
+          "oklch(72.1% 0.046 173.8)",
+          "oklch(83.6% 0.027 173.8)",
+          "oklch(95% 0.01 173.8)"
         ]
       },
-      "overlay-fg": {
-        "role": "neutral",
-        "displayName": "Overlay Ink",
-        "canonical": "oklch(0.141 0.005 285.823)",
+      "cloth-jade-lift": {
+        "role": "secondary",
+        "displayName": "Jade Lift",
+        "canonical": "#1b5f4f",
         "tonalRamp": [
-          "oklch(0.141 0.005 285.823)",
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.45 0.014 286)",
-          "oklch(0.552 0.016 285.938)",
-          "oklch(0.70 0.01 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.985 0 0)"
+          "oklch(15% 0.011 173.9)",
+          "oklch(26.4% 0.03 173.9)",
+          "oklch(37.9% 0.05 173.9)",
+          "oklch(49.3% 0.071 173.9)",
+          "oklch(60.7% 0.071 173.9)",
+          "oklch(72.1% 0.05 173.9)",
+          "oklch(83.6% 0.03 173.9)",
+          "oklch(95% 0.011 173.9)"
         ]
       },
-      "hairline": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "oklch(0.911 0.006 286.286)",
+      "cloth-indigo": {
+        "role": "secondary",
+        "displayName": "Indigo Bookcloth",
+        "canonical": "#22305c",
         "tonalRamp": [
-          "oklch(0.27 0.013 285.805)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.45 0.01 286)",
-          "oklch(0.70 0.008 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.901 0.006 286.286)",
-          "oklch(0.911 0.006 286.286)",
-          "oklch(0.967 0.001 286.375)"
+          "oklch(15% 0.012 268.4)",
+          "oklch(26.4% 0.033 268.4)",
+          "oklch(37.9% 0.056 268.4)",
+          "oklch(49.3% 0.079 268.4)",
+          "oklch(60.7% 0.079 268.4)",
+          "oklch(72.1% 0.056 268.4)",
+          "oklch(83.6% 0.033 268.4)",
+          "oklch(95% 0.012 268.4)"
         ]
       },
-      "input-stroke": {
-        "role": "neutral",
-        "displayName": "Input Stroke",
-        "canonical": "oklch(0.871 0.006 286.286)",
+      "cloth-indigo-lift": {
+        "role": "secondary",
+        "displayName": "Indigo Lift",
+        "canonical": "#2f3f70",
         "tonalRamp": [
-          "oklch(0.27 0.013 285.805)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.45 0.01 286)",
-          "oklch(0.70 0.008 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.871 0.006 286.286)",
-          "oklch(0.911 0.006 286.286)",
-          "oklch(0.967 0.001 286.375)"
+          "oklch(15% 0.013 268.5)",
+          "oklch(26.4% 0.035 268.5)",
+          "oklch(37.9% 0.06 268.5)",
+          "oklch(49.3% 0.085 268.5)",
+          "oklch(60.7% 0.085 268.5)",
+          "oklch(72.1% 0.06 268.5)",
+          "oklch(83.6% 0.035 268.5)",
+          "oklch(95% 0.013 268.5)"
         ]
       },
-      "navbar": {
-        "role": "neutral",
-        "displayName": "Navbar",
-        "canonical": "oklch(0.995 0 0)",
+      "cloth-plum": {
+        "role": "secondary",
+        "displayName": "Plum Bookcloth",
+        "canonical": "#4a2340",
         "tonalRamp": [
-          "oklch(0.19 0.006 285.885)",
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.55 0.01 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.92 0.004 286.32)",
-          "oklch(0.985 0 0)",
-          "oklch(0.995 0 0)"
+          "oklch(15% 0.011 337.7)",
+          "oklch(26.4% 0.03 337.7)",
+          "oklch(37.9% 0.051 337.7)",
+          "oklch(49.3% 0.071 337.7)",
+          "oklch(60.7% 0.071 337.7)",
+          "oklch(72.1% 0.051 337.7)",
+          "oklch(83.6% 0.03 337.7)",
+          "oklch(95% 0.011 337.7)"
         ]
       },
-      "sidebar": {
-        "role": "neutral",
-        "displayName": "Sidebar",
-        "canonical": "oklch(0.985 0 0)",
+      "cloth-plum-lift": {
+        "role": "secondary",
+        "displayName": "Plum Lift",
+        "canonical": "#5c3151",
         "tonalRamp": [
-          "oklch(0.181 0.005 285.823)",
-          "oklch(0.21 0.006 285.885)",
-          "oklch(0.32 0.013 285.805)",
-          "oklch(0.55 0.01 286)",
-          "oklch(0.85 0.006 286)",
-          "oklch(0.92 0.004 286.32)",
-          "oklch(0.967 0.001 286.375)",
-          "oklch(0.985 0 0)"
-        ]
-      },
-      "bench-teal": {
-        "role": "tertiary",
-        "displayName": "Bench Teal",
-        "canonical": "oklch(0.596 0.145 163.225)",
-        "tonalRamp": [
-          "oklch(0.28 0.10 163)",
-          "oklch(0.40 0.12 164)",
-          "oklch(0.508 0.118 165.612)",
-          "oklch(0.596 0.145 163.225)",
-          "oklch(0.696 0.17 162.48)",
-          "oklch(0.765 0.177 163.223)",
-          "oklch(0.85 0.10 163)",
-          "oklch(0.93 0.05 163)"
-        ]
-      },
-      "bench-teal-fg": {
-        "role": "tertiary",
-        "displayName": "On-Teal",
-        "canonical": "oklch(1 0 0)",
-        "tonalRamp": [
-          "oklch(0.15 0 0)",
-          "oklch(0.25 0 0)",
-          "oklch(0.40 0 0)",
-          "oklch(0.55 0 0)",
-          "oklch(0.70 0 0)",
-          "oklch(0.82 0 0)",
-          "oklch(0.92 0 0)",
-          "oklch(1 0 0)"
-        ]
-      },
-      "bench-teal-subtle": {
-        "role": "tertiary",
-        "displayName": "Teal Wash",
-        "canonical": "oklch(0.696 0.17 162.48 / 0.15)",
-        "tonalRamp": [
-          "oklch(0.28 0.10 163 / 0.15)",
-          "oklch(0.40 0.12 164 / 0.15)",
-          "oklch(0.508 0.118 165.612 / 0.15)",
-          "oklch(0.596 0.145 163.225 / 0.15)",
-          "oklch(0.696 0.17 162.48 / 0.15)",
-          "oklch(0.765 0.177 163.223 / 0.15)",
-          "oklch(0.85 0.10 163 / 0.15)",
-          "oklch(0.93 0.05 163 / 0.15)"
-        ]
-      },
-      "bench-teal-subtle-fg": {
-        "role": "tertiary",
-        "displayName": "Teal Ink",
-        "canonical": "oklch(0.508 0.118 165.612)",
-        "tonalRamp": [
-          "oklch(0.28 0.10 163)",
-          "oklch(0.40 0.12 164)",
-          "oklch(0.508 0.118 165.612)",
-          "oklch(0.596 0.145 163.225)",
-          "oklch(0.696 0.17 162.48)",
-          "oklch(0.765 0.177 163.223)",
-          "oklch(0.85 0.10 163)",
-          "oklch(0.93 0.05 163)"
-        ]
-      },
-      "alert-vermillion": {
-        "role": "tertiary",
-        "displayName": "Alert Vermillion",
-        "canonical": "oklch(0.577 0.245 27.325)",
-        "tonalRamp": [
-          "oklch(0.32 0.16 27)",
-          "oklch(0.42 0.20 27)",
-          "oklch(0.505 0.213 27.518)",
-          "oklch(0.577 0.245 27.325)",
-          "oklch(0.637 0.237 25.331)",
-          "oklch(0.704 0.191 22.216)",
-          "oklch(0.85 0.10 22)",
-          "oklch(0.971 0.013 17.38)"
-        ]
-      },
-      "alert-vermillion-fg": {
-        "role": "tertiary",
-        "displayName": "On-Vermillion",
-        "canonical": "oklch(0.971 0.013 17.38)",
-        "tonalRamp": [
-          "oklch(0.32 0.16 27)",
-          "oklch(0.42 0.20 27)",
-          "oklch(0.505 0.213 27.518)",
-          "oklch(0.577 0.245 27.325)",
-          "oklch(0.70 0.12 22)",
-          "oklch(0.85 0.06 20)",
-          "oklch(0.93 0.03 18)",
-          "oklch(0.971 0.013 17.38)"
-        ]
-      },
-      "alert-vermillion-subtle": {
-        "role": "tertiary",
-        "displayName": "Vermillion Wash",
-        "canonical": "oklch(0.637 0.237 25.331 / 0.15)",
-        "tonalRamp": [
-          "oklch(0.32 0.16 27 / 0.15)",
-          "oklch(0.42 0.20 27 / 0.15)",
-          "oklch(0.505 0.213 27.518 / 0.15)",
-          "oklch(0.577 0.245 27.325 / 0.15)",
-          "oklch(0.637 0.237 25.331 / 0.15)",
-          "oklch(0.704 0.191 22.216 / 0.15)",
-          "oklch(0.85 0.10 22 / 0.15)",
-          "oklch(0.971 0.013 17.38 / 0.15)"
-        ]
-      },
-      "alert-vermillion-subtle-fg": {
-        "role": "tertiary",
-        "displayName": "Vermillion Ink",
-        "canonical": "oklch(0.505 0.213 27.518)",
-        "tonalRamp": [
-          "oklch(0.32 0.16 27)",
-          "oklch(0.42 0.20 27)",
-          "oklch(0.505 0.213 27.518)",
-          "oklch(0.577 0.245 27.325)",
-          "oklch(0.637 0.237 25.331)",
-          "oklch(0.704 0.191 22.216)",
-          "oklch(0.85 0.10 22)",
-          "oklch(0.971 0.013 17.38)"
-        ]
-      },
-      "amber-signal": {
-        "role": "tertiary",
-        "displayName": "Amber Signal",
-        "canonical": "oklch(0.828 0.189 84.429)",
-        "tonalRamp": [
-          "oklch(0.279 0.077 45.635)",
-          "oklch(0.40 0.12 55)",
-          "oklch(0.555 0.163 48.998)",
-          "oklch(0.68 0.17 70)",
-          "oklch(0.828 0.189 84.429)",
-          "oklch(0.88 0.14 85)",
-          "oklch(0.93 0.08 85)",
-          "oklch(0.97 0.04 85)"
-        ]
-      },
-      "amber-signal-fg": {
-        "role": "tertiary",
-        "displayName": "On-Amber",
-        "canonical": "oklch(0.279 0.077 45.635)",
-        "tonalRamp": [
-          "oklch(0.279 0.077 45.635)",
-          "oklch(0.40 0.12 55)",
-          "oklch(0.555 0.163 48.998)",
-          "oklch(0.68 0.17 70)",
-          "oklch(0.828 0.189 84.429)",
-          "oklch(0.88 0.14 85)",
-          "oklch(0.93 0.08 85)",
-          "oklch(0.97 0.04 85)"
-        ]
-      },
-      "amber-signal-subtle": {
-        "role": "tertiary",
-        "displayName": "Amber Wash",
-        "canonical": "oklch(0.828 0.189 84.429 / 0.2)",
-        "tonalRamp": [
-          "oklch(0.279 0.077 45.635 / 0.2)",
-          "oklch(0.40 0.12 55 / 0.2)",
-          "oklch(0.555 0.163 48.998 / 0.2)",
-          "oklch(0.68 0.17 70 / 0.2)",
-          "oklch(0.828 0.189 84.429 / 0.2)",
-          "oklch(0.88 0.14 85 / 0.2)",
-          "oklch(0.93 0.08 85 / 0.2)",
-          "oklch(0.97 0.04 85 / 0.2)"
-        ]
-      },
-      "amber-signal-subtle-fg": {
-        "role": "tertiary",
-        "displayName": "Amber Ink",
-        "canonical": "oklch(0.555 0.163 48.998)",
-        "tonalRamp": [
-          "oklch(0.279 0.077 45.635)",
-          "oklch(0.40 0.12 55)",
-          "oklch(0.555 0.163 48.998)",
-          "oklch(0.68 0.17 70)",
-          "oklch(0.828 0.189 84.429)",
-          "oklch(0.88 0.14 85)",
-          "oklch(0.93 0.08 85)",
-          "oklch(0.97 0.04 85)"
-        ]
-      },
-      "info-subtle": {
-        "role": "tertiary",
-        "displayName": "Info Wash",
-        "canonical": "oklch(0.685 0.169 237.323 / 0.15)",
-        "tonalRamp": [
-          "oklch(0.35 0.12 237 / 0.15)",
-          "oklch(0.5 0.134 242.749 / 0.15)",
-          "oklch(0.60 0.15 240 / 0.15)",
-          "oklch(0.685 0.169 237.323 / 0.15)",
-          "oklch(0.75 0.14 235 / 0.15)",
-          "oklch(0.828 0.111 230.318 / 0.15)",
-          "oklch(0.90 0.06 230 / 0.15)",
-          "oklch(0.96 0.03 230 / 0.15)"
-        ]
-      },
-      "info-subtle-fg": {
-        "role": "tertiary",
-        "displayName": "Info Ink",
-        "canonical": "oklch(0.5 0.134 242.749)",
-        "tonalRamp": [
-          "oklch(0.35 0.12 237)",
-          "oklch(0.5 0.134 242.749)",
-          "oklch(0.60 0.15 240)",
-          "oklch(0.685 0.169 237.323)",
-          "oklch(0.75 0.14 235)",
-          "oklch(0.828 0.111 230.318)",
-          "oklch(0.90 0.06 230)",
-          "oklch(0.96 0.03 230)"
+          "oklch(15% 0.012 337.3)",
+          "oklch(26.4% 0.032 337.3)",
+          "oklch(37.9% 0.054 337.3)",
+          "oklch(49.3% 0.076 337.3)",
+          "oklch(60.7% 0.076 337.3)",
+          "oklch(72.1% 0.054 337.3)",
+          "oklch(83.6% 0.032 337.3)",
+          "oklch(95% 0.012 337.3)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Heading 1 page titles from sm up (1.5rem). Not marketing heroes."
+        "purpose": "The couple's names on page one and nicknames on the Mempelai page; two pitches tall."
+      },
+      "display-and": {
+        "displayName": "Display Ampersand",
+        "purpose": "The italic ampersand between the names."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Heading 2 section titles in catalog and settings."
+        "purpose": "Page titles, full names, Acara names, pocket and cover titles."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Card titles, Heading 4, compact chrome."
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Bodoni Moda italic for the optional opening quote and the colophon tagline."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Names and words that a person wrote: guest name, Ucapan, typed field text, headcount value."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Default copy and field text. 16px mobile, 14px from sm."
+        "purpose": "Facts: dates, times, venues, addresses, labels, status."
       },
       "label": {
-        "displayName": "Label",
-        "purpose": "Buttons, field labels, nav items. Medium weight."
-      },
-      "mono": {
-        "displayName": "Mono",
-        "purpose": "Inline code chips and snippets. Geist Mono with ss02 + zero."
+        "displayName": "Stamp Label",
+        "purpose": "The stamp button only."
       }
     },
     "shadows": [
       {
-        "name": "resting-edge",
-        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
-        "purpose": "Cards, float navbar, float sidebar. Edge read, not float."
+        "name": "sheet-on-cloth",
+        "value": "0 1px 2px rgb(0 0 0 / 0.25), 0 12px 28px -12px rgb(0 0 0 / 0.45)",
+        "purpose": "Every folio sheet."
       },
       {
-        "name": "overlay-lift",
-        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
-        "purpose": "Sheets, command menu, and other structural overlays."
+        "name": "cover-label",
+        "value": "0 10px 24px -10px rgb(0 0 0 / 0.5)",
+        "purpose": "The label on the closed-book cover."
       },
       {
-        "name": "overlay-drop",
-        "value": "drop-shadow(0 9px 7px rgb(0 0 0 / 0.1))",
-        "purpose": "Popovers and modals, stacked with overlay-lift or resting-edge."
+        "name": "pasted-print",
+        "value": "0 1px 2px rgb(0 0 0 / 0.2), 0 6px 14px -6px rgb(0 0 0 / 0.35)",
+        "purpose": "Photo prints on the Mempelai page."
+      },
+      {
+        "name": "loose-slip",
+        "value": "0 1px 2px rgb(0 0 0 / 0.2), 0 18px 36px -12px rgb(0 0 0 / 0.5)",
+        "purpose": "The section list that the ribbon opens."
+      },
+      {
+        "name": "music-card",
+        "value": "0 1px 2px rgb(0 0 0 / 0.2), 0 8px 20px -8px rgb(0 0 0 / 0.45)",
+        "purpose": "The fixed music toggle."
+      },
+      {
+        "name": "ribbon",
+        "value": "0 2px 6px rgb(0 0 0 / 0.3)",
+        "purpose": "The silk ribbon."
+      },
+      {
+        "name": "swatch",
+        "value": "inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 -14px 18px -12px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 28px -12px rgb(0 0 0 / 0.45)",
+        "purpose": "A cloth swatch at rest on the landing page."
+      },
+      {
+        "name": "swatch-selected",
+        "value": "inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 -14px 18px -12px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.25), 0 20px 32px -14px rgb(0 0 0 / 0.55)",
+        "purpose": "The selected cloth swatch, lifted 8px."
       }
     ],
     "motion": [
       {
-        "name": "duration-standard",
-        "value": "200ms",
-        "purpose": "Badge overlay, switch thumb, default state transitions."
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default easing for ink, tick, stamp press and ribbon."
       },
       {
-        "name": "ease-standard",
-        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
-        "purpose": "Default easing. Switch uses ease-in-out; do not add translateY."
+        "name": "name-inking",
+        "value": "clip-path inset(0 100% 0 0) to inset(0) 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.25s",
+        "purpose": "The guest's name inks itself once on arrival. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "ucapan-inking",
+        "value": "clip-path reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A new Ucapan entry inks in once. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "tick-draw",
+        "value": "stroke-dashoffset 40 to 0 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The tick draws into a selected box."
+      },
+      {
+        "name": "stamp",
+        "value": "background-color 0.2s ease-out, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Stamp hover fill and 0.98 press scale."
+      },
+      {
+        "name": "ribbon-grow",
+        "value": "height 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Ribbon grows from 76px to 88px on hover or while open."
+      },
+      {
+        "name": "cloth-recover",
+        "value": "background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The chosen cloth re-covers the landing page: ground, pocket mouth and flap, and ribbon. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "landing-name-inking",
+        "value": "per word: mask-position 100% to 0 (hard edge, rest at 38% ink) 0.45s cubic-bezier(0.16, 1, 0.3, 1), 0.15s + 0.2s per word, paused until 30% of the sample sheet is in view",
+        "purpose": "The landing page's guest name rests in pale ink and inks word by word once in view, so a wrapped name always reads whole. Off under prefers-reduced-motion."
+      },
+      {
+        "name": "swatch-lift",
+        "value": "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Swatch lifts 3px on hover and 8px when selected. Off under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" },
-      { "name": "2xl", "value": "1536px" }
-    ]
+      {
+        "name": "wide",
+        "value": "640px"
+      },
+      {
+        "name": "landing-two-column",
+        "value": "1024px"
+      }
+    ],
+    "cloths": {
+      "garnet": {
+        "cloth": "cloth-garnet",
+        "lift": "cloth-garnet-lift",
+        "ribbon": "ink",
+        "default": true
+      },
+      "jade": {
+        "cloth": "cloth-jade",
+        "lift": "cloth-jade-lift",
+        "ribbon": "ink"
+      },
+      "indigo": {
+        "cloth": "cloth-indigo",
+        "lift": "cloth-indigo-lift",
+        "ribbon": "alert"
+      },
+      "plum": {
+        "cloth": "cloth-plum",
+        "lift": "cloth-plum-lift",
+        "ribbon": "ink"
+      }
+    },
+    "fonts": {
+      "source": "src/features/undangan/assets/fonts",
+      "provenance": "Downloaded from Google Fonts through impeccable font-fetch; self-hosted woff2, latin and latin-ext subsets.",
+      "families": [
+        "Bodoni Moda (variable 400-900, roman and italic)",
+        "Patrick Hand (400)"
+      ]
+    },
+    "tokenHost": ".bt, .bt-slip (CSS custom properties --bt-*), cloth variants on .bt[data-cloth]; the landing page root is .bt.lp (layout and landing components in .lp-* classes)"
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Stamp",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Default action. Instrument Blue fill, no hover-lift, focus ring is the craft.",
-      "html": "<button class=\"ds-btn-primary\" type=\"button\">Save changes</button>",
-      "css": ".ds-btn-primary{--btn-border:color-mix(in oklab,var(--fg) 15%,transparent);--btn-bg:var(--primary);--btn-fg:var(--primary-fg);--btn-overlay:color-mix(in oklab,var(--primary-fg) 10%,var(--primary) 90%);--btn-ring:color-mix(in oklab,var(--primary) 20%,transparent);display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;padding:0.375rem 0.75rem;border:1px solid var(--btn-border);border-radius:0.5rem;background:var(--btn-bg);color:var(--btn-fg);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:0.875rem;font-weight:500;line-height:1.5;cursor:pointer;transition:background 200ms}.ds-btn-primary:hover{background:var(--btn-overlay)}.ds-btn-primary:focus-visible{outline:2px solid var(--btn-bg);outline-offset:2px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--btn-ring)}.ds-btn-primary:disabled{opacity:0.5;cursor:default}"
+      "refersTo": "stamp",
+      "description": "The one primary action per form, such as Simpan jawaban.",
+      "html": "<button class=\"ds-stamp\" type=\"button\">Simpan jawaban</button>",
+      "css": ".ds-stamp { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 2px; color: #ffffff; background: #1f3fa8; font: 600 18px/1 system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; cursor: pointer; transition: background-color 0.2s ease-out, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-stamp:hover { background: #19348c; } .ds-stamp:active { transform: scale(0.98); } .ds-stamp:focus-visible { outline: 2px solid #1f3fa8; outline-offset: 2px; }"
     },
     {
-      "name": "Secondary Button",
+      "name": "Pen Link",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Quiet chrome action. Fog fill, muted icons.",
-      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Cancel</button>",
-      "css": ".ds-btn-secondary{--btn-border:color-mix(in oklab,var(--fg) 15%,transparent);--btn-bg:var(--secondary);--btn-fg:var(--secondary-fg);--btn-overlay:color-mix(in oklab,var(--secondary-fg) 10%,var(--secondary) 90%);--btn-ring:color-mix(in oklab,var(--muted-fg) 20%,transparent);display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;padding:0.375rem 0.75rem;border:1px solid var(--btn-border);border-radius:0.5rem;background:var(--btn-bg);color:var(--btn-fg);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:0.875rem;font-weight:500;line-height:1.5;cursor:pointer;transition:background 200ms}.ds-btn-secondary:hover{background:var(--btn-overlay)}.ds-btn-secondary:focus-visible{outline:2px solid var(--secondary-fg);outline-offset:2px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--btn-ring)}"
+      "refersTo": "pen-link",
+      "description": "Secondary action written as an underlined blue link, with an optional line icon.",
+      "html": "<button class=\"ds-pen-link\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>Buka peta</button>",
+      "css": ".ds-pen-link { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0; border: 0; color: #1f3fa8; background: none; font: 600 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: pointer; } .ds-pen-link svg { width: 18px; height: 18px; flex: none; } .ds-pen-link:hover { text-decoration-thickness: 2.5px; } .ds-pen-link:focus-visible { outline: 2px solid #1f3fa8; outline-offset: 2px; }"
     },
     {
-      "name": "Outline Button",
-      "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Transparent fill, Hairline border, Fog hover wash.",
-      "html": "<button class=\"ds-btn-outline\" type=\"button\">View catalog</button>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;min-height:2.25rem;padding:0.375rem 0.75rem;border:1px solid var(--border);border-radius:0.5rem;background:transparent;color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:0.875rem;font-weight:500;line-height:1.5;cursor:pointer;transition:background 200ms}.ds-btn-outline:hover{background:var(--secondary)}.ds-btn-outline:focus-visible{outline:2px solid var(--ring);outline-offset:2px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px color-mix(in oklab,var(--ring) 20%,transparent)}"
-    },
-    {
-      "name": "Text Field",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Transparent fill, Input Stroke, 3px Instrument ring on focus.",
-      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Username</span><input class=\"ds-input\" type=\"text\" placeholder=\"emilys\"></label>",
-      "css": ".ds-field{display:flex;flex-direction:column;gap:0.5rem;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-field-label{font-size:0.875rem;font-weight:500;line-height:1.5;color:var(--fg)}.ds-input{width:100%;appearance:none;border:1px solid var(--input);border-radius:0.5rem;background:transparent;color:var(--fg);padding:0.375rem 0.75rem;font-size:0.875rem;line-height:1.5;outline:none;transition:border-color 200ms,box-shadow 200ms}.ds-input::placeholder{color:var(--muted-fg)}.ds-input:hover{border-color:color-mix(in oklab,var(--muted-fg) 30%,transparent)}.ds-input:focus{border-color:color-mix(in oklab,var(--ring) 70%,transparent);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring) 20%,transparent)}.ds-input:user-invalid{border-color:color-mix(in oklab,var(--danger-subtle-fg) 70%,transparent)}.ds-input:disabled{background:var(--muted);opacity:0.5}"
-    },
-    {
-      "name": "Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Paper surface, Hairline, resting-edge shadow, 24px gutter.",
-      "html": "<article class=\"ds-card\"><header class=\"ds-card-header\"><h3 class=\"ds-card-title\">Session</h3><p class=\"ds-card-desc\">Signed in as the demo user.</p></header><div class=\"ds-card-body\">Foundations stay visible. Demo screens stay thin.</div></article>",
-      "css": ".ds-card{display:flex;flex-direction:column;gap:1.5rem;padding:1.5rem 0;border:1px solid var(--border);border-radius:0.5rem;background:var(--card);color:var(--card-fg);box-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-card-header,.ds-card-body{padding:0 1.5rem}.ds-card-title{margin:0;font-size:1rem;font-weight:600;line-height:1.5;color:var(--fg)}.ds-card-desc{margin:0.25rem 0 0;font-size:0.875rem;line-height:1.5;color:var(--muted-fg)}.ds-card-body{font-size:0.875rem;line-height:1.5;color:var(--muted-fg)}"
-    },
-    {
-      "name": "Primary Badge",
+      "name": "Tick Box Pair",
       "kind": "chip",
-      "refersTo": "badge-primary",
-      "description": "Default pill chip. Instrument Wash, not a solid primary fill.",
-      "html": "<span class=\"ds-badge\">Catalog</span>",
-      "css": ".ds-badge{display:inline-flex;align-items:center;gap:0.375rem;height:1.25rem;padding:0 7px;border:1px solid transparent;border-radius:9999px;background:var(--primary-subtle);color:var(--primary-subtle-fg);font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:0.75rem;font-weight:500;line-height:1.25;transition:background 200ms}.ds-badge:hover,.ds-badge:focus-visible{background:color-mix(in oklab,var(--primary) 20%,transparent)}.ds-badge:focus-visible{outline:2px solid var(--ring);outline-offset:2px}"
+      "refersTo": "tick-box",
+      "description": "Hadir / Tidak hadir per Acara; the selected box gets a hand-drawn blue tick.",
+      "html": "<div class=\"ds-choices\" role=\"radiogroup\" aria-label=\"Akad Nikah\"><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-acara\" checked><span class=\"ds-box\"><svg viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path pathLength=\"40\" d=\"M4 14c2 1 4 3.5 6 6 4-7 8-12 13-16\"/></svg></span>Hadir</label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-acara\"><span class=\"ds-box\"><svg viewBox=\"0 0 26 26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path pathLength=\"40\" d=\"M4 14c2 1 4 3.5 6 6 4-7 8-12 13-16\"/></svg></span>Tidak hadir</label></div>",
+      "css": ".ds-choices { display: flex; flex-wrap: wrap; column-gap: 24px; color: #17181c; font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-choice { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; } .ds-choice input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-box { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1.5px solid #17181c; background: #f3f5f7; } .ds-box svg { width: 26px; height: 26px; margin: -4px -2px 0 0; color: #1f3fa8; stroke-dasharray: 40; stroke-dashoffset: 40; transition: stroke-dashoffset 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-choice input:checked + .ds-box svg { stroke-dashoffset: 0; } .ds-choice input:focus-visible + .ds-box { outline: 2px solid #1f3fa8; outline-offset: 2px; }"
     },
     {
-      "name": "Navbar Item",
+      "name": "Ruled Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A text field on the ruling; typed text appears in blue neat print.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Nama</span><input class=\"ds-field-input\" placeholder=\"Tulis nama Anda\"></label>",
+      "css": ".ds-field { display: block; font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-field-label { display: block; color: #414d6b; } .ds-field-input { display: block; width: 100%; min-height: 32px; padding: 0 8px; border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px #414d6b; color: #1f3fa8; background: transparent; font: 400 24px/32px \"Patrick Hand\", \"Segoe Print\", \"Bradley Hand\", sans-serif; } .ds-field-input::placeholder { color: #414d6b; opacity: 1; } .ds-field-input:focus-visible { outline: 2px solid #1f3fa8; outline-offset: 0; background: rgb(31 63 168 / 0.05); } .ds-field-input[aria-invalid=\"true\"] { background: rgb(179 35 43 / 0.06); }"
+    },
+    {
+      "name": "Headcount Stepper",
+      "kind": "input",
+      "refersTo": "stepper-button",
+      "description": "Square minus/plus buttons around a handwritten seat count.",
+      "html": "<div class=\"ds-stepper\"><button class=\"ds-stepper-btn\" type=\"button\" aria-label=\"Kurangi\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button><input class=\"ds-stepper-input\" value=\"2\" aria-label=\"Jumlah\"><button class=\"ds-stepper-btn\" type=\"button\" aria-label=\"Tambah\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg></button></div>",
+      "css": ".ds-stepper { display: inline-flex; align-items: center; gap: 4px; } .ds-stepper-btn { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1.5px solid #17181c; color: #17181c; background: #f3f5f7; cursor: pointer; } .ds-stepper-btn svg { width: 16px; height: 16px; } .ds-stepper-btn:focus-visible { outline: 2px solid #1f3fa8; outline-offset: 2px; } .ds-stepper-input { width: 2.5ch; padding: 0; border: 0; color: #1f3fa8; background: transparent; font: 400 24px/32px \"Patrick Hand\", \"Segoe Print\", sans-serif; text-align: center; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Folio Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "The ruled page with a red double margin, a margin row number, and a folio number.",
+      "html": "<section class=\"ds-sheet\"><h2 class=\"ds-sheet-title\">Acara</h2><div class=\"ds-gap\"></div><div class=\"ds-row\"><span class=\"ds-rownum\">1</span><p class=\"ds-sheet-head\">Akad Nikah</p><p>Minggu, 14 Februari 2027</p><p class=\"ds-quiet\">Jl. Melati No. 12, Bandung</p></div><span class=\"ds-folio\">3</span></section>",
+      "css": ".ds-sheet { position: relative; max-width: 720px; padding: 32px 20px 32px 60px; color: #17181c; font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; background-color: #f3f5f7; background-image: linear-gradient(to right, transparent 44px, #d6453d 44px, #d6453d 45px, transparent 45px, transparent 48px, #d6453d 48px, #d6453d 49px, transparent 49px), repeating-linear-gradient(to bottom, transparent 0 31px, #b9cfe7 31px 32px); background-position: 0 0, 0 -7px; border-radius: 2px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 28px -12px rgb(0 0 0 / 0.45); } .ds-sheet p, .ds-sheet h2 { margin: 0; } .ds-sheet-title, .ds-sheet-head { font: 600 24px/32px \"Bodoni Moda\", \"Bodoni 72\", Didot, serif; } .ds-gap { height: 32px; } .ds-row { position: relative; } .ds-rownum { position: absolute; top: 0; left: -60px; width: 36px; color: #414d6b; text-align: right; font-variant-numeric: tabular-nums; } .ds-quiet { color: #414d6b; } .ds-folio { position: absolute; right: 20px; bottom: 0; color: #414d6b; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Ribbon Bookmark",
       "kind": "nav",
-      "refersTo": "button-plain",
-      "description": "Medium 14px item. Hover Fog. Current is Cool Graphite, not a primary wash.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item\" href=\"#\">Home</a><a class=\"ds-nav-item ds-nav-item-current\" href=\"#\" aria-current=\"page\">Catalog</a></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;gap:0.625rem;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-nav-item{display:inline-flex;align-items:center;padding:0.5rem 0.625rem;border-radius:0.5rem;color:var(--muted-fg);font-size:0.875rem;font-weight:500;line-height:1.25;text-decoration:none;transition:background 200ms,color 200ms}.ds-nav-item:hover{background:var(--secondary);color:var(--secondary-fg)}.ds-nav-item:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--ring),0 0 0 2px color-mix(in oklab,var(--ring) 20%,transparent)}.ds-nav-item-current{color:var(--fg)}"
+      "refersTo": "ribbon",
+      "description": "The silk ribbon at the top right that opens the section list.",
+      "html": "<button class=\"ds-ribbon\" type=\"button\" aria-label=\"Halaman\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg></button>",
+      "css": ".ds-ribbon { display: grid; justify-items: center; width: 36px; height: 76px; padding: 12px 0 0; border: 0; color: #f3f5f7; background: #1f3fa8; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%); box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); cursor: pointer; transition: height 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-ribbon svg { width: 20px; height: 20px; } .ds-ribbon:hover, .ds-ribbon[aria-expanded=\"true\"] { height: 88px; } .ds-ribbon:focus-visible { outline: 2px solid #f3f5f7; outline-offset: -5px; }"
     },
     {
-      "name": "Note",
+      "name": "Ucapan Entry",
       "kind": "custom",
-      "refersTo": "note",
-      "description": "In-flow status callout. Subtle wash, 15% current-color border, circular indicator.",
-      "html": "<div class=\"ds-note ds-note-danger\" role=\"status\"><span class=\"ds-note-indicator\" aria-hidden=\"true\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 14h-2v-2h2v2zm0-4h-2V6h2v6z\"/></svg></span><p class=\"ds-note-body\">Invalid credentials. Check username and password.</p></div>",
-      "css": ".ds-note{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0.75rem;width:100%;padding:1rem;border:1px solid color-mix(in oklab,currentColor 15%,transparent);border-radius:0.5rem;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:0.875rem;line-height:1.5;backdrop-filter:blur(40px)}.ds-note-danger{background:var(--danger-subtle);color:var(--danger-subtle-fg)}.ds-note-indicator{display:grid;place-content:center;width:2rem;height:2rem;border:2px solid color-mix(in oklab,currentColor 40%,transparent);border-radius:9999px}.ds-note-body{margin:0}"
+      "refersTo": "sheet",
+      "description": "A guest's wish written in blue neat print, dated in faded ink.",
+      "html": "<div class=\"ds-entry\"><p class=\"ds-hand\">Tante Wulan</p><p class=\"ds-hand\">Selamat menempuh hidup baru, Rina dan Dimas.</p><p class=\"ds-entry-date\">Sen, 30 Nov</p></div>",
+      "css": ".ds-entry { padding: 0 20px; color: #17181c; font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; background: #f3f5f7 repeating-linear-gradient(to bottom, transparent 0 31px, #b9cfe7 31px 32px) 0 -7px; } .ds-entry p { margin: 0; } .ds-hand { color: #1f3fa8; font: 400 24px/32px \"Patrick Hand\", \"Segoe Print\", sans-serif; overflow-wrap: anywhere; } .ds-entry-date { color: #414d6b; }"
+    },
+    {
+      "name": "Top Line",
+      "kind": "nav",
+      "refersTo": "wordmark",
+      "description": "The landing page's thin line on the cloth: Bodoni wordmark, ID/EN language buttons, and a \"Masuk\" link.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-wordmark\" href=\"#\">Ikrar</a><nav class=\"ds-top-links\"><span class=\"ds-langs\"><button class=\"ds-lang\" aria-pressed=\"true\">ID</button><button class=\"ds-lang\" aria-pressed=\"false\">EN</button></span><a class=\"ds-cloth-link\" href=\"#\">Masuk</a></nav></header>",
+      "css": ".ds-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 20px; color: #f3f5f7; font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; background-color: #6b1f2a; background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 4px); } .ds-wordmark { color: #f3f5f7; font: 600 24px/32px \"Bodoni Moda\", \"Bodoni 72\", Didot, serif; letter-spacing: 0.02em; text-decoration: none; } .ds-top-links { display: flex; align-items: center; gap: 24px; } .ds-langs { display: inline-flex; gap: 4px; } .ds-lang { min-width: 36px; min-height: 32px; padding: 0 4px; border: 0; color: rgb(243 245 247 / 0.78); background: none; font: 600 18px/32px system-ui, -apple-system, sans-serif; cursor: pointer; } .ds-lang[aria-pressed=\"true\"] { color: #f3f5f7; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; } .ds-lang:hover { color: #f3f5f7; } .ds-cloth-link { color: #f3f5f7; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; } .ds-cloth-link:hover { text-decoration-thickness: 2.5px; } .ds-top :focus-visible { outline: 2px solid #f3f5f7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Cover Label Offer",
+      "kind": "card",
+      "refersTo": "cover-label-offer",
+      "description": "The closed-cover label used as the landing page's offer panel: double rule, display headline, offer, stamp and pen link.",
+      "html": "<div class=\"ds-cloth\"><div class=\"ds-label\"><h1 class=\"ds-headline\">Undangan yang sudah menulis nama tamu Anda.</h1><div class=\"ds-gap\"></div><p>Setiap tamu membuka bukunya pada baris yang sudah memuat namanya.</p><div class=\"ds-actions\"><a class=\"ds-stamp\" href=\"#\">Buka contoh undangan</a><a class=\"ds-pen\" href=\"#\">Lihat cara kerjanya</a></div></div></div>",
+      "css": ".ds-cloth { padding: 24px 12px; background-color: #6b1f2a; background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 4px); } .ds-label { padding: 32px 48px; border: 1.5px solid #17181c; outline: 1px solid #17181c; outline-offset: -7px; color: #17181c; background: #f3f5f7; border-radius: 2px; box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5); font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; } .ds-label h1, .ds-label p { margin: 0; } .ds-headline { font: 500 clamp(44px, 11.5vw, 60px)/64px \"Bodoni Moda\", \"Bodoni 72\", Didot, serif; letter-spacing: -0.01em; text-wrap: balance; } .ds-gap { height: 32px; } .ds-actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; margin-top: 16px; } .ds-stamp { display: inline-flex; align-items: center; height: 48px; margin: 8px 0; padding: 0 24px; color: #fff; background: #1f3fa8; border-radius: 2px; font: 600 18px/1 system-ui, -apple-system, sans-serif; text-decoration: none; transition: background-color 0.2s ease-out, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-stamp:hover { background: #19348c; } .ds-stamp:active { transform: scale(0.98); } .ds-stamp:focus-visible, .ds-pen:focus-visible { outline: 2px solid #1f3fa8; outline-offset: 2px; } .ds-pen { color: #1f3fa8; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; } .ds-pen:hover { text-decoration-thickness: 2.5px; }"
+    },
+    {
+      "name": "Cloth Swatch Rack",
+      "kind": "chip",
+      "refersTo": "swatch",
+      "description": "Radio group of the four cloths. The selected swatch lifts 8px with a Folio White outline; focus is a dashed outline.",
+      "html": "<div class=\"ds-rack\" role=\"radiogroup\" aria-label=\"Kain sampul\"><p class=\"ds-rack-label\">Kain sampul</p><p class=\"ds-rack-hint\">Pilih kain. Seluruh buku berganti sampul.</p><div class=\"ds-swatches\"><button class=\"ds-swatch\" role=\"radio\" aria-checked=\"true\" style=\"--ds-swatch:#6b1f2a\">Garnet</button><button class=\"ds-swatch\" role=\"radio\" aria-checked=\"false\" style=\"--ds-swatch:#0f4d3f\">Jade</button><button class=\"ds-swatch\" role=\"radio\" aria-checked=\"false\" style=\"--ds-swatch:#22305c\">Indigo</button><button class=\"ds-swatch\" role=\"radio\" aria-checked=\"false\" style=\"--ds-swatch:#4a2340\">Plum</button></div></div>",
+      "css": ".ds-rack { padding: 24px 12px 32px; color: #f3f5f7; font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; background-color: #6b1f2a; background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 4px); } .ds-rack p { margin: 0; } .ds-rack-label { font-weight: 600; } .ds-rack-hint { color: rgb(243 245 247 / 0.86); } .ds-swatches { display: flex; gap: 12px; margin-top: 16px; } .ds-swatch { flex: 1 1 0; max-width: 112px; display: flex; align-items: flex-end; height: 112px; padding: 10px; border: 0; border-radius: 2px; color: #f3f5f7; font: 600 18px/1 system-ui, -apple-system, sans-serif; background-color: var(--ds-swatch); background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 -14px 18px -12px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 28px -12px rgb(0 0 0 / 0.45); cursor: pointer; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-swatch:hover:not([aria-checked=\"true\"]) { transform: translateY(-3px); } .ds-swatch[aria-checked=\"true\"] { outline: 2px solid #f3f5f7; outline-offset: 3px; transform: translateY(-8px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), inset 0 -14px 18px -12px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.25), 0 20px 32px -14px rgb(0 0 0 / 0.55); } .ds-swatch:focus-visible { outline: 2px dashed #f3f5f7; outline-offset: 5px; }"
+    },
+    {
+      "name": "Guest Ledger",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "The couple's guest list on a folio sheet: row numbers in the margin, private links, answers in ink, a strike-through for a declined Acara, and a sample label.",
+      "html": "<section class=\"ds-ledger\"><table class=\"ds-table\"><thead><tr><th>Tamu</th><th>Acara</th><th>Kursi</th><th>Tautan</th><th>Jawaban</th></tr></thead><tbody><tr><th class=\"ds-name\"><span class=\"ds-rownum\">11</span><span class=\"ds-hand\">Ibu Sari Wulandari</span></th><td>Akad, Resepsi</td><td>2</td><td class=\"ds-quiet\">…/k7Qp2</td><td><span class=\"ds-hand ds-answer\"><svg viewBox=\"0 0 26 26\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 14c2 1 4 3.5 6 6 4-7 8-12 13-16\"/></svg>Hadir, 2 orang</span></td></tr><tr><th class=\"ds-name\"><span class=\"ds-rownum\">14</span><span class=\"ds-hand\">Om Yusuf Rahman</span></th><td><span class=\"ds-struck\">Akad</span></td><td>1</td><td class=\"ds-quiet\">…/b2Hn6</td><td><span class=\"ds-hand\">Tidak hadir</span></td></tr><tr><th class=\"ds-name\"><span class=\"ds-rownum\">15</span><span class=\"ds-hand\">Keluarga Pak Darmawan</span></th><td>Resepsi</td><td>4</td><td class=\"ds-quiet\">…/q9Fd1</td><td class=\"ds-quiet\">Belum menjawab</td></tr></tbody></table><p class=\"ds-quiet\">Contoh daftar tamu. Nama di sini bukan tamu nyata.</p></section>",
+      "css": ".ds-ledger { position: relative; padding: 32px 20px 32px 60px; color: #17181c; font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; background-color: #f3f5f7; background-image: linear-gradient(to right, transparent 44px, #d6453d 44px, #d6453d 45px, transparent 45px, transparent 48px, #d6453d 48px, #d6453d 49px, transparent 49px), repeating-linear-gradient(to bottom, transparent 0 31px, #b9cfe7 31px 32px); background-position: 0 0, 0 -7px; border-radius: 2px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 28px -12px rgb(0 0 0 / 0.45); } .ds-ledger p { margin: 0; } .ds-table { width: 100%; border-collapse: collapse; } .ds-table th, .ds-table td { padding: 0 16px 0 0; font-weight: 400; line-height: 32px; text-align: left; vertical-align: top; } .ds-table thead th { color: #414d6b; } .ds-name { position: relative; } .ds-rownum { position: absolute; top: 0; left: -60px; width: 36px; color: #414d6b; font-family: system-ui, sans-serif; font-size: 18px; text-align: right; font-variant-numeric: tabular-nums; } .ds-hand { color: #1f3fa8; font: 400 24px/32px \"Patrick Hand\", \"Segoe Print\", sans-serif; } .ds-answer { display: inline-flex; align-items: center; gap: 6px; } .ds-answer svg { flex: none; margin-top: -4px; } .ds-struck { text-decoration: line-through; text-decoration-color: #1f3fa8; text-decoration-thickness: 2px; } .ds-quiet { color: #414d6b; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Contents Page",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "A book's contents page: italic part names, entries with dotted leaders, and a now or soon status.",
+      "html": "<section class=\"ds-contents\"><h3 class=\"ds-part\"><span class=\"ds-part-name\">Janji</span> <span class=\"ds-quiet\">— sebelum hari H</span></h3><ul class=\"ds-entries ds-now\"><li class=\"ds-entry\"><span class=\"ds-entry-name\">Undangan</span><span class=\"ds-leader\"></span><span class=\"ds-when\">sekarang</span></li><li class=\"ds-entry\"><span class=\"ds-entry-name\">RSVP</span><span class=\"ds-leader\"></span><span class=\"ds-when\">sekarang</span></li></ul><h3 class=\"ds-part\"><span class=\"ds-part-name\">Kenangan</span> <span class=\"ds-quiet\">— sesudah hari H</span></h3><ul class=\"ds-entries\"><li class=\"ds-entry\"><span class=\"ds-entry-name\">Galeri</span><span class=\"ds-leader\"></span><span class=\"ds-when\">segera</span></li></ul></section>",
+      "css": ".ds-contents { padding: 32px 20px 32px 60px; color: #17181c; font: 400 18px/32px system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif; background-color: #f3f5f7; background-image: linear-gradient(to right, transparent 44px, #d6453d 44px, #d6453d 45px, transparent 45px, transparent 48px, #d6453d 48px, #d6453d 49px, transparent 49px), repeating-linear-gradient(to bottom, transparent 0 31px, #b9cfe7 31px 32px); background-position: 0 0, 0 -7px; border-radius: 2px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 28px -12px rgb(0 0 0 / 0.45); } .ds-part { margin: 32px 0 0; font: 400 18px/32px system-ui, -apple-system, sans-serif; } .ds-part:first-child { margin-top: 0; } .ds-part-name { font: italic 500 24px/32px \"Bodoni Moda\", \"Bodoni 72\", Didot, serif; } .ds-quiet { color: #414d6b; } .ds-entries { margin: 0; padding: 0; list-style: none; } .ds-entry { display: flex; align-items: flex-end; gap: 8px; } .ds-leader { flex: 1 1 24px; min-width: 24px; margin-bottom: 9px; border-bottom: 2px dotted #414d6b; } .ds-when { color: #414d6b; } .ds-now .ds-entry-name, .ds-now .ds-when { color: #17181c; font-weight: 600; }"
     }
   ],
   "narrative": {
-    "northStar": "The Calibration Bench",
-    "overview": "This is an Operate-mode system. Engineers sit at the bench and verify foundations — auth, catalog, theme, i18n — not a consumer brand performing for attention. The kit is cool, precise, and restrained: Inter with optical sizing, one saturated signal, surfaces that rest flat and lift only when they float.\n\nAccessibility is product truth, not a coat of paint. React Aria focus rings, 44px touch targets, and forced-colors fallbacks are part of the craft. Demo screens stay thin; the component catalog is the proof surface.\n\nVisual rejections confirmed by the incumbent kit and the chosen world: marketing-landing spectacle, neon accents, skeuomorphism, decorative illustration, and hover-lift theater.",
+    "northStar": "The Buku Tamu",
+    "overview": "The Undangan is the couple's guestbook. The guest opens it at the one ruled line that already carries their name, and they answer on that line. Each section is a folio page. The pages lie on bookcloth. A silk ribbon marks the sections. The couple's names are set in high-contrast type. Facts are in a plain sans. People's words are in blue ballpoint print.\n\nThe system is quiet and exact. Every line of text sits on the blue ruling, so the page reads as one sheet of paper and not as a stack of cards. The ink carries state: a blank line, an inked line, a tick, a strike-through. The guest reads on a phone, often in a WhatsApp or Instagram in-app browser, often on slow data. The first viewport is the guest's own page, with the answer action on it. There is no cover gate.\n\nThe world refuses the category look: the \"Kepada Yth. / Buka Undangan\" gate, floral corners, gold script, and gold foil. It is faith-neutral and adat-neutral. It must look complete with no photos.",
     "keyCharacteristics": [
-      "One accent (Instrument Blue). Status colors are signals, not brand.",
-      "Inter + Geist Mono. No display serif, no second sans.",
-      "Soft-rect 8px default. Pills only for badges, toggles, and circular icon buttons.",
-      "Hybrid depth: tone + hairline at rest; shadow only on overlays.",
-      "Light and dark as equal citizens. Primary chroma does not shift.",
-      "16px body on mobile, 14px from sm up. Page titles stay in the 1.25–1.5rem band."
+      "One cool white folio page with blue ruling and a red double margin, on a woven bookcloth.",
+      "A 32px ruling pitch that is also the baseline grid for all text.",
+      "Three type voices: Bodoni Moda for names and headings, system sans for facts, Patrick Hand for people's writing.",
+      "Blue ink is the one accent. It marks what the guest wrote and what the guest can do.",
+      "Paper objects (sheet, print, slip, label) cast soft shadows on the cloth. Nothing else has depth.",
+      "The only arrival motion is the guest's name inking itself once.",
+      "On the landing page, the cloth that the visitor picks re-covers the whole page. That is the one interactive transition of the world."
     ],
     "rules": [
       {
-        "name": "The One Voice Rule",
-        "body": "Instrument Blue occupies ≤10% of any given screen. Its rarity is the point. Never wash a whole view in primary.",
+        "name": "The Fixed Page Rule",
+        "body": "The couple chooses only the cloth. Page, ruling, margin, and ink never change, so contrast is tested once and stays tested.",
         "section": "colors"
       },
       {
-        "name": "The Same-Signal Rule",
-        "body": "Instrument Blue does not change chroma between light and dark. Only surfaces invert.",
+        "name": "The Ink Is State Rule",
+        "body": "State has one carrier: ink on the line. A blank line means no answer, an inked tick means an answer, and a strike-through in Ballpoint Blue means \"Tidak hadir\". Do not add badges or colored chips for the same state.",
         "section": "colors"
       },
       {
-        "name": "The Status-Is-Not-Brand Rule",
-        "body": "Teal, vermillion, and amber never appear as decorative chrome. They mean a state.",
+        "name": "The Re-Cover Rule",
+        "body": "On the landing page, the cloth that the visitor picks re-covers the whole page: the cloth ground, the pocket mouth and flap, and the ribbon change their background-color in 0.6s with the ease-out curve (`cubic-bezier(0.16, 1, 0.3, 1)`). The page, ruling, and ink do not change. Under `prefers-reduced-motion` the change is instant.",
         "section": "colors"
       },
       {
-        "name": "The No-Hero Type Rule",
-        "body": "There is no 3–4rem display scale in this system. If a screen needs spectacle type, the screen is in the wrong mode.",
+        "name": "The Three Sizes Rule",
+        "body": "A page uses three sizes only: 18px, 24px, and the display clamp. Make hierarchy with face and weight, not with new sizes.",
         "section": "typography"
       },
       {
-        "name": "The Two-Size Body Rule",
-        "body": "Body is 16px on mobile and 14px from sm. Do not mix a third body size in the same view.",
+        "name": "The Hand Is For People Rule",
+        "body": "Patrick Hand is only for names and words that a person wrote. Never use it for dates, times, venues, amounts, or account numbers.",
         "section": "typography"
       },
       {
-        "name": "The Flat-By-Default Rule",
-        "body": "Surfaces are flat at rest. Shadows appear only as a response to floating (overlay) or to the login sample pane.",
+        "name": "The No Eyebrow Rule",
+        "body": "A heading starts on its own line with no small label above it. This applies to the Undangan and to the landing page. Put context in the heading or in the line after it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cloth Ground Rule",
+        "body": "The landing page is page-on-cloth, like the Undangan. The bookcloth is the page ground. Every block of content is a folio sheet, a cover label, or Folio White text set directly on the cloth. There is no white page background and no card.",
+        "section": "layout"
+      },
+      {
+        "name": "The Pitch Rule",
+        "body": "Spacing in the reading flow is one pitch (32px) or a multiple. If an element does not land on the ruling, fix the element, not the ruling.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper On Cloth Rule",
+        "body": "Only a paper, silk, or cloth-swatch object casts a shadow. Buttons, fields, and boxes on the page are flat.",
         "section": "elevation"
       },
       {
-        "name": "The Ring-Over-Glow Rule",
-        "body": "Focus and hover never use colored drop-shadows. Use a 2–3px ring at 20% Instrument Blue (or the intent color).",
-        "section": "elevation"
-      },
-      {
-        "name": "The Soft-Rect Rule",
-        "body": "8px is the default corner. Pills are for badges, toggles, and circular icon buttons only.",
+        "name": "The Near-Square Rule",
+        "body": "No radius above 2px. Pills and soft rounded cards do not exist in this book.",
         "section": "shapes"
       }
     ],
     "dos": [
-      "Do keep Instrument Blue rare (The One Voice Rule) and identical across themes (The Same-Signal Rule).",
-      "Do use React Aria focus rings (2px + 20% wash, Paper offset on buttons) as a visible craft detail.",
-      "Do default to 8px soft-rects, 24px card gutters, and shadow-xs + Hairline on resting surfaces.",
-      "Do step type down at sm (16px → 14px body) and keep a 44px hit area on square icon controls.",
-      "Do put status only in Note, Badge, validation, and meter/progress — never as a decorative wash."
+      "**Do** put every line of text on the 32px ruling; use one blank pitch to separate groups.",
+      "**Do** keep Ballpoint Blue (#1f3fa8) for the guest's ink and the guest's actions only.",
+      "**Do** let the couple change only the cloth (garnet, jade, indigo, plum); keep the page and ink fixed.",
+      "**Do** show state with ink on the line: tick, inked name, or strike-through.",
+      "**Do** keep each page to three type sizes: 18px, 24px, and the display clamp.",
+      "**Do** keep the name-inking reveal as the only arrival motion, and remove it under `prefers-reduced-motion`.",
+      "**Do** make the book look complete with no photos and no opening quote.",
+      "**Do** set the landing page on the cloth, like the Undangan; put content on folio sheets, cover labels, or Folio White text on the cloth.",
+      "**Do** let the visitor's cloth choice re-cover the landing page with one 0.6s background-color transition, and remove it under `prefers-reduced-motion`.",
+      "**Do** ink the landing page's guest name word by word from pale ink, once, when the sample sheet is in view; never clip a wrapped name mid-line.",
+      "**Do** label sample data as a sample: the caption under the sample sheet and the line under the guest ledger."
     ],
     "donts": [
-      "Don't introduce a second brand hue, a display serif, or a 3rem+ hero type scale.",
-      "Don't lift cards or buttons on hover (translateY, colored drop-shadows, skeuomorphic bevels).",
-      "Don't use shadow-2xl outside the login sample pane.",
-      "Don't paint marketing-landing spectacle, neon, or illustration into app chrome.",
-      "Don't fabricate end-user brand claims, testimonials, or a WCAG certification level."
+      "**Don't** use Patrick Hand for dates, times, venues, or account numbers.",
+      "**Don't** add a cover gate (\"Kepada Yth. / Buka Undangan\"), floral corners, gold script, or gold foil.",
+      "**Don't** put cards, pills, or radii above 2px on the page.",
+      "**Don't** add color-fill gradients; the only patterns are the cloth weave and the page ruling.",
+      "**Don't** add shadows to buttons, fields, or boxes on the page.",
+      "**Don't** autoplay music.",
+      "**Don't** use the Intent UI components in the Undangan or the landing page; they use the `.bt` components.",
+      "**Don't** put eyebrow labels (small text above a heading) on the Undangan or the landing page.",
+      "**Don't** show sample guests, names, or answers without a label that says they are a sample."
     ]
   }
 }

@@ -40,3 +40,25 @@ export const useTranslation = (): TranslationContextValue => {
 
   return context;
 };
+
+export const LocaleScope = ({
+  children,
+  locale,
+}: {
+  children: ReactNode;
+  locale: Locale;
+}) => {
+  const parent = useTranslation();
+
+  const value = useMemo(() => {
+    const scoped = initI18n({
+      fallbackLocale: defaultLocale,
+      locale,
+      translations: catalogs,
+    });
+
+    return { ...scoped, locale, setLocale: parent.setLocale } as const;
+  }, [locale, parent.setLocale]);
+
+  return <TranslationContext value={value}>{children}</TranslationContext>;
+};

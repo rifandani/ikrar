@@ -11,6 +11,7 @@ import { Link } from "@/components/ui/link";
 import { Note } from "@/components/ui/note";
 import { LoginTextField } from "@/features/auth/components/login-text-field";
 import { useLoginForm } from "@/features/auth/hooks/use-login-form";
+import weave from "@/features/landing/assets/bookcloth-weave.webp";
 import { useSeo } from "@/hooks/use-seo";
 import { useTranslation } from "@/providers/i18n/context";
 
@@ -90,7 +91,9 @@ const LoginRoute = () => {
   return (
     <div className="flex min-h-screen w-full">
       <section className="flex min-h-screen w-full flex-col justify-center px-10 md:w-1/2 xl:px-20">
-        <h1 className="text-primary text-center text-3xl">{t("welcome")}</h1>
+        <h1 className="font-display text-center text-5xl/16 font-medium tracking-[-0.01em] text-balance">
+          {t("welcome")}
+        </h1>
 
         <LoginForm />
 
@@ -106,14 +109,17 @@ const LoginRoute = () => {
         </p>
       </section>
 
-      <section className="hidden w-1/2 shadow-2xl md:block">
+      <section
+        className="bg-sidebar hidden w-1/2 bg-size-[240px_240px] md:block"
+        style={{ backgroundImage: `url(${weave})` }}
+      >
         <span className="relative h-screen w-full md:flex md:items-center md:justify-center">
           <svg
-            viewBox="0 0 256 228"
+            viewBox="0 0 512 512"
             className="size-60"
-            aria-label="Cool React logo"
+            aria-label="Ikrar logo"
           >
-            <use href="#icon-reactjs" width="100%" height="100%" />
+            <use href="#icon-ikrar" width="100%" height="100%" />
           </svg>
         </span>
       </section>

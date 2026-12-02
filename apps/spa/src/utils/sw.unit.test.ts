@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { isOffline, resolveSwPrompt } from "./sw";
+import { isGuestPage, isOffline, resolveSwPrompt } from "./sw";
 
 describe("isOffline", () => {
   afterEach(() => {
@@ -58,5 +58,32 @@ describe("resolveSwPrompt", () => {
     const prompt = resolveSwPrompt({ needRefresh: true, offlineReady: true });
 
     expect(prompt).toEqual({ canReload: true, messageKey: "appReady" });
+  });
+
+  it("should show nothing on a guest page even when new content is waiting", () => {
+    const prompt = resolveSwPrompt({
+      isGuest: true,
+      needRefresh: true,
+      offlineReady: true,
+    });
+
+    expect(prompt).toBeNull();
+  });
+});
+
+describe("isGuestPage", () => {
+  it.each([["/$slug/"], ["/$slug/$code"], ["/contoh/buku-tamu"]])(
+    "should be true when the matches include the guest route %s",
+    (routeId) => {
+      const isGuest = isGuestPage(["__root__", routeId]);
+
+      expect(isGuest).toBe(true);
+    }
+  );
+
+  it("should be false on a page of the couple", () => {
+    const isGuest = isGuestPage(["__root__", "/login"]);
+
+    expect(isGuest).toBe(false);
   });
 });
