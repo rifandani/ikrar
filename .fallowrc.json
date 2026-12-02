@@ -55,7 +55,8 @@
     "minOccurrences": 3,
     "ignore": [
       "apps/spa/src/features/auth/hooks/use-auth-login.ts",
-      "apps/spa/src/providers/i18n/context.tsx"
+      "apps/spa/src/providers/i18n/context.tsx",
+      "apps/spa/src/styles/fonts.css"
     ]
   },
   "health": {
