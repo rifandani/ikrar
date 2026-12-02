@@ -17,6 +17,11 @@ const TEMPLATE_COMPONENTS = {
 
     return { default: module.Karcis };
   }),
+  majalah: lazy(async () => {
+    const module = await import("@/features/undangan/majalah/majalah");
+
+    return { default: module.Majalah };
+  }),
 } as const satisfies Record<
   TemplateId,
   LazyExoticComponent<ComponentType<TemplateProps>>

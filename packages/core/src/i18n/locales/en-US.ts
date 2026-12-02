@@ -138,6 +138,23 @@ export default {
         colophon: "This ticket was printed with Ikrar.",
         closedTitle: "This journey has ended.",
       },
+      majalah: {
+        name: "Majalah",
+        description:
+          "A special wedding issue of a pop magazine. The couple is the cover, the guest's name is a cover line, the answer goes in a coupon, and wishes become letters to the editor.",
+        issue: "Wedding issue",
+        coverlineFor: "Specially for {name}",
+        coverlineGeneral: "You are invited",
+        coverlineSeats: "{count} seats are waiting for you",
+        coupon: "Answer coupon",
+        saved: "The answer for this event is sent.",
+        contents: "Contents",
+        contentsShort: "Contents",
+        lettersTo: "A letter to the couple",
+        ucapanSubmit: "Send letter",
+        colophon: "This magazine was published with Ikrar.",
+        closedTitle: "This issue has ended.",
+      },
     },
     palet: {
       garnet: "Garnet",
@@ -147,6 +164,9 @@ export default {
       kereta: "Kereta",
       senja: "Senja",
       arang: "Arang",
+      fuchsia: "Fuchsia",
+      kobalt: "Cobalt",
+      limau: "Lime",
     },
     gallery: {
       seoTitle: "Sample invitations · Ikrar",

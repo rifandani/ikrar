@@ -138,6 +138,23 @@ export default {
         colophon: "Karcis ini dicetak dengan Ikrar.",
         closedTitle: "Perjalanan ini sudah selesai.",
       },
+      majalah: {
+        name: "Majalah",
+        description:
+          "Edisi khusus majalah pop untuk pernikahan. Mempelai menjadi sampul, nama tamu menjadi judul sampul, jawaban dikirim lewat kupon, dan ucapan menjadi surat pembaca.",
+        issue: "Edisi pernikahan",
+        coverlineFor: "Khusus untuk {name}",
+        coverlineGeneral: "Anda diundang",
+        coverlineSeats: "{count} kursi menunggu Anda",
+        coupon: "Kupon jawaban",
+        saved: "Jawaban untuk acara ini terkirim.",
+        contents: "Daftar isi",
+        contentsShort: "Isi",
+        lettersTo: "Surat untuk mempelai",
+        ucapanSubmit: "Kirim surat",
+        colophon: "Majalah ini diterbitkan dengan Ikrar.",
+        closedTitle: "Edisi ini sudah selesai.",
+      },
     },
     palet: {
       garnet: "Garnet",
@@ -147,6 +164,9 @@ export default {
       kereta: "Kereta",
       senja: "Senja",
       arang: "Arang",
+      fuchsia: "Fuchsia",
+      kobalt: "Kobalt",
+      limau: "Limau",
     },
     gallery: {
       seoTitle: "Contoh undangan · Ikrar",
