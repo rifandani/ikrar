@@ -72,7 +72,7 @@ describe("resolveSwPrompt", () => {
 });
 
 describe("isGuestPage", () => {
-  it.each([["/$slug/"], ["/$slug/$code"], ["/contoh/buku-tamu"]])(
+  it.each([["/$slug/"], ["/$slug/$code"], ["/contoh/$template"]])(
     "should be true when the matches include the guest route %s",
     (routeId) => {
       const isGuest = isGuestPage(["__root__", routeId]);
