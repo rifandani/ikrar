@@ -56,6 +56,12 @@ describe("clampHeadcount", () => {
     expect(headcount).toBe(1);
   });
 
+  it("should count one seat when the headcount is not a number", () => {
+    const headcount = clampHeadcount(Number.NaN, 4);
+
+    expect(headcount).toBe(1);
+  });
+
   test.prop([fc.double(), fc.integer({ min: 1 })])(
     "should never give a headcount outside one to the seat quota",
     (value, seatQuota) => {

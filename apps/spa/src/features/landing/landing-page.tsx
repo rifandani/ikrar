@@ -3,7 +3,8 @@ import type {
   ClothSchema,
   RsvpAnswerSchema,
 } from "@workspace/core/undangan/schemas";
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
+import type { ReactNode } from "react";
 import {
   Button,
   Label,
@@ -16,15 +17,9 @@ import {
 
 import { LIVE_ROW, sampleLedger } from "@/features/landing/sample-ledger";
 import type { LedgerRow } from "@/features/landing/sample-ledger";
-import { GuestRow } from "@/features/undangan/buku-tamu/guest-row";
-import { firstAcara, formatLongDate } from "@/features/undangan/format";
-import { makeSampleView } from "@/features/undangan/sample";
-import { UNDANGAN_LOCALE } from "@/features/undangan/undangan-screen";
-import { sampleActions } from "@/features/undangan/use-sample-undangan";
 import { useSeo } from "@/hooks/use-seo";
-import { LocaleScope, useTranslation } from "@/providers/i18n/context";
+import { useTranslation } from "@/providers/i18n/context";
 
-import "@/features/undangan/buku-tamu/buku-tamu.css";
 import "@/features/landing/landing.css";
 
 const TAGLINE = "Dari janji hingga kenangan";
@@ -125,100 +120,6 @@ const SwatchRack = ({
         ))}
       </div>
     </RadioGroup>
-  );
-};
-
-const SampleSheet = ({
-  cloth,
-  onAnswer,
-}: {
-  cloth: ClothSchema;
-  onAnswer: (answers: readonly RsvpAnswerSchema[]) => void;
-}) => {
-  const { locale } = useTranslation();
-
-  const view = useMemo(
-    () =>
-      makeSampleView({
-        cloth,
-        link: "personal",
-        photos: false,
-        state: "open",
-        tier: "free",
-      }),
-    [cloth]
-  );
-
-  const actions = useMemo(() => {
-    const base = sampleActions(view);
-
-    return {
-      ...base,
-      submitRsvp: async (
-        request: Parameters<typeof base.submitRsvp>[0]
-      ): ReturnType<typeof base.submitRsvp> => {
-        const result = await base.submitRsvp(request);
-
-        if (result.ok) {
-          onAnswer(request.answers);
-        }
-
-        return result;
-      },
-    };
-  }, [view, onAnswer]);
-
-  const [first, second] = view.mempelai;
-  const opening = firstAcara(view);
-
-  const [isInView, setIsInView] = useState(
-    () => typeof IntersectionObserver === "undefined"
-  );
-
-  const watchSheet = useCallback(
-    (sheet: HTMLElement | null) => {
-      const observer =
-        sheet === null || isInView
-          ? null
-          : new IntersectionObserver(
-              (entries) => {
-                if (entries.some((entry) => entry.isIntersecting)) {
-                  setIsInView(true);
-                }
-              },
-              { threshold: 0.3 }
-            );
-
-      if (sheet !== null) {
-        observer?.observe(sheet);
-      }
-
-      return () => {
-        observer?.disconnect();
-      };
-    },
-    [isInView]
-  );
-
-  return (
-    <section
-      ref={watchSheet}
-      aria-labelledby="lp-sample-names"
-      className="bt-sheet lp-sheet lp-sample-sheet"
-      data-in-view={isInView ? "" : undefined}
-    >
-      <span aria-hidden="true" className="lp-ribbon" />
-      <h2 className="bt-names" id="lp-sample-names">
-        {first.nickname} <span className="bt-names-and">&amp;</span>{" "}
-        {second.nickname}
-      </h2>
-      {opening === undefined ? null : (
-        <p>{formatLongDate(opening.startsAt, opening.timeZone, locale)}</p>
-      )}
-      <div className="bt-gap" />
-      <GuestRow actions={actions} view={view} />
-      <span className="bt-folio">1</span>
-    </section>
   );
 };
 
@@ -464,7 +365,16 @@ const Pocket = () => {
   );
 };
 
-export const LandingPage = () => {
+export interface LandingSampleProps {
+  cloth: ClothSchema;
+  onAnswer: (answers: readonly RsvpAnswerSchema[]) => void;
+}
+
+export const LandingPage = ({
+  sample,
+}: {
+  sample: (props: LandingSampleProps) => ReactNode;
+}) => {
   const { t } = useTranslation();
   const [cloth, setCloth] = useState<ClothSchema>("garnet");
 
@@ -503,9 +413,7 @@ export const LandingPage = () => {
           </div>
 
           <div className="lp-sample">
-            <LocaleScope locale={UNDANGAN_LOCALE}>
-              <SampleSheet cloth={cloth} onAnswer={setLiveAnswers} />
-            </LocaleScope>
+            {sample({ cloth, onAnswer: setLiveAnswers })}
             <p className="lp-sample-note">{t("landing.sampleCaption")}</p>
           </div>
         </div>

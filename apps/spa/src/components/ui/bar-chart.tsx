@@ -78,7 +78,8 @@ export function BarChart({
   const configEntries = useMemo(() => Object.entries(config), [config])
 
   const stacked = type === "stacked" || type === "percent"
-  const defaultBarRadius = stacked ? undefined : 4
+  // The Near-Square Rule (DESIGN.md): no radius above 2px.
+  const defaultBarRadius = stacked ? undefined : 2
 
   return (
     <Chart config={config} data={data} dataKey={dataKey} layout={layout} {...props}>

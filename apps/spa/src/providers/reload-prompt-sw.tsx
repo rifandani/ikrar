@@ -1,11 +1,9 @@
-import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
-import { router } from "@/app/providers/router/client";
 import { useTranslation } from "@/providers/i18n/context";
-import { isGuestPage, isOffline, resolveSwPrompt } from "@/utils/sw";
+import { isOffline, resolveSwPrompt } from "@/utils/sw";
 
 const UPDATE_CHECK_PERIOD_MS = 60 * 60 * 1000;
 
@@ -89,13 +87,8 @@ const onRegisterError = (cause: unknown) => {
   console.error("🛑 Service Worker registration error", cause);
 };
 
-export const ReloadPromptSw = () => {
+export const ReloadPromptSw = ({ isGuest }: { isGuest: boolean }) => {
   const { t } = useTranslation();
-
-  const isGuest = useRouterState({
-    router,
-    select: (state) => isGuestPage(state.matches.map((match) => match.routeId)),
-  });
 
   const periodicSync = useRef<PeriodicSyncOwner>({
     mounted: true,
