@@ -120,8 +120,36 @@ export default {
     loading: "Opening the guestbook…",
     changeName: "Change name",
     ucapanPlaceholder: "Write your wish here…",
+    template: {
+      "buku-tamu": {
+        name: "Buku Tamu",
+        description:
+          "The reception guestbook. The guest's name is already written on their row, and the guest answers on that row.",
+        palet: {
+          garnet: "Garnet",
+          jade: "Jade",
+          indigo: "Indigo",
+          plum: "Plum",
+        },
+      },
+    },
+    gallery: {
+      seoTitle: "Sample invitations · Ikrar",
+      title: "Choose an invitation template",
+      intro:
+        "Each template shows the same data: the couple, the events, the guest's answer, wishes and gifts. Only the look is different. Open a sample to try it as a guest.",
+      free: "Free",
+      premium: "Premium",
+      premiumNote: "A Paket opens the premium templates.",
+      palets: "Palet",
+      openSample: "Open the {template} sample",
+      openPalet: "{template} sample with the {palet} palet",
+      back: "Back to home",
+      sampleNote: "All samples use sample data, not a real wedding.",
+    },
   },
   landing: {
+    allTemplates: "See all templates",
     seoTitle: "A wedding invitation for every guest",
     seoDescription:
       "Ikrar makes an elegant wedding website in minutes. Each guest gets a personal link, sees only their own events, and replies without an account.",

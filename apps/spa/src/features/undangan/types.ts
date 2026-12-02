@@ -6,7 +6,14 @@ import type {
   RsvpRequestSchema,
   UcapanRequestSchema,
   UcapanSchema,
+  UndanganViewSchema,
 } from "@workspace/core/undangan/schemas";
+
+export interface TemplateProps {
+  readonly actions: UndanganActions;
+  readonly notice?: string | undefined;
+  readonly view: UndanganViewSchema;
+}
 
 export type ActionErrorKind = "blocked" | "failed";
 

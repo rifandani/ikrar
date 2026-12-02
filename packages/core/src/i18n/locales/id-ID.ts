@@ -120,8 +120,36 @@ export default {
     loading: "Membuka buku tamu…",
     changeName: "Ganti nama",
     ucapanPlaceholder: "Tulis ucapan Anda di sini…",
+    template: {
+      "buku-tamu": {
+        name: "Buku Tamu",
+        description:
+          "Buku tamu resepsi. Nama tamu sudah tertulis di barisnya, dan tamu menjawab di baris itu.",
+        palet: {
+          garnet: "Garnet",
+          jade: "Giok",
+          indigo: "Nila",
+          plum: "Plum",
+        },
+      },
+    },
+    gallery: {
+      seoTitle: "Contoh undangan · Ikrar",
+      title: "Pilih template undangan",
+      intro:
+        "Setiap template menampilkan data yang sama: mempelai, acara, jawaban tamu, ucapan dan amplop. Hanya tampilannya yang berbeda. Buka contoh untuk mencoba sebagai tamu.",
+      free: "Gratis",
+      premium: "Premium",
+      premiumNote: "Template premium terbuka dengan Paket.",
+      palets: "Palet",
+      openSample: "Buka contoh {template}",
+      openPalet: "Contoh {template} dengan palet {palet}",
+      back: "Kembali ke beranda",
+      sampleNote: "Semua contoh memakai data contoh, bukan pernikahan nyata.",
+    },
   },
   landing: {
+    allTemplates: "Lihat semua template",
     seoTitle: "Undangan pernikahan untuk setiap tamu",
     seoDescription:
       "Ikrar membuat situs undangan pernikahan yang elegan dalam hitungan menit. Setiap tamu mendapat tautan pribadi, melihat acaranya sendiri, dan menjawab tanpa akun.",

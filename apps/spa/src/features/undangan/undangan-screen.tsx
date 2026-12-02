@@ -1,12 +1,10 @@
 import { useSeoMeta } from "@unhead/react";
 import type { UndanganLink } from "@workspace/core/undangan/api";
 
-import {
-  BookCover,
-  BookLoading,
-} from "@/features/undangan/buku-tamu/book-states";
-import { BukuTamu } from "@/features/undangan/buku-tamu/buku-tamu";
+import { BookCover } from "@/features/undangan/buku-tamu/book-states";
 import { coupleNames } from "@/features/undangan/format";
+import { TemplateView } from "@/features/undangan/template-view";
+import { UndanganLoading } from "@/features/undangan/undangan-loading";
 import { isNotFound, useUndangan } from "@/features/undangan/use-undangan";
 import { LocaleScope, useTranslation } from "@/providers/i18n/context";
 
@@ -28,7 +26,7 @@ const UndanganBook = ({ link }: { link: UndanganLink }) => {
   );
 
   if (view.data !== undefined) {
-    return <BukuTamu actions={actions} view={view.data} />;
+    return <TemplateView actions={actions} view={view.data} />;
   }
 
   if (view.isError) {
@@ -58,7 +56,7 @@ const UndanganBook = ({ link }: { link: UndanganLink }) => {
     );
   }
 
-  return <BookLoading label={t("undangan.loading")} />;
+  return <UndanganLoading />;
 };
 
 export const UndanganScreen = ({ link }: { link: UndanganLink }) => (

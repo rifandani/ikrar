@@ -20,6 +20,8 @@ The wedding domain of Ikrar: the words that the couple, the guests and the code 
 
 **Template**: A fixed design for an **Undangan**, with sections that the couple can turn on, turn off and reorder. _Avoid_: theme, layout, skin
 
+**Palet**: One of the tested colour variants of a **Template**, chosen by the couple for their **Undangan**. Each **Template** has its own Palet set. _Avoid_: cloth, colour scheme, theme
+
 **Tamu**: A guest on the guest list of a **Pernikahan**, invited to one or more **Acara** with a seat quota. _Avoid_: visitor, invitee, contact
 
 **Link Personal**: The unique link that opens the **Undangan** for one **Tamu**. _Avoid_: `?to=` link, name link

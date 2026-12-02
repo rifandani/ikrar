@@ -1,8 +1,5 @@
 import type { Locale } from "@workspace/core/i18n/locale";
-import type {
-  ClothSchema,
-  RsvpAnswerSchema,
-} from "@workspace/core/undangan/schemas";
+import type { RsvpAnswerSchema } from "@workspace/core/undangan/schemas";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -23,6 +20,8 @@ import { useTranslation } from "@/providers/i18n/context";
 import "@/features/landing/landing.css";
 
 const TAGLINE = "Dari janji hingga kenangan";
+
+type ClothSchema = "garnet" | "jade" | "indigo" | "plum";
 
 const CLOTHS = [
   { id: "garnet", key: "landing.clothGarnet" },
@@ -387,7 +386,7 @@ export const LandingPage = ({
     title: t("landing.seoTitle"),
   });
 
-  const sampleHref = `/contoh/buku-tamu?cloth=${cloth}`;
+  const sampleHref = `/contoh/buku-tamu?palet=${cloth}`;
 
   return (
     <div className="bt lp" data-cloth={cloth}>
@@ -406,6 +405,9 @@ export const LandingPage = ({
                 </Link>
                 <Link className="bt-pen-link" href="#cara-kerja">
                   {t("landing.howItWorks")}
+                </Link>
+                <Link className="bt-pen-link" href="/contoh">
+                  {t("landing.allTemplates")}
                 </Link>
               </div>
             </div>
