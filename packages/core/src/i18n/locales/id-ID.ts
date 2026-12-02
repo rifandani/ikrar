@@ -155,6 +155,15 @@ export default {
         colophon: "Majalah ini diterbitkan dengan Ikrar.",
         closedTitle: "Edisi ini sudah selesai.",
       },
+      wastra: {
+        name: "Wastra",
+        description:
+          "Selembar kain batik tulis bermotif Truntum. Seluruh halaman adalah kain yang dicelup, dan setiap jawaban tamu yang tersimpan memekarkan satu bunga.",
+        saved: "Jawaban untuk acara ini tersimpan.",
+        ucapanSubmit: "Kirim ucapan",
+        colophon: "Kain ini ditulis dengan Ikrar.",
+        closedTitle: "Kain ini sudah dilipat.",
+      },
     },
     palet: {
       garnet: "Garnet",
@@ -167,6 +176,8 @@ export default {
       fuchsia: "Fuchsia",
       kobalt: "Kobalt",
       limau: "Limau",
+      soga: "Soga",
+      kunyit: "Kunyit",
     },
     gallery: {
       seoTitle: "Contoh undangan · Ikrar",

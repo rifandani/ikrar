@@ -155,6 +155,15 @@ export default {
         colophon: "This magazine was published with Ikrar.",
         closedTitle: "This issue has ended.",
       },
+      wastra: {
+        name: "Wastra",
+        description:
+          "A length of hand-drawn batik with the Truntum motif. The whole page is the dyed cloth, and each saved answer makes one flower bloom.",
+        saved: "The answer for this event is saved.",
+        ucapanSubmit: "Send wish",
+        colophon: "This cloth was drawn with Ikrar.",
+        closedTitle: "This cloth is folded away.",
+      },
     },
     palet: {
       garnet: "Garnet",
@@ -167,6 +176,8 @@ export default {
       fuchsia: "Fuchsia",
       kobalt: "Cobalt",
       limau: "Lime",
+      soga: "Soga",
+      kunyit: "Turmeric",
     },
     gallery: {
       seoTitle: "Sample invitations · Ikrar",

@@ -22,6 +22,11 @@ const TEMPLATE_COMPONENTS = {
 
     return { default: module.Majalah };
   }),
+  wastra: lazy(async () => {
+    const module = await import("@/features/undangan/wastra/wastra");
+
+    return { default: module.Wastra };
+  }),
 } as const satisfies Record<
   TemplateId,
   LazyExoticComponent<ComponentType<TemplateProps>>

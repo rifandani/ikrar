@@ -3,9 +3,9 @@ import { page } from "vitest/browser";
 
 import { renderRoute } from "./support/render-route";
 
-const NEW_TEMPLATES = ["karcis", "majalah"] as const;
+const NEW_TEMPLATES = ["karcis", "majalah", "wastra"] as const;
 
-const TEMPLATE_NAMES = ["Karcis", "Majalah"] as const;
+const TEMPLATE_NAMES = ["Karcis", "Majalah", "Wastra"] as const;
 
 const guestName = "Bapak Hendra Saputra & Keluarga";
 
