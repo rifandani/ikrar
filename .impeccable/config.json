@@ -5,5 +5,47 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "barlow condensed",
+        "createdAt": "2026-12-02T15:30:35.972Z",
+        "reason": "user confirmed: fonts chosen for the Karcis/Majalah Templates in the 2026-12-02 session; loaded only with that Template; DESIGN.md update pending"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "overpass mono",
+        "createdAt": "2026-12-02T15:30:36.007Z",
+        "reason": "user confirmed: fonts chosen for the Karcis/Majalah Templates in the 2026-12-02 session; loaded only with that Template; DESIGN.md update pending"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "archivo",
+        "createdAt": "2026-12-02T15:30:36.039Z",
+        "reason": "user confirmed: fonts chosen for the Karcis/Majalah Templates in the 2026-12-02 session; loaded only with that Template; DESIGN.md update pending"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "gelasio",
+        "createdAt": "2026-12-02T15:30:36.073Z",
+        "reason": "user confirmed: fonts chosen for the Karcis/Majalah Templates in the 2026-12-02 session; loaded only with that Template; DESIGN.md update pending"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "alegreya",
+        "createdAt": "2026-12-02T15:30:36.104Z",
+        "reason": "agent choice inside the user-approved Wastra direction (humanist serif + clean sans); loaded only with the Wastra Template; DESIGN.md update pending"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "alegreya sans",
+        "createdAt": "2026-12-02T15:30:36.142Z",
+        "reason": "agent choice inside the user-approved Wastra direction (humanist serif + clean sans); loaded only with the Wastra Template; DESIGN.md update pending"
+      }
+    ]
   }
 }
