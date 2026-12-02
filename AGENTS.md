@@ -1,3 +1,7 @@
+## Product
+
+Read [product.md](./product.md) before you change product behavior. It gives the vision, users, core features, business rules, non-goals and success metrics. Code must obey its business rules.
+
 ## Language
 
 Always talk in ASD-STE100 Simplified Technical English.

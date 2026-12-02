@@ -7,10 +7,6 @@ vi.mock("@/lib/layers/env", () => ({
   env: { appUrl: "https://spa.test" },
 }));
 
-vi.mock("@/shared/constants/global", () => ({
-  SERVICE_NAME: "Test App",
-}));
-
 const rootRelativePathArb = fc
   .array(fc.webSegment())
   .map(
@@ -60,7 +56,7 @@ describe("ldParams", () => {
     expect(ldParams).toEqual({
       author: { name: "Rizeki Rifandani", url: "https://spa.test" },
       inLanguage: ["en-US", "id-ID"],
-      name: "Test App",
+      name: "ikrar",
       url: "https://spa.test",
     });
   });
@@ -73,13 +69,13 @@ describe("buildSeoMetadata", () => {
       description: "Welcome",
     });
 
-    expect(title).toBe("Home | Test App");
+    expect(title).toBe("Home | ikrar");
     expect(description).toBe("Welcome");
     expect(metadata).toMatchObject({
       title: "Home",
       description: "Welcome",
-      appleMobileWebAppTitle: "Home | Test App",
-      ogTitle: "Home | Test App",
+      appleMobileWebAppTitle: "Home | ikrar",
+      ogTitle: "Home | ikrar",
       ogDescription: "Welcome",
       ogUrl: "https://spa.test",
       ogImage: "https://spa.test/og.png",
@@ -91,14 +87,14 @@ describe("buildSeoMetadata", () => {
   it("should fall back to the layout title and the template description", () => {
     const { metadata, title } = buildSeoMetadata({});
 
-    expect(title).toBe("Layout | Test App");
+    expect(title).toBe("Layout | ikrar");
     expect(metadata.description).toBe("Bulletproof React.js 19 Template");
   });
 
   it("should accept a missing params object", () => {
     const { title } = buildSeoMetadata();
 
-    expect(title).toBe("Layout | Test App");
+    expect(title).toBe("Layout | ikrar");
   });
 
   it("should absolutize a caller-supplied image path", () => {
@@ -126,8 +122,8 @@ describe("buildSeoMetadata", () => {
         description: pageDescription,
       });
 
-      expect(metadata.appleMobileWebAppTitle).toBe(`${pageTitle} | Test App`);
-      expect(metadata.ogTitle).toBe(`${pageTitle} | Test App`);
+      expect(metadata.appleMobileWebAppTitle).toBe(`${pageTitle} | ikrar`);
+      expect(metadata.ogTitle).toBe(`${pageTitle} | ikrar`);
       expect(metadata.ogDescription).toBe(pageDescription);
     }
   );

@@ -38,7 +38,7 @@
     },
     "apps/spa": {
       "name": "@workspace/spa",
-      "version": "1.2.0",
+      "version": "0.0.0",
       "dependencies": {
         "@effect/atom-react": "4.1.7",
         "@effect/opentelemetry": "4.1.7",
@@ -115,7 +115,7 @@
     },
     "packages/core": {
       "name": "@workspace/core",
-      "version": "1.2.0",
+      "version": "0.0.0",
       "devDependencies": {
         "@effect/atom-react": "4.1.7",
         "@tanstack/react-query": "5.108.4",
@@ -140,7 +140,7 @@
     },
     "packages/typescript-config": {
       "name": "@workspace/typescript-config",
-      "version": "1.2.0",
+      "version": "0.0.0",
     },
   },
   "trustedDependencies": [

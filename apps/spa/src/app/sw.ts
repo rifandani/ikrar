@@ -85,7 +85,7 @@ self.addEventListener("push", (event) => {
   const data: PushPayload = isPushPayload(payload) ? payload : {};
 
   event.waitUntil(
-    self.registration.showNotification(data.title ?? "@workspace/spa", {
+    self.registration.showNotification(data.title ?? "ikrar", {
       body: data.body ?? "New notification",
     })
   );
