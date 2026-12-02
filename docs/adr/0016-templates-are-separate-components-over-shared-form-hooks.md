@@ -23,3 +23,4 @@ The Undangan data names its Template and its **Palet** (`template`, `palet` in `
 
 - A new Template adds a folder, a row in `TEMPLATES` (its Palets and tier), a lazy entry in `template-view.tsx`, its catalog keys under `undangan.template.<id>`, and a Route Test for `/contoh/<id>`.
 - The tier (`free`, `premium`) in `TEMPLATES` is a label for the gallery only. The API decides what a Pernikahan can use. The guest view never checks it.
+- The service worker precaches only the app shell (`index.html`, the entry JS and CSS, the root icons). It does not precache Template chunks or fonts, because a precache of all files makes each guest download each Template on the first visit. It keeps each file under `/assets/` in a runtime cache when the browser first asks for it, so a repeat visit of the same Undangan also works offline.

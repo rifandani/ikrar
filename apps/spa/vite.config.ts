@@ -167,7 +167,8 @@ export default defineConfig(() => ({
       },
       injectManifest: {
         globPatterns: [
-          "**/*.{html,css,js,json,txt,ico,svg,jpg,png,webp,woff,woff2,ttf,eot,otf,wasm}",
+          "*.{html,css,js,json,txt,ico,svg,jpg,png,webp}",
+          "assets/{index,rolldown-runtime,workbox-window.prod.es5}-*.{js,css}",
         ],
       },
       devOptions: {
