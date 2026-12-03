@@ -735,10 +735,6 @@
   box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5);
 }
 
-.bt-loading {
-  min-height: calc(100dvh - 12px);
-}
-
 .bt-visually-hidden {
   position: absolute;
   width: 1px;

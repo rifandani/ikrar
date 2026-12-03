@@ -1,22 +1,10 @@
-import { useUnmount } from "@reactuses/core";
 import type { UndanganViewSchema } from "@workspace/core/undangan/schemas";
-import { useRef, useState } from "react";
 import { Button, Dialog, DialogTrigger, Popover } from "react-aria-components";
 import { LuBookOpen, LuMusic, LuPause } from "react-icons/lu";
 
+import { undanganSections } from "@/features/undangan/sections";
+import { useMusic } from "@/features/undangan/use-music";
 import { useTranslation } from "@/providers/i18n/context";
-
-type PageKey =
-  | "pageAnswer"
-  | "pageMempelai"
-  | "pageAcara"
-  | "pageUcapan"
-  | "pageAmplop";
-
-interface PageLink {
-  readonly id: string;
-  readonly key: PageKey;
-}
 
 const MusicToggle = ({
   music,
@@ -24,40 +12,13 @@ const MusicToggle = ({
   music: NonNullable<UndanganViewSchema["music"]>;
 }) => {
   const { t } = useTranslation();
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  useUnmount(() => {
-    audioRef.current?.pause();
-  });
-
-  const toggle = async () => {
-    if (audioRef.current === null) {
-      const audio = new Audio(music.url);
-      audio.loop = true;
-      audioRef.current = audio;
-    }
-
-    const audio = audioRef.current;
-
-    if (audio.paused) {
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-      }
-    } else {
-      audio.pause();
-      setIsPlaying(false);
-    }
-  };
+  const { isPlaying, handleToggle } = useMusic(music);
 
   return (
     <Button
       className="bt-pen-link"
       onPress={() => {
-        void toggle();
+        void handleToggle();
       }}
     >
       {isPlaying ? (
@@ -73,17 +34,7 @@ const MusicToggle = ({
 export const RibbonNav = ({ view }: { view: UndanganViewSchema }) => {
   const { t } = useTranslation();
 
-  const pages: readonly PageLink[] = [
-    { id: "jawaban", key: "pageAnswer" },
-    { id: "mempelai", key: "pageMempelai" },
-    ...(view.acara.length > 0
-      ? [{ id: "acara", key: "pageAcara" } as const]
-      : []),
-    { id: "ucapan", key: "pageUcapan" },
-    ...(view.amplop === undefined
-      ? []
-      : [{ id: "amplop", key: "pageAmplop" } as const]),
-  ];
+  const pages = undanganSections(view);
 
   return (
     <>

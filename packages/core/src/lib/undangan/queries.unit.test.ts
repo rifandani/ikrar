@@ -38,7 +38,8 @@ const rinaDimasView: UndanganViewSchema = {
   slug: "rina-dimas",
   status: "open",
   tier: "free",
-  cloth: "garnet",
+  template: "buku-tamu",
+  palet: "garnet",
   mempelai: [
     {
       role: "wanita",

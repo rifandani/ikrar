@@ -1,16 +1,20 @@
 import { useSeoMeta } from "@unhead/react";
 import type { UndanganLink } from "@workspace/core/undangan/api";
+import { lazy, Suspense } from "react";
 
-import {
-  BookCover,
-  BookLoading,
-} from "@/features/undangan/buku-tamu/book-states";
-import { BukuTamu } from "@/features/undangan/buku-tamu/buku-tamu";
 import { coupleNames } from "@/features/undangan/format";
+import { TemplateView } from "@/features/undangan/template-view";
+import { UndanganLoading } from "@/features/undangan/undangan-loading";
 import { isNotFound, useUndangan } from "@/features/undangan/use-undangan";
 import { LocaleScope, useTranslation } from "@/providers/i18n/context";
 
 export const UNDANGAN_LOCALE = "id-id";
+
+const BookCover = lazy(async () => {
+  const module = await import("@/features/undangan/buku-tamu/book-states");
+
+  return { default: module.BookCover };
+});
 
 export const useUndanganHead = (title: string) => {
   useSeoMeta({
@@ -28,37 +32,41 @@ const UndanganBook = ({ link }: { link: UndanganLink }) => {
   );
 
   if (view.data !== undefined) {
-    return <BukuTamu actions={actions} view={view.data} />;
+    return <TemplateView actions={actions} view={view.data} />;
   }
 
   if (view.isError) {
-    return isNotFound(view.error) ? (
-      <BookCover
-        body={t("undangan.notFoundBody")}
-        cloth="garnet"
-        title={t("undangan.notFoundTitle")}
-      />
-    ) : (
-      <BookCover
-        action={
-          <button
-            className="bt-stamp"
-            type="button"
-            onClick={() => {
-              void view.refetch();
-            }}
-          >
-            {t("undangan.retry")}
-          </button>
-        }
-        body={t("undangan.loadErrorBody")}
-        cloth="garnet"
-        title={t("undangan.loadErrorTitle")}
-      />
+    return (
+      <Suspense fallback={<UndanganLoading />}>
+        {isNotFound(view.error) ? (
+          <BookCover
+            body={t("undangan.notFoundBody")}
+            cloth="garnet"
+            title={t("undangan.notFoundTitle")}
+          />
+        ) : (
+          <BookCover
+            action={
+              <button
+                className="bt-stamp"
+                type="button"
+                onClick={() => {
+                  void view.refetch();
+                }}
+              >
+                {t("undangan.retry")}
+              </button>
+            }
+            body={t("undangan.loadErrorBody")}
+            cloth="garnet"
+            title={t("undangan.loadErrorTitle")}
+          />
+        )}
+      </Suspense>
     );
   }
 
-  return <BookLoading label={t("undangan.loading")} />;
+  return <UndanganLoading />;
 };
 
 export const UndanganScreen = ({ link }: { link: UndanganLink }) => (
