@@ -1,6 +1,8 @@
 # Templates are separate components over shared form hooks
 
 > Recorded on 2026-12-02, when Ikrar went from one Template (Buku Tamu) to four (Buku Tamu, Karcis, Majalah, Wastra).
+>
+> Updated on 2026-12-03, when Ikrar added three Templates (Layar, Cetak Biru, Herbarium). Each one follows the same shape. Now there are seven Templates.
 
 Each **Template** is its own set of React components, CSS and fonts under `apps/spa/src/features/undangan/<template>/`. The business rules of the guest view are not in a Template. They are in shared modules and hooks in `features/undangan/`:
 
