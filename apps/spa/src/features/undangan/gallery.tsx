@@ -40,6 +40,11 @@ const PALET_GROUND = {
     kalkir: "#ecebe4",
     diazo: "#3b3aa8",
   },
+  herbarium: {
+    pakis: "#3f5a3a",
+    mawar: "#9a5a63",
+    melati: "#efe8d6",
+  },
 } as const satisfies { [T in TemplateId]: Record<PaletOf<T>, string> };
 
 const groundOf = (template: TemplateId, palet: string) =>

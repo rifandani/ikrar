@@ -69,6 +69,18 @@
         "value": "jetbrains mono",
         "createdAt": "2026-12-03T06:40:20.281Z",
         "reason": "user-approved direction for the Cetak Biru Template in the 2026-12-03 session; loaded only with that Template; DESIGN.md update pending"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cormorant garamond",
+        "createdAt": "2026-12-03T06:39:33.846Z",
+        "reason": "user-approved direction for the Herbarium Template in the 2026-12-03 session; loaded only with that Template; DESIGN.md update pending"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "crimson pro",
+        "createdAt": "2026-12-03T06:39:34.438Z",
+        "reason": "user-approved direction for the Herbarium Template in the 2026-12-03 session; loaded only with that Template; DESIGN.md update pending"
       }
     ]
   }

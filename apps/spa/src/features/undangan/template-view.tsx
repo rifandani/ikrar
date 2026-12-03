@@ -37,6 +37,11 @@ const TEMPLATE_COMPONENTS = {
 
     return { default: module.CetakBiru };
   }),
+  herbarium: lazy(async () => {
+    const module = await import("@/features/undangan/herbarium/herbarium");
+
+    return { default: module.Herbarium };
+  }),
 } as const satisfies Record<
   TemplateId,
   LazyExoticComponent<ComponentType<TemplateProps>>

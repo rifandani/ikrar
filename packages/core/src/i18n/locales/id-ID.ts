@@ -194,6 +194,19 @@ export default {
         colophon: "Gambar ini dibuat dengan Ikrar.",
         closedTitle: "Gambar ini sudah diarsipkan.",
       },
+      herbarium: {
+        name: "Herbarium",
+        description:
+          "Buku bunga yang dikeringkan. Setiap acara adalah satu lembar spesimen dengan labelnya, setiap jawaban yang tersimpan menekan satu kuntum melati ke halaman, dan setiap ucapan menjadi daun kering dengan catatan kecil.",
+        saved: "Jawaban untuk acara ini tersimpan.",
+        collectors: "Kolektor",
+        collected: "Tanggal",
+        locality: "Lokasi",
+        packet: "Sebungkus benih untuk {couple}",
+        ucapanSubmit: "Kirim ucapan",
+        colophon: "Herbarium ini disusun dengan Ikrar.",
+        closedTitle: "Herbarium ini sudah ditutup.",
+      },
     },
     palet: {
       garnet: "Garnet",
@@ -214,6 +227,9 @@ export default {
       prusia: "Prusia",
       kalkir: "Kalkir",
       diazo: "Diazo",
+      pakis: "Pakis",
+      mawar: "Mawar",
+      melati: "Melati",
     },
     gallery: {
       seoTitle: "Contoh undangan · Ikrar",

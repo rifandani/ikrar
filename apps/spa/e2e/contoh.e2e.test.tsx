@@ -9,6 +9,7 @@ const NEW_TEMPLATES = [
   "wastra",
   "layar",
   "cetak-biru",
+  "herbarium",
 ] as const;
 
 const TEMPLATE_NAMES = [
@@ -17,6 +18,7 @@ const TEMPLATE_NAMES = [
   "Wastra",
   "Layar",
   "Cetak Biru",
+  "Herbarium",
 ] as const;
 
 const guestName = "Bapak Hendra Saputra & Keluarga";

@@ -194,6 +194,19 @@ export default {
         colophon: "This drawing was made with Ikrar.",
         closedTitle: "This drawing set is archived.",
       },
+      herbarium: {
+        name: "Herbarium",
+        description:
+          "A book of pressed flowers. Each event is a specimen sheet with its label, each saved answer presses one jasmine flower onto the page, and each wish is a pressed leaf with a small note.",
+        saved: "The answer for this event is saved.",
+        collectors: "Collectors",
+        collected: "Date",
+        locality: "Locality",
+        packet: "A seed packet for {couple}",
+        ucapanSubmit: "Send wish",
+        colophon: "This herbarium was put together with Ikrar.",
+        closedTitle: "This herbarium is closed.",
+      },
     },
     palet: {
       garnet: "Garnet",
@@ -214,6 +227,9 @@ export default {
       prusia: "Prussian",
       kalkir: "Tracing paper",
       diazo: "Diazo",
+      pakis: "Fern",
+      mawar: "Rose",
+      melati: "Jasmine",
     },
     gallery: {
       seoTitle: "Sample invitations · Ikrar",
