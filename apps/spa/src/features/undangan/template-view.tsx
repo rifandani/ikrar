@@ -32,6 +32,11 @@ const TEMPLATE_COMPONENTS = {
 
     return { default: module.Layar };
   }),
+  "cetak-biru": lazy(async () => {
+    const module = await import("@/features/undangan/cetak-biru/cetak-biru");
+
+    return { default: module.CetakBiru };
+  }),
 } as const satisfies Record<
   TemplateId,
   LazyExoticComponent<ComponentType<TemplateProps>>

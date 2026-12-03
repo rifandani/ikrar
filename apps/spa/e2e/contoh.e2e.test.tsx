@@ -3,9 +3,21 @@ import { page } from "vitest/browser";
 
 import { renderRoute } from "./support/render-route";
 
-const NEW_TEMPLATES = ["karcis", "majalah", "wastra", "layar"] as const;
+const NEW_TEMPLATES = [
+  "karcis",
+  "majalah",
+  "wastra",
+  "layar",
+  "cetak-biru",
+] as const;
 
-const TEMPLATE_NAMES = ["Karcis", "Majalah", "Wastra", "Layar"] as const;
+const TEMPLATE_NAMES = [
+  "Karcis",
+  "Majalah",
+  "Wastra",
+  "Layar",
+  "Cetak Biru",
+] as const;
 
 const guestName = "Bapak Hendra Saputra & Keluarga";
 
