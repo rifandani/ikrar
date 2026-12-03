@@ -30,6 +30,11 @@ const PALET_GROUND = {
     soga: "#5a2e17",
     kunyit: "#d39220",
   },
+  layar: {
+    beludru: "#5e0f1a",
+    seluloid: "#3a2818",
+    malam: "#0d1430",
+  },
 } as const satisfies { [T in TemplateId]: Record<PaletOf<T>, string> };
 
 const groundOf = (template: TemplateId, palet: string) =>

@@ -17,6 +17,10 @@ export const TEMPLATES = {
     palets: ["indigo", "soga", "kunyit"],
     tier: "premium",
   },
+  layar: {
+    palets: ["beludru", "seluloid", "malam"],
+    tier: "free",
+  },
 } as const;
 
 export type TemplateId = keyof typeof TEMPLATES;
@@ -31,6 +35,7 @@ export const TEMPLATE_IDS = [
   "karcis",
   "majalah",
   "wastra",
+  "layar",
 ] as const satisfies readonly TemplateId[];
 
 export const isTemplateId = (value: string): value is TemplateId =>

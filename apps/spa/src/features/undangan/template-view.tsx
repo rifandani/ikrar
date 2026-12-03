@@ -27,6 +27,11 @@ const TEMPLATE_COMPONENTS = {
 
     return { default: module.Wastra };
   }),
+  layar: lazy(async () => {
+    const module = await import("@/features/undangan/layar/layar");
+
+    return { default: module.Layar };
+  }),
 } as const satisfies Record<
   TemplateId,
   LazyExoticComponent<ComponentType<TemplateProps>>

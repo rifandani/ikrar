@@ -164,6 +164,18 @@ export default {
         colophon: "Kain ini ditulis dengan Ikrar.",
         closedTitle: "Kain ini sudah dilipat.",
       },
+      layar: {
+        name: "Layar",
+        description:
+          "Satu malam di bioskop. Nama mempelai menyala di papan lampu, setiap acara menjadi jadwal tayang, dan jawaban tamu mengesahkan tiketnya di loket.",
+        admit: "Tiket masuk",
+        valid: "Sah",
+        saved: "Jawaban untuk acara ini tersimpan. Tiket sudah sah.",
+        ucapanSubmit: "Kirim ucapan",
+        theEnd: "Tamat",
+        colophon: "Film ini diputar dengan Ikrar.",
+        closedTitle: "Pertunjukan sudah selesai.",
+      },
     },
     palet: {
       garnet: "Garnet",
@@ -178,6 +190,9 @@ export default {
       limau: "Limau",
       soga: "Soga",
       kunyit: "Kunyit",
+      beludru: "Beludru",
+      seluloid: "Seluloid",
+      malam: "Malam",
     },
     gallery: {
       seoTitle: "Contoh undangan · Ikrar",

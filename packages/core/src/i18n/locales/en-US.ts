@@ -164,6 +164,18 @@ export default {
         colophon: "This cloth was drawn with Ikrar.",
         closedTitle: "This cloth is folded away.",
       },
+      layar: {
+        name: "Layar",
+        description:
+          "A night at the cinema. The couple's names light up the marquee, each event is a showtime, and the guest's answer validates their ticket at the box office.",
+        admit: "Admit one",
+        valid: "Valid",
+        saved: "The answer for this event is saved. The ticket is valid.",
+        ucapanSubmit: "Send wish",
+        theEnd: "The End",
+        colophon: "This film was screened with Ikrar.",
+        closedTitle: "The show has ended.",
+      },
     },
     palet: {
       garnet: "Garnet",
@@ -178,6 +190,9 @@ export default {
       limau: "Lime",
       soga: "Soga",
       kunyit: "Turmeric",
+      beludru: "Velvet",
+      seluloid: "Celluloid",
+      malam: "Night",
     },
     gallery: {
       seoTitle: "Sample invitations · Ikrar",
