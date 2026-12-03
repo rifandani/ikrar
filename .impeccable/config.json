@@ -60,7 +60,7 @@
       },
       {
         "rule": "design-system-font",
-        "value": "space grotesk",
+        "value": "b612",
         "createdAt": "2026-12-03T06:40:20.168Z",
         "reason": "user-approved direction for the Cetak Biru Template in the 2026-12-03 session; loaded only with that Template; DESIGN.md update pending"
       },
