@@ -1,0 +1,15 @@
+/* Shared by every Template: the neutral loading page. */
+
+.ud-loading {
+  min-height: 100dvh;
+  background-color: #e9ebee;
+}
+
+.ud-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

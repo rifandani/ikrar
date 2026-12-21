@@ -1,5 +1,3 @@
-import type { UndanganViewSchema } from "@workspace/core/undangan/schemas";
-
 import { AcaraPage } from "@/features/undangan/buku-tamu/acara-page";
 import { AmplopPocket } from "@/features/undangan/buku-tamu/amplop-pocket";
 import { BookCover, Colophon } from "@/features/undangan/buku-tamu/book-states";
@@ -12,21 +10,15 @@ import {
   firstAcara,
   formatLongDate,
 } from "@/features/undangan/format";
-import type { UndanganActions } from "@/features/undangan/types";
+import { viewPalet } from "@/features/undangan/templates";
+import type { TemplateProps } from "@/features/undangan/types";
 import { useTranslation } from "@/providers/i18n/context";
 
 import "@/features/undangan/buku-tamu/buku-tamu.css";
 
-export const BukuTamu = ({
-  actions,
-  notice,
-  view,
-}: {
-  actions: UndanganActions;
-  notice?: string | undefined;
-  view: UndanganViewSchema;
-}) => {
+export const BukuTamu = ({ actions, notice, view }: TemplateProps) => {
   const { t, locale } = useTranslation();
+  const cloth = viewPalet("buku-tamu", view);
   const [first, second] = view.mempelai;
   const opening = firstAcara(view);
 
@@ -35,7 +27,7 @@ export const BukuTamu = ({
       <BookCover
         body={t("undangan.closedBody", { couple: coupleNames(view) })}
         hasColophon={view.tier === "free"}
-        cloth={view.cloth}
+        cloth={cloth}
         title={t("undangan.closedTitle")}
       />
     );
@@ -46,7 +38,7 @@ export const BukuTamu = ({
       <BookCover
         body={t("undangan.offBody")}
         hasColophon={view.tier === "free"}
-        cloth={view.cloth}
+        cloth={cloth}
         title={t("undangan.offTitle")}
       />
     );
@@ -56,7 +48,7 @@ export const BukuTamu = ({
   const ucapanFolio = hasAcara ? 4 : 3;
 
   return (
-    <div className="bt" lang="id" data-cloth={view.cloth}>
+    <div className="bt" lang="id" data-cloth={cloth}>
       {notice === undefined ? null : <p className="bt-notice">{notice}</p>}
       <RibbonNav view={view} />
 

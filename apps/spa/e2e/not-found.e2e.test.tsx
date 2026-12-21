@@ -4,7 +4,7 @@ import { page } from "vitest/browser";
 import { emilySession } from "./support/network";
 import { currentPath, renderRoute } from "./support/render-route";
 
-const unknownPath = "/hahahahaha";
+const unknownPath = "/no/such/page";
 
 const expectNotFoundPage = async () => {
   await expect

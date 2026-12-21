@@ -3,13 +3,6 @@ import { Schema } from "effect";
 
 export const timeZoneSchema = Schema.Literals(["WIB", "WITA", "WIT"]);
 
-export const clothSchema = Schema.Literals([
-  "garnet",
-  "jade",
-  "indigo",
-  "plum",
-]);
-
 export const mempelaiSchema = Schema.Struct({
   role: Schema.Literals(["pria", "wanita"]),
   fullName: Schema.String,
@@ -70,7 +63,8 @@ export const undanganViewSchema = Schema.Struct({
   slug: Schema.String,
   status: Schema.Literals(["open", "off", "closed"]),
   tier: Schema.Literals(["free", "paid"]),
-  cloth: clothSchema,
+  template: Schema.optionalKey(Schema.String),
+  palet: Schema.optionalKey(Schema.String),
   openingQuote: Schema.optionalKey(
     Schema.Struct({ text: Schema.String, source: Schema.String })
   ),
@@ -112,8 +106,6 @@ export const giftConfirmationRequestSchema = Schema.Struct({
 });
 
 export type TimeZoneSchema = typeof timeZoneSchema.Type;
-
-export type ClothSchema = typeof clothSchema.Type;
 
 export type MempelaiSchema = typeof mempelaiSchema.Type;
 

@@ -1,15 +1,8 @@
-import {
-  isRsvpComplete,
-  isRsvpOpen,
-  toRsvpAnswer,
-} from "@workspace/core/undangan/rules";
 import type {
   AcaraSchema,
-  RsvpAnswerSchema,
   UndanganViewSchema,
 } from "@workspace/core/undangan/schemas";
-import { Fragment, useId, useRef, useState } from "react";
-import type { SubmitEvent } from "react";
+import { Fragment, useId } from "react";
 import {
   Button,
   Group,
@@ -23,41 +16,11 @@ import {
 } from "react-aria-components";
 import { LuMinus, LuPlus } from "react-icons/lu";
 
-import {
-  coupleNames,
-  formatAcaraTime,
-  formatDeadline,
-  formatShortDate,
-  viewTimeZone,
-} from "@/features/undangan/format";
-import { settle } from "@/features/undangan/types";
+import { formatAcaraTime, formatShortDate } from "@/features/undangan/format";
+import type { Line } from "@/features/undangan/rsvp-form";
 import type { UndanganActions } from "@/features/undangan/types";
+import { useRsvpForm } from "@/features/undangan/use-rsvp-form";
 import { useTranslation } from "@/providers/i18n/context";
-
-type Choice = "yes" | "no" | null;
-
-interface Line {
-  readonly choice: Choice;
-  readonly headcount: number;
-}
-
-interface Status {
-  readonly tone: "quiet" | "alert";
-  readonly text: string;
-}
-
-const toLine = (
-  answer: RsvpAnswerSchema | undefined,
-  seatQuota: number
-): Line => {
-  if (answer === undefined) {
-    return { choice: null, headcount: seatQuota };
-  }
-
-  return answer.attending
-    ? { choice: "yes", headcount: answer.headcount }
-    : { choice: "no", headcount: seatQuota };
-};
 
 const inkWords = (name: string) =>
   Array.from(name.matchAll(/\S+/gu), (match) => (
@@ -185,123 +148,17 @@ export const GuestRow = ({
   actions: UndanganActions;
   view: UndanganViewSchema;
 }) => {
-  const { t, locale } = useTranslation();
-  const [now, setNow] = useState(() => new Date());
-  const nameRef = useRef<HTMLInputElement>(null);
+  const { t } = useTranslation();
   const { guest } = view;
-  const isOpen = isRsvpOpen(view.rsvp.deadline, now);
-
-  const deadline = formatDeadline(
-    view.rsvp.deadline,
-    viewTimeZone(view),
-    locale
-  );
-
-  const hasAnswers = view.rsvp.answers.length > 0;
-
-  const [lines, setLines] = useState<Record<string, Line>>(() =>
-    Object.fromEntries(
-      view.acara.map((acara) => [
-        acara.id,
-        toLine(
-          view.rsvp.answers.find((answer) => answer.acaraId === acara.id),
-          guest.seatQuota
-        ),
-      ])
-    )
-  );
-
-  const [guestName, setGuestName] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
-
-  const [status, setStatus] = useState<Status>(() => {
-    if (!isOpen) {
-      return {
-        tone: "alert",
-        text: t("undangan.locked", { couple: coupleNames(view) }),
-      };
-    }
-
-    return {
-      tone: "quiet",
-      text: hasAnswers
-        ? t("undangan.saved", { deadline })
-        : t("undangan.answerBefore", { deadline }),
-    };
-  });
-
-  const submit = async (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const submittedAt = new Date();
-    setNow(submittedAt);
-
-    if (!isRsvpOpen(view.rsvp.deadline, submittedAt)) {
-      setStatus({
-        tone: "alert",
-        text: t("undangan.locked", { couple: coupleNames(view) }),
-      });
-
-      return;
-    }
-
-    if (guest.kind === "general" && guestName.trim() === "") {
-      setStatus({ tone: "alert", text: t("undangan.nameRequired") });
-      nameRef.current?.focus();
-
-      return;
-    }
-
-    const answers = view.acara.flatMap((acara) => {
-      const line = lines[acara.id];
-
-      return line === undefined || line.choice === null
-        ? []
-        : [
-            toRsvpAnswer({
-              acaraId: acara.id,
-              attending: line.choice === "yes",
-              headcount: line.headcount,
-              seatQuota: guest.seatQuota,
-            }),
-          ];
-    });
-
-    if (
-      !isRsvpComplete(
-        answers,
-        view.acara.map((acara) => acara.id)
-      )
-    ) {
-      setStatus({ tone: "alert", text: t("undangan.answerEachAcara") });
-
-      return;
-    }
-
-    setIsSaving(true);
-
-    const result = await settle(
-      actions.submitRsvp(
-        guest.kind === "general"
-          ? { answers, guestName: guestName.trim() }
-          : { answers }
-      ),
-      t("errorGeneric")
-    );
-
-    setIsSaving(false);
-    setStatus(
-      result.ok
-        ? { tone: "quiet", text: t("undangan.saved", { deadline }) }
-        : { tone: "alert", text: result.error.message }
-    );
-  };
+  const form = useRsvpForm({ actions, view });
+  const { isOpen, isSaving, status } = form;
 
   return (
     <form
       className="bt-row"
       noValidate
       onSubmit={(event) => {
-        void submit(event);
+        void form.handleSubmit(event);
       }}
     >
       {guest.kind === "personal" ? (
@@ -313,12 +170,12 @@ export const GuestRow = ({
       ) : (
         <TextField
           isDisabled={!isOpen}
-          value={guestName}
-          onChange={setGuestName}
+          value={form.guestName}
+          onChange={form.handleGuestNameChange}
         >
           <Label className="bt-quiet">{t("undangan.guestName")}</Label>
           <Input
-            ref={nameRef}
+            ref={form.nameRef}
             autoComplete="name"
             className="bt-field-input"
             placeholder={t("undangan.writeYourName")}
@@ -331,7 +188,7 @@ export const GuestRow = ({
       <div className="bt-gap" />
 
       {view.acara.map((acara) => {
-        const line = lines[acara.id] ?? toLine(undefined, guest.seatQuota);
+        const line = form.lineOf(acara.id);
 
         return (
           <AcaraLine
@@ -341,7 +198,7 @@ export const GuestRow = ({
             line={line}
             seatQuota={guest.seatQuota}
             onChange={(next) => {
-              setLines((current) => ({ ...current, [acara.id]: next }));
+              form.setLine(acara.id, next);
             }}
           />
         );

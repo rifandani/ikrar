@@ -10,6 +10,25 @@ declare let self: ServiceWorkerGlobalScope;
 
 const OFFLINE_CACHE = "spa-offline-v1";
 
+const ASSET_CACHE = "spa-assets";
+
+const cacheFirst = async ({ request }: { request: Request }) => {
+  const cache = await caches.open(ASSET_CACHE);
+  const cached = await cache.match(request);
+
+  if (cached !== undefined) {
+    return cached;
+  }
+
+  const response = await fetch(request);
+
+  if (response.ok) {
+    await cache.put(request, response.clone());
+  }
+
+  return response;
+};
+
 const isSkipWaitingMessage = (
   data: unknown
 ): data is { type: "SKIP_WAITING" } =>
@@ -56,7 +75,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
-      const deletions: Promise<boolean>[] = [];
+      const deletions: Promise<boolean>[] = [caches.delete(ASSET_CACHE)];
 
       for (const key of keys) {
         if (key.startsWith("spa-offline-") && key !== OFFLINE_CACHE) {
@@ -72,6 +91,11 @@ self.addEventListener("activate", (event) => {
 precacheAndRoute(self.__WB_MANIFEST);
 
 cleanupOutdatedCaches();
+
+registerRoute(
+  ({ sameOrigin, url }) => sameOrigin && url.pathname.startsWith("/assets/"),
+  cacheFirst
+);
 
 registerRoute(
   new NavigationRoute(

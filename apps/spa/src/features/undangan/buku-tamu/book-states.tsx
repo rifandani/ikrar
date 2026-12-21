@@ -1,6 +1,6 @@
-import type { ClothSchema } from "@workspace/core/undangan/schemas";
 import type { ReactNode } from "react";
 
+import type { PaletOf } from "@/features/undangan/templates";
 import { useTranslation } from "@/providers/i18n/context";
 
 import "@/features/undangan/buku-tamu/buku-tamu.css";
@@ -29,7 +29,7 @@ export const BookCover = ({
 }: {
   action?: ReactNode;
   body: string;
-  cloth: ClothSchema;
+  cloth: PaletOf<"buku-tamu">;
   hasColophon?: boolean;
   title: string;
 }) => (
@@ -45,15 +45,5 @@ export const BookCover = ({
         {hasColophon ? <Colophon /> : null}
       </div>
     </main>
-  </div>
-);
-
-export const BookLoading = ({ label }: { label: string }) => (
-  <div aria-busy="true" className="bt" data-cloth="garnet" lang="id">
-    <div className="bt-book">
-      <div className="bt-sheet bt-loading">
-        <output className="bt-visually-hidden">{label}</output>
-      </div>
-    </div>
   </div>
 );

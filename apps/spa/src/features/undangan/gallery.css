@@ -1,0 +1,61 @@
+/* The Template gallery at /contoh: a ruled Buku Tamu sheet, one row per Template. */
+
+.gl-title {
+  font-size: clamp(36px, 9vw, 52px);
+  line-height: calc(var(--bt-pitch) * 2);
+}
+
+.gl-measure {
+  max-width: 62ch;
+}
+
+.gl-entry {
+  padding-bottom: var(--bt-pitch);
+}
+
+.gl-palets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gl-swatch {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  min-height: var(--bt-pitch);
+  color: var(--bt-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.gl-swatch[data-hovered] {
+  text-decoration-thickness: 2px;
+}
+
+.gl-chip {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+
+.gl .bt-margin-note[data-tier="premium"] {
+  color: var(--bt-margin);
+}
+
+.gl .gl-palets li + li {
+  margin-top: 0;
+}
+
+.gl .bt-stamp {
+  padding-block: 10px;
+  line-height: 1.3;
+  text-align: center;
+}

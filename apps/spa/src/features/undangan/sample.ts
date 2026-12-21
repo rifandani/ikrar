@@ -1,11 +1,11 @@
 import type {
-  ClothSchema,
   MempelaiSchema,
   UndanganViewSchema,
 } from "@workspace/core/undangan/schemas";
 
 import dimasPortrait from "@/features/undangan/assets/sample/portrait-dimas.svg";
 import rinaPortrait from "@/features/undangan/assets/sample/portrait-rina.svg";
+import type { TemplateId } from "@/features/undangan/templates";
 
 export type SampleLink = "personal" | "umum";
 
@@ -14,7 +14,8 @@ export type SampleState = "open" | "locked" | "closed" | "off";
 export interface SampleOptions {
   readonly link: SampleLink;
   readonly state: SampleState;
-  readonly cloth: ClothSchema;
+  readonly template: TemplateId;
+  readonly palet: string;
   readonly tier: "free" | "paid";
   readonly photos: boolean;
 }
@@ -87,16 +88,18 @@ const withPhotos = [
 ] as const;
 
 export const makeSampleView = ({
-  cloth,
   link,
+  palet,
   photos,
   state,
+  template,
   tier,
 }: SampleOptions): UndanganViewSchema => ({
   slug: "contoh",
   status: state === "closed" || state === "off" ? state : "open",
   tier,
-  cloth,
+  template,
+  palet,
   openingQuote: {
     text: "Dan cinta itu tumbuh dari janji yang dijaga setiap hari.",
     source: "Kutipan pilihan mempelai",

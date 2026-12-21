@@ -14,7 +14,8 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MasterDesignRouteImport } from './routes/master-design'
 import { Route as SlugIndexRouteImport } from './routes/$slug.index'
 import { Route as SlugCodeRouteImport } from './routes/$slug.$code'
-import { Route as ContohBukuTamuRouteImport } from './routes/contoh.buku-tamu'
+import { Route as ContohIndexRouteImport } from './routes/contoh.index'
+import { Route as ContohTemplateRouteImport } from './routes/contoh.$template'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,9 +42,14 @@ const SlugCodeRoute = SlugCodeRouteImport.update({
   path: '/$slug/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ContohBukuTamuRoute = ContohBukuTamuRouteImport.update({
-  id: '/contoh/buku-tamu',
-  path: '/contoh/buku-tamu',
+const ContohIndexRoute = ContohIndexRouteImport.update({
+  id: '/contoh/',
+  path: '/contoh/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContohTemplateRoute = ContohTemplateRouteImport.update({
+  id: '/contoh/$template',
+  path: '/contoh/$template',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -52,16 +58,18 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/master-design': typeof MasterDesignRoute
   '/$slug/$code': typeof SlugCodeRoute
-  '/contoh/buku-tamu': typeof ContohBukuTamuRoute
+  '/contoh/$template': typeof ContohTemplateRoute
   '/$slug/': typeof SlugIndexRoute
+  '/contoh/': typeof ContohIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/master-design': typeof MasterDesignRoute
   '/$slug/$code': typeof SlugCodeRoute
-  '/contoh/buku-tamu': typeof ContohBukuTamuRoute
+  '/contoh/$template': typeof ContohTemplateRoute
   '/$slug': typeof SlugIndexRoute
+  '/contoh': typeof ContohIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,8 +77,9 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/master-design': typeof MasterDesignRoute
   '/$slug/$code': typeof SlugCodeRoute
-  '/contoh/buku-tamu': typeof ContohBukuTamuRoute
+  '/contoh/$template': typeof ContohTemplateRoute
   '/$slug/': typeof SlugIndexRoute
+  '/contoh/': typeof ContohIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -79,24 +88,27 @@ export interface FileRouteTypes {
     | '/login'
     | '/master-design'
     | '/$slug/$code'
-    | '/contoh/buku-tamu'
+    | '/contoh/$template'
     | '/$slug/'
+    | '/contoh/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/master-design'
     | '/$slug/$code'
-    | '/contoh/buku-tamu'
+    | '/contoh/$template'
     | '/$slug'
+    | '/contoh'
   id:
     | '__root__'
     | '/'
     | '/login'
     | '/master-design'
     | '/$slug/$code'
-    | '/contoh/buku-tamu'
+    | '/contoh/$template'
     | '/$slug/'
+    | '/contoh/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,8 +116,9 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MasterDesignRoute: typeof MasterDesignRoute
   SlugCodeRoute: typeof SlugCodeRoute
-  ContohBukuTamuRoute: typeof ContohBukuTamuRoute
+  ContohTemplateRoute: typeof ContohTemplateRoute
   SlugIndexRoute: typeof SlugIndexRoute
+  ContohIndexRoute: typeof ContohIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -145,11 +158,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SlugCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/contoh/buku-tamu': {
-      id: '/contoh/buku-tamu'
-      path: '/contoh/buku-tamu'
-      fullPath: '/contoh/buku-tamu'
-      preLoaderRoute: typeof ContohBukuTamuRouteImport
+    '/contoh/': {
+      id: '/contoh/'
+      path: '/contoh'
+      fullPath: '/contoh/'
+      preLoaderRoute: typeof ContohIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contoh/$template': {
+      id: '/contoh/$template'
+      path: '/contoh/$template'
+      fullPath: '/contoh/$template'
+      preLoaderRoute: typeof ContohTemplateRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -160,8 +180,9 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MasterDesignRoute: MasterDesignRoute,
   SlugCodeRoute: SlugCodeRoute,
-  ContohBukuTamuRoute: ContohBukuTamuRoute,
+  ContohTemplateRoute: ContohTemplateRoute,
   SlugIndexRoute: SlugIndexRoute,
+  ContohIndexRoute: ContohIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

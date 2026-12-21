@@ -1,8 +1,7 @@
+import { useAtomValue } from "@effect/atom-react";
 import type { Locale } from "@workspace/core/i18n/locale";
-import type {
-  ClothSchema,
-  RsvpAnswerSchema,
-} from "@workspace/core/undangan/schemas";
+import { endSession } from "@workspace/core/session/session";
+import type { RsvpAnswerSchema } from "@workspace/core/undangan/schemas";
 import { useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -18,11 +17,15 @@ import {
 import { LIVE_ROW, sampleLedger } from "@/features/landing/sample-ledger";
 import type { LedgerRow } from "@/features/landing/sample-ledger";
 import { useSeo } from "@/hooks/use-seo";
+import { persistence } from "@/lib/layers/persistence";
+import { appRuntime } from "@/lib/layers/runtime";
 import { useTranslation } from "@/providers/i18n/context";
 
 import "@/features/landing/landing.css";
 
 const TAGLINE = "Dari janji hingga kenangan";
+
+type ClothSchema = "garnet" | "jade" | "indigo" | "plum";
 
 const CLOTHS = [
   { id: "garnet", key: "landing.clothGarnet" },
@@ -54,8 +57,13 @@ const InkTick = () => (
   </svg>
 );
 
+const signOut = async () => {
+  await appRuntime.runPromise(endSession);
+};
+
 const TopLine = () => {
   const { t, locale, setLocale } = useTranslation();
+  const session = useAtomValue(persistence.sessionAtom);
 
   return (
     <header className="lp-top">
@@ -78,9 +86,20 @@ const TopLine = () => {
             </Button>
           ))}
         </span>
-        <Link className="lp-cloth-link" href="/login">
-          {t("landing.signIn")}
-        </Link>
+        {session === null ? (
+          <Link className="lp-cloth-link" href="/login">
+            {t("landing.signIn")}
+          </Link>
+        ) : (
+          <Button
+            className="lp-cloth-link"
+            onPress={() => {
+              void signOut();
+            }}
+          >
+            {t("landing.signOut")}
+          </Button>
+        )}
       </nav>
     </header>
   );
@@ -387,7 +406,7 @@ export const LandingPage = ({
     title: t("landing.seoTitle"),
   });
 
-  const sampleHref = `/contoh/buku-tamu?cloth=${cloth}`;
+  const sampleHref = `/contoh/buku-tamu?palet=${cloth}`;
 
   return (
     <div className="bt lp" data-cloth={cloth}>
@@ -406,6 +425,9 @@ export const LandingPage = ({
                 </Link>
                 <Link className="bt-pen-link" href="#cara-kerja">
                   {t("landing.howItWorks")}
+                </Link>
+                <Link className="bt-pen-link" href="/contoh">
+                  {t("landing.allTemplates")}
                 </Link>
               </div>
             </div>

@@ -3,7 +3,7 @@ export const isOffline = () => "onLine" in navigator && !navigator.onLine;
 const GUEST_ROUTE_IDS = new Set([
   "/$slug/",
   "/$slug/$code",
-  "/contoh/buku-tamu",
+  "/contoh/$template",
 ]);
 
 export const isGuestPage = (routeIds: readonly string[]) =>

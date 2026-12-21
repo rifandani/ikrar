@@ -56,7 +56,13 @@
     "ignore": [
       "apps/spa/src/features/auth/hooks/use-auth-login.ts",
       "apps/spa/src/providers/i18n/context.tsx",
-      "apps/spa/src/styles/fonts.css"
+      "apps/spa/src/styles/fonts.css",
+      "apps/spa/src/features/undangan/cetak-biru/cetak-biru.{css,tsx}",
+      "apps/spa/src/features/undangan/herbarium/herbarium.{css,tsx}",
+      "apps/spa/src/features/undangan/karcis/karcis.{css,tsx}",
+      "apps/spa/src/features/undangan/layar/layar.{css,tsx}",
+      "apps/spa/src/features/undangan/majalah/majalah.{css,tsx}",
+      "apps/spa/src/features/undangan/wastra/wastra.{css,tsx}"
     ]
   },
   "health": {

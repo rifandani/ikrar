@@ -1,7 +1,4 @@
-import type {
-  ClothSchema,
-  RsvpAnswerSchema,
-} from "@workspace/core/undangan/schemas";
+import type { RsvpAnswerSchema } from "@workspace/core/undangan/schemas";
 import { useCallback, useMemo, useState } from "react";
 
 import { GuestRow } from "@/features/undangan/buku-tamu/guest-row";
@@ -14,7 +11,7 @@ import { LocaleScope, useTranslation } from "@/providers/i18n/context";
 import "@/features/undangan/buku-tamu/buku-tamu.css";
 
 interface SampleSheetProps {
-  cloth: ClothSchema;
+  cloth: string;
   onAnswer: (answers: readonly RsvpAnswerSchema[]) => void;
 }
 
@@ -24,10 +21,11 @@ const SampleSheet = ({ cloth, onAnswer }: SampleSheetProps) => {
   const view = useMemo(
     () =>
       makeSampleView({
-        cloth,
         link: "personal",
+        palet: cloth,
         photos: false,
         state: "open",
+        template: "buku-tamu",
         tier: "free",
       }),
     [cloth]
