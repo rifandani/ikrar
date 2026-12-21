@@ -123,7 +123,7 @@ const kenangaPetals = KENANGA_PETALS.map((degrees, index) =>
 
 const kenangaLeaves = [blade(48, 30, -160, 34, 10), blade(53, 26, -24, 30, 9)];
 
-export const KenangaSpray = ({ className }: { className?: string }) => (
+const KenangaSpray = ({ className }: { className?: string }) => (
   <svg
     aria-hidden="true"
     className={className}
