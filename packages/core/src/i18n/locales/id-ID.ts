@@ -253,6 +253,7 @@ export default {
       "Ikrar membuat situs undangan pernikahan yang elegan dalam hitungan menit. Setiap tamu mendapat tautan pribadi, melihat acaranya sendiri, dan menjawab tanpa akun.",
     home: "Ikrar, halaman utama",
     signIn: "Masuk",
+    signOut: "Keluar",
     languageLabel: "Bahasa",
     headline: "Undangan yang sudah menulis nama tamu Anda.",
     offer:

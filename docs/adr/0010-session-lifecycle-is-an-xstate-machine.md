@@ -10,7 +10,7 @@ The machine holds only the work that runs now (`idle`, `starting`, `refreshing`,
 
 `sessionMachine` is a static definition. Every transition is an object with a literal target, so `toDirectedGraph` reports `transitionTargetsComplete: true` and `machineToJSON` exports the whole graph, and a test keeps both true. The work of each state needs the app's Persistence, so the definition holds typed stand-ins, and `provideSessionMachine` replaces them with `machine.provide({ actors })`. Visual tools for v6 (Stately Studio, the VS Code extension) are still in progress upstream; until they ship, the JSON export is the way to view the graph.
 
-`Session.layer` publishes the machine state to `sessionActivityAtom`, so React reads it with `useAtomValue`. The profile menu of the SPA shows a spinner while a token refresh runs.
+`Session.layer` publishes the machine state to `sessionActivityAtom`, so React reads it with `useAtomValue`. The SPA shows no sign of a token refresh today; the Route Test reads this atom.
 
 The library roles stay separate: Effect for services, layers, errors and tracing; Effect Atom for client state and the bridge to React; TanStack Query for server state; TanStack Form for form state; XState for flows whose next step depends on the current step.
 

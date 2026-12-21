@@ -253,6 +253,7 @@ export default {
       "Ikrar makes an elegant wedding website in minutes. Each guest gets a personal link, sees only their own events, and replies without an account.",
     home: "Ikrar, home",
     signIn: "Sign in",
+    signOut: "Sign out",
     languageLabel: "Language",
     headline: "An invitation that already wrote your guest's name.",
     offer:

@@ -6,13 +6,13 @@ import { Effect } from "effect";
 import { HttpClientRequest } from "effect/http";
 import { http, HttpResponse } from "msw";
 import { describe, expect, test } from "vitest";
-import { page } from "vitest/browser";
 import { createMachine } from "xstate";
 import type { EventFrom, SnapshotFrom } from "xstate";
 
 import { persistence } from "@/lib/layers/persistence";
 import { appRuntime } from "@/lib/layers/runtime";
 
+import { landingPage } from "./support/landing-page";
 import { loginForm } from "./support/login-form";
 import { api, emily, emilySession, worker } from "./support/network";
 import {
@@ -37,12 +37,13 @@ const sessionUiModel = createMachine({
       states: {
         form: {},
         wrongCredentials: {},
+        landing: {},
       },
     },
     signedIn: {
       initial: "idle",
       on: {
-        SIGN_OUT: { target: "#sessionUi.signedOut" },
+        SIGN_OUT: { target: "#sessionUi.signedOut.landing" },
       },
       states: {
         idle: {
@@ -54,7 +55,7 @@ const sessionUiModel = createMachine({
           on: {
             REFRESH_SUCCEEDS: { target: "idle" },
             REFRESH_FAILS: { target: "idle" },
-            REFRESH_REFUSED: { target: "#sessionUi.signedOut" },
+            REFRESH_REFUSED: { target: "#sessionUi.signedOut.landing" },
           },
         },
       },
@@ -68,13 +69,7 @@ type ModelEvent = EventFrom<typeof sessionUiModel>;
 
 const protectedPath = "e2e/protected";
 
-const profileMenuButton = () =>
-  page.getByRole("button", { name: /account|akun/iu });
-
-const refreshSpinner = () =>
-  page.getByRole("progressbar", {
-    name: /refreshing your session|memperbarui sesi/iu,
-  });
+const sessionActivity = () => persistence.registry.get(sessionActivityAtom);
 
 const rejectedRequest = Effect.gen(function* () {
   const client = yield* Http;
@@ -89,6 +84,10 @@ const failedRefresh = () =>
   HttpResponse.json({ message: "failed" }, { status: 500 });
 
 const logInWith = async (password: string) => {
+  if (currentPath() === "/") {
+    await landingPage().signInLink.click();
+  }
+
   const { usernameInput, passwordInput, submitButton } = loginForm();
 
   await usernameInput.fill(emily.username);
@@ -154,8 +153,7 @@ const createSession = async () => {
       }
 
       case "SIGN_OUT": {
-        await profileMenuButton().click();
-        await page.getByRole("menuitem", { name: /logout|keluar/iu }).click();
+        await landingPage().signOutButton.click();
         break;
       }
 
@@ -196,9 +194,7 @@ const createSession = async () => {
       release("failed");
     }
 
-    await expect
-      .poll(() => persistence.registry.get(sessionActivityAtom))
-      .toBe("idle");
+    await expect.poll(sessionActivity).toBe("idle");
     await resetApp();
   };
 
@@ -217,6 +213,13 @@ const createSession = async () => {
   return { send, check, dispose };
 };
 
+const expectSignedOutOnLanding = async () => {
+  await expect.element(landingPage().signInLink).toBeVisible();
+  await expect.element(landingPage().signOutButton).not.toBeInTheDocument();
+  expect(currentPath()).toBe("/");
+  expect(currentSession()).toBeNull();
+};
+
 const expectSignedOut = async () => {
   await expect.poll(currentPath).toBe("/login");
   await expect.element(loginForm().usernameInput).toBeVisible();
@@ -225,7 +228,7 @@ const expectSignedOut = async () => {
 
 const expectSignedIn = async () => {
   await expect.poll(currentPath).toBe("/");
-  await expect.element(profileMenuButton()).toBeVisible();
+  await expect.element(landingPage().signOutButton).toBeVisible();
   expect(currentSession()).not.toBeNull();
 };
 
@@ -249,13 +252,14 @@ describe("session through the UI", () => {
           await expectSignedOut();
           await expect.element(loginForm().mutationError).toBeVisible();
         },
+        "signedOut.landing": expectSignedOutOnLanding,
         "signedIn.idle": async () => {
           await expectSignedIn();
-          await expect.element(refreshSpinner()).not.toBeInTheDocument();
+          await expect.poll(sessionActivity).toBe("idle");
         },
         "signedIn.refreshing": async () => {
           await expectSignedIn();
-          await expect.element(refreshSpinner()).toBeVisible();
+          await expect.poll(sessionActivity).toBe("refreshing");
         },
       },
     });
